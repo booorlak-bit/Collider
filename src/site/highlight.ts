@@ -42,7 +42,7 @@ const LETTERS = Object.keys(KINDS);
 // A theme can only name colours, so each kind gets a stand-in colour that is read back as its letter. The real colours are in globals.css.
 const standIn = (index: number) => `#00000${index}`;
 const THEME: ThemeRegistration = {
-  name: 'agent-parts',
+  name: 'collider',
   type: 'dark',
   colors: { 'editor.foreground': standIn(0) },
   tokenColors: [

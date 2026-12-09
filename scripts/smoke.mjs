@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { DEVICE_SCALE, readStill } from './readability.mjs';
 
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PAGES = ['/', '/parts/', '/about/', '/introduction/', '/installation/'];
 // Long enough for a state's first motion to start and for anything it throws to surface.
 const SETTLE_MS = 900;
@@ -51,7 +51,7 @@ const KEEP_STILL = `(() => {
 
 // --- Chrome, over its DevTools protocol. It picks its own free port and writes it into the profile.
 
-const profile = mkdtempSync(path.join(tmpdir(), 'agent-parts-smoke-'));
+const profile = mkdtempSync(path.join(tmpdir(), 'collider-smoke-'));
 const chrome = spawn(
   CHROME,
   [
@@ -395,7 +395,7 @@ try {
     const imports = await run(
       `document.querySelector('[role="tabpanel"] pre[aria-label="Import line"]')?.textContent ?? ''`,
     );
-    if (!/^import \{ \w+(, \w+)* \} from '@\/components\/agent-parts\/[\w-]+';$/.test(imports)) {
+    if (!/^import \{ \w+(, \w+)* \} from '@\/components\/collider\/[\w-]+';$/.test(imports)) {
       problems.push(`${where}: the Install tab has no import line`);
     }
     installs += 1;

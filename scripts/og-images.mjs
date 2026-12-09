@@ -17,7 +17,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'public/og');
 const MANIFEST = path.join(ROOT, 'src/site/share.json');
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9471;
 
 // A card is laid out at 1200x630, the size every network asks for, and saved at twice that, so it stays
@@ -34,7 +34,7 @@ const ONLY = opt('only', '').split(',').filter(Boolean);
 const wanted = (slug) => !ONLY.length || ONLY.includes(slug);
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-const MARK = readFileSync(path.join(ROOT, 'brand/agent-parts-mark-white.svg'), 'utf8');
+const MARK = readFileSync(path.join(ROOT, 'brand/collider-mark-white.svg'), 'utf8');
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // A card says one thing: the logo, the name, and the part itself as large as the card allows.
@@ -77,7 +77,7 @@ const FLOW_SHOTS = {
 };
 const FLOW_VIEW = { width: 1280, height: 800 };
 
-const lockup = `<div class="lockup">${MARK}<span>Agent Parts</span></div>`;
+const lockup = `<div class="lockup">${MARK}<span>Collider</span></div>`;
 
 const partCard = ({ name, tile }) =>
   `<div class="part">${lockup}<div class="name">${escape(name)}</div><img class="tile" src="${tile}" alt=""></div>`;
@@ -90,7 +90,7 @@ const homeCard = ({ title, back }) =>
 
 // --- Chrome, over its DevTools protocol.
 
-const profile = mkdtempSync(path.join(tmpdir(), 'agent-parts-og-'));
+const profile = mkdtempSync(path.join(tmpdir(), 'collider-og-'));
 const chrome = spawn(
   CHROME,
   [

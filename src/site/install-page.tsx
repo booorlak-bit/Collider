@@ -148,8 +148,8 @@ export async function InstallPage() {
       </p>
       <p className={`mt-4 ${TEXT}`}>First, give your project the name of this library:</p>
       <CodeLine
-        line={`npx shadcn@latest registry add @agent-parts=${registryUrl('{name}')}`}
-        label="Command to add the Agent Parts registry"
+        line={`npx shadcn@latest registry add @collider=${registryUrl('{name}')}`}
+        label="Command to add the Collider registry"
         className="mt-4"
       />
       <p className={`mt-4 ${TEXT}`}>
@@ -163,12 +163,12 @@ export async function InstallPage() {
         className="mt-4"
       />
       <p className={`mt-4 ${TEXT}`}>
-        Now ask in your own words, for example “Add the undo window from Agent Parts”. The agent looks the part up and
-        runs the install.
+        Now ask in your own words, for example “Add the undo window from Collider”. The agent looks the part up and runs
+        the install.
       </p>
       <p className={`mt-4 ${TEXT}`}>After the first step you can also add a part by name yourself:</p>
       <CodeLine
-        line={`npx shadcn@latest add @agent-parts/${EXAMPLE}`}
+        line={`npx shadcn@latest add @collider/${EXAMPLE}`}
         label="Command to add a part by name"
         className="mt-4"
       />

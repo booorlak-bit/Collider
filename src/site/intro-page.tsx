@@ -1,9 +1,9 @@
 import type { StaticImageData } from 'next/image';
 
-import home from './boards/agent-parts-home.webp';
-import homeSmall from './boards/agent-parts-home-1920.webp';
-import parts from './boards/agent-parts-parts.webp';
-import partsSmall from './boards/agent-parts-parts-1920.webp';
+import home from './boards/collider-home.webp';
+import homeSmall from './boards/collider-home-1920.webp';
+import parts from './boards/collider-parts.webp';
+import partsSmall from './boards/collider-parts-1920.webp';
 import { FLOWS, flowHref } from './flows';
 import { Mono, TEXT_LINK } from './prose';
 import { KeyLink, SiteLink } from './shell';
@@ -91,8 +91,8 @@ export function IntroPage() {
           </a>
         </p>
         <p className="mt-5 text-pretty text-[17px] leading-[28px] text-ink">
-          Agent Parts is a free set of interface parts for AI agents. Each part is one small moment between a person and
-          an agent. For example, the agent asks a question, shows what it is doing, or waits for a yes before it sends a
+          Collider is a free set of interface parts for AI agents. Each part is one small moment between a person and an
+          agent. For example, the agent asks a question, shows what it is doing, or waits for a yes before it sends a
           refund.
         </p>
         <p className={`mt-4 ${TEXT}`}>

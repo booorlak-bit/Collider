@@ -1,18 +1,16 @@
-# Agent Parts
-
-> Copy of [eugenesanu/agent-parts](https://github.com/eugenesanu/agent-parts) (MIT, © 2026 Eugen Eşanu): the full design system (`src/parts/kit`), all 74 parts and the documentation site, including the [/design-system](https://ai-agents-ui-iota.vercel.app/design-system/) page. The film in `public/film` is left out: its music is not licensed for reuse.
+# Collider
 
 Free parts for AI agent products. Small, finished pieces for the moments an agent asks, acts, fails and answers. Each one comes with its states, its code and a prompt.
 
-**[agentsparts.com](https://agentsparts.com)**
+**[collider-ui.vercel.app](https://collider-ui.vercel.app)**
 
-<a href="https://agentsparts.com">
-  <img src=".github/readme/board-home.webp" width="100%" alt="Agent Parts: an autonomy dial, tool permissions and a knob under the headline Interface body parts for AI agents">
+<a href="https://collider-ui.vercel.app">
+  <img src=".github/readme/board-home.webp" width="100%" alt="Collider: an autonomy dial, tool permissions and a knob under the headline Interface body parts for AI agents">
 </a>
 
 ## What's inside
 
-<a href="https://agentsparts.com">
+<a href="https://collider-ui.vercel.app">
   <img src=".github/readme/board-shelves.webp" width="100%" alt="Eight shelves of parts, each a tile with its own drawing: Chat, Voice, Working, Answers, Results, Checks, Workflows and Control, under the heading Browse by moment">
 </a>
 
@@ -30,7 +28,7 @@ Free parts for AI agent products. Small, finished pieces for the moments an agen
 
 Every part shows each of its states on its page. All of them work with a keyboard and a screen reader, and stand still when the visitor asks for reduced motion.
 
-<a href="https://agentsparts.com/parts/">
+<a href="https://collider-ui.vercel.app/parts/">
   <img src=".github/readme/board-parts.webp" width="100%" alt="Nine parts on one board: a chart answer, a run timeline, a contract checklist, a handoff to a person and a list of tools to connect">
 </a>
 
@@ -41,10 +39,10 @@ Open a part on the site and try it. Then take it one of three ways:
 1. **One line**: copy the line on the part's Install tab and run it in your project's folder. This one adds the undo window:
 
    ```bash
-   npx shadcn@latest add https://agentsparts.com/r/undo-window.json
+   npx shadcn@latest add https://collider-ui.vercel.app/r/undo-window.json
    ```
 
-   It copies the part's React file and CSS file into `components/agent-parts` (inside `src` if your project has one), with three shared files, `kit.css`, `ui.tsx` and `icons.tsx`. The line uses the shadcn CLI only to copy files: your project does not need shadcn or Tailwind.
+   It copies the part's React file and CSS file into `components/collider` (inside `src` if your project has one), with three shared files, `kit.css`, `ui.tsx` and `icons.tsx`. The line uses the shadcn CLI only to copy files: your project does not need shadcn or Tailwind.
 
 2. **Prompt**: copy the prompt and paste it into your coding agent. It describes the part in plain words, with every state and how it moves, so the agent can build it in your own stack.
 3. **Code**: copy every code tab into your project and import the part. That is the React file, the CSS file and, for some parts, the kit file (`ui.tsx`) and the icons file (`icons.tsx`).
@@ -52,7 +50,7 @@ Open a part on the site and try it. Then take it one of three ways:
 Then import the part and pass in your data as props:
 
 ```tsx
-import { UndoWindow } from '@/components/agent-parts/undo-window';
+import { UndoWindow } from '@/components/collider/undo-window';
 
 <UndoWindow title="Refund sent to Anna Keller" state="counting" onUndo={undoRefund} />;
 ```
@@ -61,7 +59,7 @@ The path starts with `@/`, which a Next.js project sets up. In a project without
 
 A part needs React 19 and `lucide-react`, and nothing else. It does not use Tailwind: its styles are plain CSS in its own file, every class carries the part's prefix, and its accent colours are variables at the top of that file. It does expect the usual CSS reset (border-box sizing, no default margins, buttons that take the page's font), which Tailwind's preflight or any modern reset gives. The text of a part is a `words` prop, so you can translate it or change one label.
 
-A coding agent can also install parts by name, through shadcn's MCP server. The [Installation page](https://agentsparts.com/installation/) has the two lines that set it up.
+A coding agent can also install parts by name, through shadcn's MCP server. The [Installation page](https://collider-ui.vercel.app/installation/) has the two lines that set it up.
 
 ## The shelves in pictures
 
@@ -98,4 +96,4 @@ The install files in `public/r` are written by `npm run registry` from the list 
 
 MIT. Use it in anything, paid work included.
 
-Designed and built by [Eugen Eşanu](https://eugenesanu.com).
+Designed and built by [Max Burlak](https://maxburlak.com).

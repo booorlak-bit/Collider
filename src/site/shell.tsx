@@ -103,7 +103,7 @@ function Wordmark() {
       </svg>
       {/* One pixel up: Funnel Display sits low in its line, so the letters centre on the mark. */}
       <span className="site-bar-word relative -top-px whitespace-nowrap font-[family-name:var(--font-brand)] text-[16px] font-semibold leading-none">
-        Agent Parts
+        Collider
       </span>
     </SiteLink>
   );

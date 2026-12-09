@@ -411,7 +411,7 @@ export function HomeBento() {
   return (
     <section className="mx-auto mt-28 max-w-[1240px] sm:mt-36">
       <h2 className="max-w-[600px] text-balance text-[28px] font-medium leading-[1.2] tracking-[-0.025em] sm:text-[34px]">
-        <span className="text-ink">Agent Parts</span>{' '}
+        <span className="text-ink">Collider</span>{' '}
         <span className="text-soft">is the screen around an agent, in parts you drop into your own product.</span>
       </h2>
       <SiteLink href="/introduction/" {...buttonLook({ size: 'large' }, 'mt-7')}>

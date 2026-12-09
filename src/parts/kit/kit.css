@@ -1,5 +1,5 @@
 /*
-  The Agent Parts kit: the values every part shares, then the pieces every part is built from (keys, links, chips,
+  The Collider kit: the values every part shares, then the pieces every part is built from (keys, links, chips,
   options, pills, segmented pickers, tabs, fields, tick boxes, radios, switches, menus, popovers, disclosures, copy
   keys, meters, spinners, bones and their reveal, rolling numbers, windows, notes, sortable lists, the picked bar,
   cards). A part reads these instead of keeping its own copy, so one change here changes every part. The site's code

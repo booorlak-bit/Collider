@@ -18,7 +18,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const OUT = path.join(ROOT, 'public/r');
 const ITEM_SCHEMA = 'https://ui.shadcn.com/schema/registry-item.json';
 /** Where the files land in a project, under src/ when it has one. One folder, so a part finds the kit beside it. */
-const FOLDER = 'components/agent-parts';
+const FOLDER = 'components/collider';
 const KIT = 'kit';
 
 const read = (file) => readFileSync(path.join(ROOT, file), 'utf8');
@@ -171,7 +171,7 @@ for (const item of items) writeFileSync(path.join(OUT, `${item.name}.json`), `${
 // The list: what `shadcn search` and shadcn's MCP server read to find a part by name. It names the files, not their text.
 const registry = {
   $schema: 'https://ui.shadcn.com/schema/registry.json',
-  name: 'agent-parts',
+  name: 'collider',
   homepage: SITE_URL,
   items: items.map((item) => ({
     ...Object.fromEntries(Object.entries(item).filter(([key]) => key !== '$schema')),

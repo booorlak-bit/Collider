@@ -100,7 +100,7 @@ const PAGE_ENTRIES: Entry[] = [
   page(
     'introduction',
     'Introduction',
-    'What Agent Parts is, what is in it, and how to use a part.',
+    'What Collider is, what is in it, and how to use a part.',
     'start overview guide how',
     DocIcon,
   ),
@@ -118,7 +118,7 @@ const PAGE_ENTRIES: Entry[] = [
     'kit tokens colors buttons icons dialog toast fields menus',
     WrenchIcon,
   ),
-  page('about', 'About', 'Who designs and builds Agent Parts.', 'author designer', PersonCardIcon),
+  page('about', 'About', 'Who designs and builds Collider.', 'author designer', PersonCardIcon),
 ];
 
 const ENTRIES = [...FLOW_ENTRIES, ...PART_ENTRIES, ...PAGE_ENTRIES];
@@ -143,7 +143,7 @@ const BROWSE: Section[] = [
   { title: 'Pages', entries: PAGE_ENTRIES },
 ].filter((section) => section.entries.length);
 
-const RECENT_KEY = 'agent-parts-recent';
+const RECENT_KEY = 'collider-recent';
 const RECENT_MAX = 4;
 
 function readRecent(): string[] {
@@ -363,7 +363,7 @@ export function Find({ open, onOpenChange }: { open: boolean; onOpenChange: (ope
   let row = -1;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title="Search Agent Parts" className="site-find">
+    <Dialog open={open} onOpenChange={onOpenChange} title="Search Collider" className="site-find">
       <div
         className="site-find-frame"
         onClick={followed}

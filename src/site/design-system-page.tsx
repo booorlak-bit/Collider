@@ -282,7 +282,7 @@ export function DesignSystemPage() {
         name="<CopyButton text label>"
       >
         <Stage>
-          <CopyButton text="npx shadcn@latest add @agent-parts/undo-window" label="Copy command" />
+          <CopyButton text="npx shadcn@latest add @collider/undo-window" label="Copy command" />
           <CopyButton text={`${SITE_URL}/undo-window/`} label="Copy link" size="small" variant="tertiary" />
           <CopyButton text="Refund Anna Keller €48.00" name="Copy answer" />
         </Stage>
