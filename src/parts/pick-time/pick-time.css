@@ -1,0 +1,477 @@
+/* Pick a time: the days the agent found free for everyone, the times of the day picked, and one key that books. */
+
+.pt {
+  max-width: 440px;
+  line-height: 20px;
+  animation: pt-in 460ms var(--kit-quint) backwards;
+}
+
+/* Head: what is booked, the time zone every time is in, and a corner for the week arrows or the Booked pill. */
+.pt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pt-heading {
+  min-width: 0;
+  outline: none;
+}
+.pt-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 24px;
+}
+.pt-detail {
+  margin-top: 2px;
+  color: var(--kit-soft);
+  font-size: 13px;
+  line-height: 18px;
+}
+.pt-detail .pt-swap {
+  display: inline-block;
+}
+.pt-zone {
+  white-space: nowrap;
+}
+
+.pt-corner {
+  display: grid;
+  flex-shrink: 0;
+  justify-items: end;
+  align-items: center;
+}
+.pt-corner > * {
+  grid-area: 1 / 1;
+}
+.pt-weeks {
+  transition:
+    opacity 140ms ease,
+    --kit-tip-wait 0s 300ms;
+}
+.pt-weeks[data-on='false'] {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pt-weeks:hover {
+    transition-delay: 400ms;
+  }
+}
+
+/* Booked: the pill says it once, green, with a check that draws itself. */
+.pt-pill {
+  padding-left: 7px;
+  animation: pt-in 340ms var(--kit-quint) 180ms backwards;
+}
+.pt-pill .pt-check {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 14;
+  animation: pt-draw 360ms var(--kit-quint) 300ms both;
+}
+
+/* The right arrow's name hangs in from the card's edge, so it never leaves the card's side. */
+.pt-arrow[data-way='on']::after {
+  right: 0;
+  left: auto;
+  transform: translate(0, 3px);
+}
+.pt-arrow[data-way='on']:hover::after,
+.pt-arrow[data-way='on']:focus-visible::after {
+  transform: translate(0, 0);
+}
+
+/* Room that opens or closes: the grid row goes from 0fr to 1fr ------------- */
+
+.pt-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--kit-drawer);
+}
+.pt-fold[data-open='true'] {
+  grid-template-rows: 1fr;
+  transition-duration: 440ms;
+}
+/* Leaving, the content fades in 140ms while the room closes in 320ms, so it is gone before its room is.
+   The 6px of room at the sides keeps a full-width key's focus ring and shadow inside the clip. */
+.pt-fold-in {
+  min-height: 0;
+  margin: 0 -6px;
+  padding: 0 6px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+.pt-fold[data-open='true'] > .pt-fold-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 320ms var(--kit-quint) 70ms,
+    transform 440ms var(--kit-quint) 70ms;
+}
+
+/* The days ------------------------------------------------------------------ */
+
+/* A sunk track with a raised thumb that slides under the day picked. */
+.pt-days {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--pt-count), minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 16px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow:
+    inset 0 1px 1px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.025);
+  animation: pt-in 380ms var(--kit-quint) 80ms backwards;
+}
+.pt-days::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px - (var(--pt-count) - 1) * 4px) / var(--pt-count));
+  border-radius: 8px;
+  background: linear-gradient(180deg, #343434, #2d2d2d);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 2px 6px -3px rgba(0, 0, 0, 0.45);
+  transform: translateX(calc(var(--pt-at) * (100% + 4px)));
+  transition:
+    transform 340ms var(--kit-quint),
+    opacity 200ms ease;
+}
+/* The picked day is in another week: the thumb waits out of sight. */
+.pt-days[data-thumb='false']::before {
+  opacity: 0;
+}
+.pt-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--kit-soft);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: pt-in 340ms var(--kit-quint) calc(var(--pt-i) * 30ms) backwards;
+  transition:
+    color var(--kit-hover) ease,
+    background-color var(--kit-hover) ease,
+    transform 160ms var(--kit-quint);
+}
+.pt-weekday {
+  color: var(--kit-faint);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  transition: color var(--kit-hover) ease;
+}
+.pt-date {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.pt-day[aria-pressed='true'] {
+  color: var(--kit-text);
+}
+/* On the lighter thumb the soft grey falls short of 4.5 to 1. */
+.pt-day[aria-pressed='true'] .pt-weekday {
+  color: rgba(255, 255, 255, 0.6);
+}
+/* A day when nothing suits everyone: still pressable, and it says so, but it reads quieter than the rest. */
+.pt-day[data-empty='true'] {
+  color: var(--kit-faint);
+}
+@media (hover: hover) {
+  .pt-day[aria-pressed='false']:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--kit-text);
+  }
+  .pt-day[aria-pressed='false']:hover .pt-weekday {
+    color: var(--kit-soft);
+  }
+}
+.pt-day:active {
+  transform: var(--kit-press-chip);
+}
+.pt-day:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* The times ----------------------------------------------------------------- */
+
+/* The room is as tall as the day's own times; the rows, set on the root, ease when it grows or shrinks. */
+.pt-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: var(--pt-tracks);
+  column-gap: 8px;
+  margin-top: 12px;
+  transition: grid-template-rows 320ms var(--kit-drawer);
+}
+.pt-slots[data-grow='true'] {
+  transition-duration: 440ms;
+}
+/* A time past the first row keeps the top 8px of its 64px row empty: that is the gap. */
+.pt-slots > :nth-child(n + 5) {
+  margin-top: 8px;
+}
+.pt-slot {
+  align-self: start;
+  height: 56px;
+  animation: pt-tick 320ms var(--kit-quint) calc(var(--pt-i) * 30ms) backwards;
+}
+/* A time someone else took is drawn picked, and fades where it stands, quick and from the start, before the others
+   close up. */
+.pt-slot[data-leaving='true'] {
+  background-color: var(--kit-sunk);
+  background-image: none;
+  box-shadow: var(--kit-shadow-sunk);
+  pointer-events: none;
+  animation: pt-leave 180ms var(--kit-exit) forwards;
+}
+.pt-slot[data-leaving='true'] .kit-option-check {
+  opacity: 1;
+}
+/* The picked time names what pressing it again does. */
+.pt-slot::after {
+  bottom: calc(100% + 8px);
+}
+
+.pt-nothing {
+  display: flex;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--kit-soft);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+  animation: pt-tick 320ms var(--kit-quint) backwards;
+}
+
+/* One line under the times: a time someone else took, or what is missing. */
+.pt-line-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--kit-drawer);
+}
+.pt-line-fold[data-open='true'] {
+  grid-template-rows: 1fr;
+  transition-duration: 440ms;
+}
+.pt-line-in {
+  min-height: 0;
+  overflow: hidden;
+}
+.pt-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding-top: 12px;
+  color: var(--kit-soft);
+  font-size: 13px;
+  line-height: 18px;
+  animation: pt-tick 320ms var(--kit-quint) 80ms backwards;
+}
+.pt-line[data-tone='missing'] {
+  color: var(--kit-amber);
+}
+.pt-mark {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+.pt-mark-disc {
+  fill: color-mix(in srgb, var(--kit-red) 17%, transparent);
+}
+.pt-mark-ink {
+  fill: none;
+  stroke: var(--kit-red);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Keys ---------------------------------------------------------------------- */
+
+.pt-actions {
+  display: grid;
+  /* Room for the keys' shadow inside a fold. */
+  padding: 16px 0 6px;
+  margin-bottom: -6px;
+}
+.pt-pair {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* The one main action. Its time keeps its width as it changes. */
+.pt-book {
+  font-variant-numeric: tabular-nums;
+}
+.pt-book[aria-busy='true'] {
+  cursor: default;
+}
+
+/* Words that change: a new React key replays this. */
+.pt-swap {
+  display: block;
+  animation: pt-tick 320ms var(--kit-quint) both;
+}
+
+/* Booked: the meeting as label and value rows -------------------------------- */
+
+.pt-facts {
+  margin-top: 12px;
+}
+.pt-fact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  font-size: 13.5px;
+}
+.pt-fact + .pt-fact {
+  border-top: 1px solid var(--kit-hair);
+}
+.pt-label {
+  flex-shrink: 0;
+  width: 64px;
+  color: var(--kit-soft);
+}
+.pt-value {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Below the full width, three times to a row, so a picked time's check never touches its words. */
+@container (max-width: 389px) {
+  .pt-slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: var(--pt-tracks-narrow);
+  }
+  .pt-slots > :nth-child(n + 4) {
+    margin-top: 8px;
+  }
+}
+/* A narrow card: the two keys one over the other. */
+@container (max-width: 279px) {
+  .pt-pair {
+    grid-template-columns: 1fr;
+  }
+}
+@container (max-width: 320px) {
+  .pt-weekday {
+    font-size: 11.5px;
+  }
+}
+/* Too narrow for one line: the time zone takes its own line rather than breaking after the dot. */
+@container (max-width: 360px) {
+  .pt-dot {
+    display: none;
+  }
+  .pt-zone {
+    display: block;
+  }
+}
+
+@keyframes pt-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes pt-tick {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes pt-leave {
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes pt-draw {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* A picture: no motion. */
+.pt[data-still='true'],
+.pt[data-still='true'] *,
+.pt[data-still='true'] *::before,
+.pt[data-still='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt,
+  .pt *,
+  .pt *::before,
+  .pt *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+/* Reduced motion takes the movement away, not the waits that mean something: a name still waits for a resting pointer. */
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .pt .kit-tip:hover::after {
+    transition-delay: var(--kit-tip-wait, 400ms) !important;
+  }
+}

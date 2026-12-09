@@ -1,0 +1,74 @@
+/* The home page's cards: pictures drawn in the knobs' style, sitting on the bottom edge of their card. */
+.hb-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.hb-light {
+  transition:
+    stroke-opacity 180ms ease,
+    fill-opacity 180ms ease;
+}
+
+.hb-label {
+  fill: rgba(255, 255, 255, 0.36);
+  font-size: 14px;
+  font-weight: 500;
+  transition: fill 250ms ease;
+}
+.hb-label[data-on='true'] {
+  fill: #fff;
+}
+
+.hb-key {
+  fill: rgba(255, 255, 255, 0.62);
+  font-size: 18px;
+  font-weight: 500;
+  transition: fill 250ms ease;
+}
+.hb-key[data-on='true'] {
+  fill: #fff;
+}
+
+.hb-slide {
+  transition: transform 900ms var(--kit-quint);
+}
+.hb-press {
+  transition: transform 160ms ease;
+}
+
+/* The next action comes in from the left to wait at the keys. */
+.hb-arrive {
+  animation: hb-arrive 700ms var(--kit-quint) both;
+}
+@keyframes hb-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-90px);
+  }
+}
+
+/* On a phone the pictures draw at about half size, so their words grow to stay readable. */
+@media (max-width: 639px) {
+  .hb-label {
+    font-size: 19px;
+  }
+  .hb-key {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-light,
+  .hb-label,
+  .hb-key,
+  .hb-slide,
+  .hb-press {
+    transition: none;
+  }
+  .hb-arrive {
+    animation: none;
+  }
+}

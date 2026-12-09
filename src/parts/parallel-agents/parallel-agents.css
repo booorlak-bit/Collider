@@ -1,0 +1,718 @@
+.pa {
+  --pa-surface: #1b1b1b;
+  --pa-text: #f2f2f2;
+  --pa-soft: rgba(214, 214, 214, 0.62);
+  --pa-faint: rgba(255, 255, 255, 0.5);
+  --pa-green: #6ee7a0;
+  /* The one accent: an agent that waits for a person. */
+  --pa-amber: #f5b544;
+  /* An agent that failed. */
+  --pa-red: #ff8a7e;
+  /* The trunk and its branches. A solid grey, so two strokes that overlap do not add up. */
+  --pa-rail: #484848;
+  /* What arrives or settles: fast off the mark, then a long soft landing. */
+  --pa-out: var(--kit-quint);
+  /* Room that opens or closes. */
+  --pa-drawer: var(--kit-drawer);
+
+  /* The shell: the card, and under it, once something was left out, a strip of the same shape that hangs from it. */
+  width: 100%;
+  max-width: 420px;
+  border-radius: 20px;
+  background: #161616;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0),
+    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  color: var(--pa-text);
+  font-size: 14px;
+  text-align: left;
+  container-type: inline-size;
+  animation: pa-in 460ms var(--pa-out) backwards;
+  transition: box-shadow 300ms ease;
+}
+.pa[data-under='true'] {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+}
+/* The card itself sits on the shell, a shade lighter, with its own fine edge. */
+.pa-card {
+  padding: 20px 20px 14px;
+  border-radius: 20px;
+  background: var(--pa-surface);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 10px 20px -16px rgba(0, 0, 0, 0);
+  transition: box-shadow 300ms ease;
+}
+.pa[data-under='true'] > .pa-card {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 10px 20px -16px rgba(0, 0, 0, 0.8);
+}
+
+.pa-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.pa-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 24px;
+}
+.pa-pill {
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--pa-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+.pa-pill[data-tone='done'] {
+  background: color-mix(in srgb, var(--pa-green) 13%, transparent);
+  color: var(--pa-green);
+}
+.pa-pill[data-tone='failed'] {
+  background: color-mix(in srgb, var(--pa-red) 13%, transparent);
+  color: color-mix(in srgb, var(--pa-red) 60%, #fff);
+}
+
+/* The fork and the join: a point at the top, a point at the foot ----------------------------------------------- */
+
+.pa-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* 34px for one line, and the same air over and under words that wrap. */
+  min-height: 34px;
+  padding: 8px 0;
+  box-sizing: border-box;
+  color: var(--pa-soft);
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.pa-join {
+  position: relative;
+}
+/* The last step of the trunk, down into the join. */
+.pa-join::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8.25px;
+  width: 1.5px;
+  height: 5px;
+  border-radius: 0 0 1px 1px;
+  background: var(--pa-rail);
+  transition: opacity 200ms ease;
+}
+.pa-tree[data-open='false'] + .pa-join::before {
+  opacity: 0;
+  transition-duration: 100ms;
+}
+.pa-join[data-tone='done'] {
+  color: var(--pa-text);
+}
+/* All back, the join is a key: it opens what each agent brought, and folds it away again. */
+button.pa-join {
+  width: 100%;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button.pa-join:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+.pa-more {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding-left: 8px;
+  color: var(--pa-faint);
+  font-size: 12.5px;
+  font-weight: 400;
+  animation: pa-tick 320ms var(--pa-out) both;
+  transition: color var(--kit-hover) ease;
+}
+.pa-chevron {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 240ms var(--pa-out);
+}
+[aria-expanded='true'] > .pa-chevron,
+[aria-expanded='true'] > .pa-more > .pa-chevron {
+  transform: rotate(180deg);
+}
+/* Under the pointer the words light up and the chevron goes a little the way it points. */
+@media (hover: hover) {
+  button.pa-join:hover .pa-more,
+  .pa-under-head:hover {
+    color: var(--pa-text);
+  }
+  :is(button.pa-join, .pa-under-head):hover .pa-chevron {
+    transform: translateY(1.5px);
+  }
+  :is(button.pa-join, .pa-under-head)[aria-expanded='true']:hover .pa-chevron {
+    transform: rotate(180deg) translateY(1.5px);
+  }
+}
+.pa-dot {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+.pa-dot::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #8a8a8a;
+}
+.pa-dot[data-hollow='true']::before {
+  border: 1.5px solid #8a8a8a;
+  background: none;
+}
+
+/*
+  The fork and its branches fold away once every agent is back: the result is what is left, and it opens them again.
+  The fold that follows the last agent waits half a second, so its check is seen first.
+*/
+.pa-tree {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 440ms var(--pa-drawer);
+}
+.pa-tree[data-open='false'] {
+  grid-template-rows: 0fr;
+  transition-duration: 320ms;
+}
+/* Room at the sides for the shadow of the keys in a question. */
+.pa-tree-in {
+  min-height: 0;
+  margin: 0 -6px;
+  padding: 0 6px;
+  overflow: hidden;
+  transition: opacity 320ms var(--pa-out) 70ms;
+}
+.pa-tree[data-open='false'] > .pa-tree-in {
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+.pa-tree[data-open='false'][data-auto='true'],
+.pa-tree[data-open='false'][data-auto='true'] > .pa-tree-in,
+.pa-tree[data-open='false'][data-auto='true'] + .pa-join::before {
+  transition-delay: 500ms;
+}
+
+/* One branch per agent, off one trunk that runs from the fork to the join. */
+.pa-branches {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pa-branches::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  bottom: 0;
+  left: 8.25px;
+  width: 1.5px;
+  border-radius: 1px 1px 0 0;
+  background: var(--pa-rail);
+}
+.pa-worker {
+  position: relative;
+  padding-left: 24px;
+  animation: pa-in 420ms var(--pa-out) calc(60ms + var(--pa-i, 0) * 40ms) backwards;
+}
+/* The branch: down the trunk, then round a corner into the agent's mark. */
+.pa-worker::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8.25px;
+  width: 12px;
+  height: 20px;
+  box-sizing: border-box;
+  border-bottom: 1.5px solid var(--pa-rail);
+  border-left: 1.5px solid var(--pa-rail);
+  border-bottom-left-radius: 9px;
+}
+.pa-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+/* A long name gives way first, down to a few letters; then the step does. Both end in "…". */
+.pa-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pa-line {
+  flex-shrink: 0;
+  /* All of the row but the mark, two gaps and 5em kept for the name. */
+  max-width: calc(100% - 38px - 5em);
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--pa-soft);
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The words rise in on their own box, so the box itself ends in "…". */
+.pa-line > .pa-swap {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+/* One mark per agent: not started, running, has a question, back, failed, skipped. */
+.pa-mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+.pa-mark svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+}
+.pa-ring {
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.5;
+}
+.pa-spin circle {
+  stroke: var(--pa-soft);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 22 16;
+  transform-origin: center;
+  animation: pa-spin 800ms linear infinite;
+}
+/* A flag is a ring with a point in it, so it is not told by colour alone. */
+.pa-flag circle {
+  stroke: var(--pa-amber);
+  stroke-width: 1.7;
+  animation: pa-tick 320ms var(--pa-out) both;
+}
+.pa-flag .pa-point {
+  fill: var(--pa-amber);
+  stroke: none;
+}
+/* A fail is a bare "!", never a ×. */
+.pa-fail {
+  animation: pa-tick 320ms var(--pa-out) both;
+}
+.pa-fail path {
+  stroke: var(--pa-red);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+.pa-fail circle {
+  fill: var(--pa-red);
+}
+.pa-check {
+  stroke: var(--pa-soft);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 14;
+  animation: pa-draw 360ms var(--pa-out) 80ms both;
+}
+.pa-check-done {
+  stroke: var(--pa-green);
+}
+.pa-working {
+  background-image: linear-gradient(100deg, var(--pa-soft) 36%, #fff 50%, var(--pa-soft) 64%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pa-swap {
+  display: inline-block;
+  animation: pa-tick 320ms var(--pa-out) both;
+}
+.pa-swap.pa-working {
+  animation:
+    pa-tick 320ms var(--pa-out) both,
+    pa-shimmer 2200ms linear infinite;
+}
+
+/* The question of a stuck agent, in its own branch ------------------------------------------------------------ */
+
+.pa-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--pa-drawer);
+}
+.pa-fold[data-open='true'] {
+  grid-template-rows: 1fr;
+  transition-duration: 440ms;
+}
+.pa-fold-in {
+  min-height: 0;
+  margin: 0 -6px;
+  padding: 0 6px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+.pa-fold[data-open='true'] > .pa-fold-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 320ms var(--pa-out) 70ms,
+    transform 440ms var(--pa-out) 70ms;
+}
+.pa-ask {
+  margin: 2px 0 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.pa-question {
+  font-size: 13.5px;
+  line-height: 20px;
+}
+/*
+  Keys share the row equally. A label that does not fit is never cut: its key takes the room its words need, and when
+  the two no longer fit side by side, each takes a line of its own. Words longer than the whole row wrap inside the key.
+*/
+.pa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pa-actions:first-child {
+  margin-top: 0;
+}
+.pa-actions > .pa-key {
+  flex: 1 1 0;
+  min-width: fit-content;
+}
+.pa-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.08);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  color: var(--pa-text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--kit-hover) ease,
+    box-shadow var(--kit-hover) ease,
+    transform 160ms var(--pa-out);
+}
+.pa-key[data-main='true'] {
+  background-color: #ececec;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 4px 10px -6px rgba(0, 0, 0, 0.5);
+  color: #121212;
+}
+@media (hover: hover) {
+  .pa-key:hover {
+    background-color: rgba(255, 255, 255, 0.13);
+  }
+  .pa-key[data-main='true']:hover {
+    background-color: #d2d2d2;
+  }
+}
+.pa-key:active {
+  transform: var(--kit-press-key);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 1px 1px rgba(0, 0, 0, 0.25),
+    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+}
+.pa-key:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+.pa-key[data-size='small'] {
+  flex-shrink: 0;
+  min-height: 0;
+  height: 28px;
+  padding: 0 11px;
+  white-space: nowrap;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* What an answer left out, under the card ---------------------------------------------------------------------- */
+
+/* A strip on the shell, a shade darker than the card: one quiet line that opens to who is out and why. */
+.pa-under {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--pa-drawer);
+}
+.pa-under[data-open='true'] {
+  grid-template-rows: 1fr;
+  transition-duration: 440ms;
+}
+.pa-under-in {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+.pa-under[data-open='true'] > .pa-under-in {
+  opacity: 1;
+  transition: opacity 320ms var(--pa-out) 120ms;
+}
+.pa-under-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0 0 20px 20px;
+  background: none;
+  color: var(--pa-soft);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--kit-hover) ease;
+}
+.pa-under-head:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+.pa-left-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--pa-drawer);
+}
+.pa-left-fold[data-open='true'] {
+  grid-template-rows: 1fr;
+  transition-duration: 440ms;
+}
+.pa-left {
+  display: grid;
+  gap: 12px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 20px;
+  overflow: hidden;
+  list-style: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+.pa-left-fold[data-open='true'] > .pa-left {
+  opacity: 1;
+  transition: opacity 320ms var(--pa-out) 70ms;
+}
+.pa-left-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* Room under the last one, inside the fold, so it closes to nothing. */
+.pa-left-row:last-child {
+  padding-bottom: 16px;
+}
+.pa-left-words {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.pa-left-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.pa-left-reason {
+  color: var(--pa-soft);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.pa-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A narrow card: what an agent is doing goes under its name, and the keys stand one over the other. */
+@container (max-width: 340px) {
+  .pa-row {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 0 10px;
+    padding: 5px 0;
+  }
+  .pa-row .pa-mark {
+    grid-row: span 2;
+    align-self: start;
+    margin-top: 6px;
+  }
+  .pa-line {
+    max-width: none;
+    margin-left: 0;
+    text-align: left;
+  }
+  .pa-actions {
+    flex-direction: column;
+  }
+  .pa-actions > .pa-key {
+    flex: none;
+  }
+  /* The chevron alone says it opens: the word is kept for a screen reader only. */
+  .pa-more-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@keyframes pa-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes pa-tick {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes pa-draw {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pa-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* A picture: no motion, the band of light caught halfway. */
+.pa[data-still='true'],
+.pa[data-still='true'] *,
+.pa[data-still='true'] *::before,
+.pa[data-still='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.pa[data-still='true'] .pa-working {
+  background-position: 50% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa,
+  .pa *,
+  .pa *::before,
+  .pa *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  .pa-working {
+    background-image: none;
+    color: var(--pa-soft);
+  }
+}

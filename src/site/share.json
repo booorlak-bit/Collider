@@ -1,0 +1,307 @@
+{
+  "after-the-call": {
+    "name": "After the call",
+    "blurb": "What happened on a call an agent took, on one card: the call as one strip of both voices, what waits for you, what it did, and what was said. Every line plays the call from its own moment."
+  },
+  "agent-handoff": {
+    "name": "Agent handoff",
+    "blurb": "The agent hands a job to a person with a short packet: why it stopped, what it found, what it would do. Then it takes the job back."
+  },
+  "agent-picker": {
+    "name": "Agent picker",
+    "blurb": "Pick the model, how hard it works, and the model its sub-agents run on, from one key in the prompt box."
+  },
+  "agents-in-parallel": {
+    "name": "Agents in parallel",
+    "blurb": "One job split across several agents that run at the same time, drawn as a fork and a join. One gets stuck and asks in its own row, and the others keep going."
+  },
+  "answer-actions": {
+    "name": "Answer actions",
+    "blurb": "The few things to do with an answer, in one quiet row under it. Each button says what it did, right where you pressed."
+  },
+  "approval-inbox": {
+    "name": "Approval inbox",
+    "blurb": "Everything that waits for you, in one stack. Decide the top one and the next moves up."
+  },
+  "autonomy-dial": {
+    "name": "Autonomy dial",
+    "blurb": "One knob sets how much the agent does alone. The list under it shows what that means."
+  },
+  "autonomy-rail": {
+    "name": "Autonomy rail",
+    "blurb": "A knob rolls along a rail to set how much the agent does alone. The list under it shows what that means."
+  },
+  "chart-answer": {
+    "name": "Chart answer",
+    "blurb": "A question about numbers, answered with a chart. It lights the bars the answer is about and says how they were counted."
+  },
+  "checklist-review": {
+    "name": "Checklist review",
+    "blurb": "The agent checks a document against your rules. Every verdict sits in a grid: change the ones you disagree with, then send."
+  },
+  "clarifying-question": {
+    "name": "Clarifying question",
+    "blurb": "The agent stops before it acts and asks one thing, with three answers at most."
+  },
+  "code-change": {
+    "name": "Code change",
+    "blurb": "The agent proposes a code change and the person reads it before anything is written: each file’s diff in grey, with its line numbers, and one key that says how many files it will write."
+  },
+  "commands-and-mentions": {
+    "name": "Commands and mentions",
+    "blurb": "Type “/” for a tool or “@” for a person or a file. A menu opens beside what you typed, and what you pick becomes a chip in the text."
+  },
+  "confidence-threshold": {
+    "name": "Confidence threshold",
+    "blurb": "A fader sets how sure the agent must be to act alone. Its past decisions stand above it as dots, and every one answers as you drag."
+  },
+  "connect-a-source": {
+    "name": "Connect a source",
+    "blurb": "One row per tool the agent can read, with what it will look for there. Connecting turns the key into Cancel, then a check, and the agent starts looking."
+  },
+  "critical-alert": {
+    "name": "Critical alert",
+    "blurb": "The agent stopped something that cannot wait. The card says what it held and why, pages the next person if nobody answers, and makes the way out that cannot be taken back a key you hold down."
+  },
+  "data-table": {
+    "name": "Data table",
+    "blurb": "Runs, approvals and agents in one table, with tabs to switch. Pick rows and a bar rises from the foot; on a phone it turns into a list."
+  },
+  "decide-first": {
+    "name": "Decide first, then reveal",
+    "blurb": "You make your call before you see the agent’s. Then the two sit side by side."
+  },
+  "document-annotations": {
+    "name": "Document annotations",
+    "blurb": "The agent’s notes stand in the margin, level with the words they are about. Select any words to add your own, or to ask about them."
+  },
+  "draft-to-send": {
+    "name": "Draft to send",
+    "blurb": "The agent wrote an email for you to send. It shows who gets it, lets you change any word where it stands, and nothing leaves until you press Send."
+  },
+  "dry-run-preview": {
+    "name": "Dry-run preview",
+    "blurb": "The agent rehearses a big action on your real data and shows what would change. Nothing happens until you say so."
+  },
+  "edit-and-resend": {
+    "name": "Edit and resend",
+    "blurb": "Change what you asked, right where you asked it. Each send is a version, and the message and its answer switch together."
+  },
+  "evidence-beside-verdict": {
+    "name": "Evidence beside verdict",
+    "blurb": "The agent’s verdicts on one side, the document on the other. Pick a rule and the page glides to the words it rests on."
+  },
+  "failed-answer": {
+    "name": "Failed answer",
+    "blurb": "An answer that stops before its end keeps every word that arrived, says in one line what went wrong and what happens next, and offers the one key that helps."
+  },
+  "failed-step": {
+    "name": "Failed step",
+    "blurb": "A run stops at the step that broke, says why, and picks up from there."
+  },
+  "file-made": {
+    "name": "File made",
+    "blurb": "The agent made a file and hands it over. The card says what the file is and what is in it before anyone opens it: its sheets by name and their first rows, with a preview that opens in place."
+  },
+  "files-edited": {
+    "name": "Files edited",
+    "blurb": "What the agent just wrote, file by file: how many lines each one gained and lost, its lines one press away, and a way to put back one file or all of them."
+  },
+  "fill-from-a-file": {
+    "name": "Fill from a file",
+    "blurb": "Drop a file on a form and the agent fills it in. Every value points at the words it came from, and what it could not find or is unsure of waits for you."
+  },
+  "form-in-chat": {
+    "name": "Small form in chat",
+    "blurb": "When the agent needs a few details, it asks for all of them at once in a small form in the chat, filled in where it could. What it filled says where it came from, until you change it."
+  },
+  "found-for-you": {
+    "name": "Found for you",
+    "blurb": "What the agent found in a connected tool, one finding at a time, with the words it read and why it picked them. Use it, skip it, or say which doc wins."
+  },
+  "generated-images": {
+    "name": "Generated images",
+    "blurb": "The agent made four images. Take one large with variations under it, or put two under one line and drag it to compare. Whatever is chosen is always clear, and every variation says which image it came from."
+  },
+  "hand-over": {
+    "name": "Hand over to a person",
+    "blurb": "Inside a chat, the agent offers a person for what it should not decide alone, passes on a short brief, and steps back while they talk."
+  },
+  "heard-it-right": {
+    "name": "Heard it right?",
+    "blurb": "What it heard you say, with only the words it is not sure of marked. One press on a word shows both ways it could have heard it, and nothing is done until every marked word is settled."
+  },
+  "hire-an-agent": {
+    "name": "Hire an agent"
+  },
+  "inline-check": {
+    "name": "Inline check",
+    "blurb": "The agent checks what you named right where it names it. Each address is a chip that shimmers while the tool runs, then turns green, red or amber, and the verdict types in after it."
+  },
+  "listen-in-and-take-over": {
+    "name": "Listen in and take over",
+    "blurb": "A person listens to an agent’s live call as it is said. When the call goes past what the agent may do, one line says so, and one press takes over without the caller hearing silence."
+  },
+  "long-run-progress": {
+    "name": "Long-run progress",
+    "blurb": "A job that takes minutes, not seconds. One card says what it is doing, how far it is and how long still, and that it is safe to leave."
+  },
+  "low-confidence-highlight": {
+    "name": "Low-confidence highlight",
+    "blurb": "The agent marks what it is not sure of. You settle each one with a click and leave the rest alone."
+  },
+  "map-and-places": {
+    "name": "Map and places",
+    "blurb": "The agent found a few places and shows them on a calm map and in a list that move together. Every place says how far it is and whether it is open now; pick one and the walk there draws in."
+  },
+  "masked-before-sending": {
+    "name": "Masked before sending",
+    "blurb": "A text is about to leave for another service. The personal details in it are covered first, each cover as wide as its words, and you can let one through before you send."
+  },
+  "memory-notice": {
+    "name": "Memory notice",
+    "blurb": "When the agent keeps something about you for later chats, a quiet line under its answer says what, in plain words. Press it to change the words or forget them, right there."
+  },
+  "named-reviewer": {
+    "name": "Named reviewer",
+    "blurb": "A sign-off that belongs to one person by name, not to “a reviewer”. Their name is on the card and on the key, and passing it on moves it to one other person."
+  },
+  "onboarding-that-fills-itself": {
+    "name": "Onboarding that fills itself"
+  },
+  "options-side-by-side": {
+    "name": "Options side by side",
+    "blurb": "The agent found a few ways to do it and lays them side by side, the same facts on the same rows, with a Pick key under each. Its own lean is marked, never picked for you."
+  },
+  "order-summary": {
+    "name": "Order summary",
+    "blurb": "The agent put an order together and asks you to pay. Change a count or take a line out and the sums follow; the white key always says the exact total, and nothing is charged until you press it."
+  },
+  "pick-a-time": {
+    "name": "Pick a time",
+    "blurb": "The agent found the times that suit everyone. Pick a day, pick a time, and one key books it; the card then becomes the meeting. The time zone never leaves the card."
+  },
+  "plan-check-beside-the-drawing": {
+    "name": "Plan check beside the drawing"
+  },
+  "plan-that-ticks-off": {
+    "name": "Plan that ticks off",
+    "blurb": "The agent’s plan, ticking off as it goes. When it needs you, the question opens inside the step it holds up."
+  },
+  "prompt-box": {
+    "name": "Prompt box",
+    "blurb": "Where you tell the agent what to do. It keeps taking messages while the agent works, and lines them up."
+  },
+  "read-a-receipt": {
+    "name": "Read a receipt",
+    "blurb": "Drop a photo of a receipt and the agent squares it, reads it and fills the expense. Each value lights its words on the photo, with a lens to read them, and what the print left unclear waits for you."
+  },
+  "read-back-before-acting": {
+    "name": "Read back before acting",
+    "blurb": "Before an agent on a call does something that cannot be taken back, it says the action aloud in full while the facts fill in. A spoken yes lights the key, and only a tap sends."
+  },
+  "record-card": {
+    "name": "Record card",
+    "blurb": "The agent found a record in another system and shows it as facts, with quick actions. Every action says which system it lands in, and the card says when its data was read."
+  },
+  "reply-to-a-line": {
+    "name": "Reply to a line",
+    "blurb": "Ask about one line of a long answer, not all of it. Select the words, press Reply, and they ride along with your question, so both of you know exactly what you mean."
+  },
+  "review-coverage": {
+    "name": "Review coverage",
+    "blurb": "A batch the agent prepared, with a bar of what you actually opened. Flagged ones first, then a spot check, then approve."
+  },
+  "review-findings": {
+    "name": "Review findings",
+    "blurb": "What the agent found, as a list in the chat. Pick what to fix, press once, and watch the fixes go in one by one."
+  },
+  "risk-tiered-approval": {
+    "name": "Risk-tiered approval",
+    "blurb": "Small actions run on their own. Only the risky one stops and waits for you."
+  },
+  "run-timeline": {
+    "name": "Run timeline",
+    "blurb": "A run laid out along time. Every step is a bar on its own lane, so you see where the time went and what waited for a person."
+  },
+  "sample-before-scale": {
+    "name": "Sample before scale",
+    "blurb": "Before the agent does something 1,200 times, it does it five times for real and stops. You check the five, mark any that is wrong, and only then does the rest run."
+  },
+  "scheduled-task": {
+    "name": "Scheduled task",
+    "blurb": "The agent set up a task that runs on a clock and shows it before it is scheduled. Before and after, the card says when it runs next and what it can touch, and a switch in its corner pauses it in one press."
+  },
+  "show-the-math": {
+    "name": "Show the math",
+    "blurb": "A figure the agent worked out, with the working under it and what it ruled out folded away. Count a line back in and the figure rolls."
+  },
+  "side-panel": {
+    "name": "Side panel",
+    "blurb": "A long result opens beside the chat, so you can read it while you keep talking. Every rewrite is a new version, and the chat and the panel always point at the same one."
+  },
+  "source-linked-claims": {
+    "name": "Source-linked claims",
+    "blurb": "Every claim in an answer opens the passage it came from. A line with no source says so."
+  },
+  "spend-limit": {
+    "name": "Spend limit",
+    "blurb": "What the agent has spent against its limit, as one figure and one meter. Before a step that would go over, it stops and asks, and the meter shows how far over that step would land."
+  },
+  "step-states": {
+    "name": "Step states",
+    "blurb": "Every run as a row of small marks, one for each step, so a list of runs reads at a glance: what is done, what runs, what waits for you."
+  },
+  "stop-to-a-safe-state": {
+    "name": "Stop to a safe state",
+    "blurb": "Stop does not cut the agent off mid-item. It finishes the one in hand, shows where things stand, and lets you go on or go back."
+  },
+  "streamed-answer": {
+    "name": "Streamed answer",
+    "blurb": "The answer as it arrives: at an even pace, never half-formatted, and the page follows only while you are at the end."
+  },
+  "suggestion-chips": {
+    "name": "Suggestion chips",
+    "blurb": "A few things to ask, as chips over the box. A press writes the prompt into the box and leaves the sending to you."
+  },
+  "take-the-wheel": {
+    "name": "Take the wheel",
+    "blurb": "The agent works on a screen you can watch, its pointer on it. One key takes the wheel: the screen is yours until you hand it back, and the agent picks up from where you left it."
+  },
+  "talk-to-type": {
+    "name": "Talk to type",
+    "blurb": "Hold the mic and talk: the words land in the box as you say them, and your voice runs along its edge. Slide away to throw a take out, slide up to keep it listening. Nothing is sent until you have read the words and fixed what was misheard."
+  },
+  "teach-a-rule": {
+    "name": "Teach it a rule",
+    "blurb": "You corrected the agent once. The card shows the change, the rule it takes from it and how far that rule would reach, so one fix becomes a rule only when you say so."
+  },
+  "thinking-line": {
+    "name": "Thinking line",
+    "blurb": "One line says what the agent is doing right now. Open it to follow every step."
+  },
+  "tool-call": {
+    "name": "Tool call",
+    "blurb": "One row for each tool the agent uses. It says in plain words what the tool is doing, then what came back."
+  },
+  "tool-permissions": {
+    "name": "Tool permissions",
+    "blurb": "Each tool the agent can use is set to Allow, Ask or Off. When it asks, the answer can change the panel right where you see it."
+  },
+  "undo-window": {
+    "name": "Undo window",
+    "blurb": "The agent acts on its own, tells you, and gives you ten seconds to take it back."
+  },
+  "voice-session": {
+    "name": "Voice session",
+    "blurb": "A live voice call with an agent. One figure shows who is talking, one word says whether it listens, thinks or speaks, and Mute and End never leave their place."
+  },
+  "what-changed": {
+    "name": "What changed",
+    "blurb": "A side panel with every change the agent made, a few lines each. Read them, step through them, undo the one you do not want."
+  },
+  "while-you-were-away": {
+    "name": "While you were away",
+    "blurb": "What the agent did while you were gone, in one sentence and three tiers of risk. Open a tier to see each change, undo what you still can, and answer what waits."
+  }
+}

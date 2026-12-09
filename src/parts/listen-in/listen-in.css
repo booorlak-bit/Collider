@@ -1,0 +1,523 @@
+.li {
+  --li-surface: #1b1b1b;
+  --li-text: #f2f2f2;
+  --li-soft: rgba(214, 214, 214, 0.62);
+  --li-faint: rgba(255, 255, 255, 0.5);
+  --li-hair: rgba(255, 255, 255, 0.07);
+  --li-amber: #f5b544;
+  /* What arrives or settles: fast off the mark, then a long soft landing. */
+  --li-out: var(--kit-quint);
+  /* Room that opens or closes. */
+  --li-drawer: var(--kit-drawer);
+  /* What leaves is short and starts at once. */
+  --li-leave: var(--kit-exit);
+
+  width: 100%;
+  max-width: 460px;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 20px;
+  outline: none;
+  background: var(--li-surface);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  color: var(--li-text);
+  font-size: 14px;
+  text-align: left;
+  /* The layout answers the card's own width, not the window's. */
+  container-type: inline-size;
+  animation: li-in 460ms var(--li-out) backwards;
+}
+
+/* Head: who is on the line, what about, how long, and who speaks for your side -------------------------------- */
+
+.li-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.li-who {
+  min-width: 0;
+}
+.li-title {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* What the call is about, then the time. A long topic is cut short; the time never is. */
+.li-detail {
+  display: flex;
+  min-width: 0;
+  margin-top: 2px;
+  color: var(--li-soft);
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.li-about {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.li-join {
+  flex-shrink: 0;
+  white-space: pre;
+}
+/* A digit rolls in from below the line and out above it, like a counter's wheel. */
+.li-time {
+  display: inline-flex;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.li-digit {
+  position: relative;
+  display: inline-block;
+}
+.li-digit-now {
+  display: inline-block;
+}
+.li-digit-now[data-fresh='true'] {
+  animation: li-roll-in 320ms var(--li-out) backwards;
+}
+.li-digit-gone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  user-select: none;
+  animation: li-roll-out 180ms var(--li-leave) forwards;
+}
+
+/* The pill keeps the width of its longest words, so it never jumps as they swap. */
+.li-pill {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 9px;
+  overflow: hidden;
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--li-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.li-pill .li-turn {
+  gap: 6px;
+}
+
+/* Words that swap in place share one cell, in the pill and on the key: the old fade out where they stand, the new
+   rise 5px into it. */
+.li-turn {
+  display: inline-flex;
+  align-items: center;
+  grid-area: 1 / 1;
+  transition:
+    opacity 320ms var(--li-out) 40ms,
+    transform 320ms var(--li-out) 40ms;
+}
+.li-turn[data-on='false'] {
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 170ms var(--li-leave),
+    transform 0s 170ms;
+}
+
+/* The live meter: three short bars, up while anyone talks, easing down to rest while nobody does. */
+.li-live {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 10px;
+}
+.li-live > i {
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleY(0.3);
+  transition: transform 240ms var(--li-out);
+}
+/* With a level from the app, a frame loop moves the bars from here; with none, they rise to stand here. */
+.li-live[data-live='true'][data-follow='true'] > i {
+  transition: none;
+}
+.li-live[data-live='true'] > i:nth-child(1) {
+  transform: scaleY(0.67);
+}
+.li-live[data-live='true'] > i:nth-child(2) {
+  transform: scaleY(0.79);
+}
+.li-live[data-live='true'] > i:nth-child(3) {
+  transform: scaleY(0.59);
+}
+
+/* The transcript -------------------------------------------------------------------------------------------- */
+
+/* A sunk pane of a fixed height, so the key under it never moves. The newest words sit at its foot and older ones
+   slide up; scroll up to read them again. An edge fades only while there is more past it. */
+.li-transcript {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+.li-transcript:has(.li-window:focus-visible) {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+.li-window {
+  --li-fade-top: 0px;
+  --li-fade-end: 0px;
+  display: flex;
+  flex-direction: column;
+  height: 150px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-anchor: none;
+  outline: none;
+  /* No bar: the faded edges say there is more, and the words keep the pane's full width. */
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 var(--li-fade-top),
+    #000 calc(100% - var(--li-fade-end)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 var(--li-fade-top),
+    #000 calc(100% - var(--li-fade-end)),
+    transparent
+  );
+}
+/* Safari before 18.2 knows only this. */
+.li-window::-webkit-scrollbar {
+  display: none;
+}
+.li-window[data-top='true'] {
+  --li-fade-top: 28px;
+}
+.li-window[data-end='true'] {
+  --li-fade-end: 28px;
+}
+/* Pushed to the foot while the lines are few. It clips the lines while they slide up, so the slide never adds room
+   to scroll into. */
+.li-log {
+  flex-shrink: 0;
+  margin-top: auto;
+  overflow: clip;
+}
+.li-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* One line: who says it, in a column of its own, then what they say. */
+.li-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+  animation: li-in 340ms var(--li-out) backwards;
+}
+.li-label {
+  overflow: hidden;
+  color: var(--li-faint);
+  font-size: 12.5px;
+  font-weight: 500;
+  /* The same line height as the words, so the name sits on the line of the first of them. */
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.li-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: break-word;
+}
+/* A person's words land one at a time; those still to come hold their room, so the transcript never jumps. */
+.li-word {
+  display: inline-block;
+  animation: li-word 260ms var(--li-out) backwards;
+}
+.li-untyped {
+  opacity: 0;
+}
+
+/* The flag: an amber ring with a point in it, where the name would be. The only amber on the card. */
+.li-flag .li-label {
+  display: flex;
+  align-items: center;
+  height: 20px;
+}
+.li-flag svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+}
+.li-ring {
+  stroke: var(--li-amber);
+  stroke-width: 1.7;
+  stroke-dasharray: 38;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: li-draw 420ms var(--li-out) 80ms backwards;
+}
+.li-point {
+  fill: var(--li-amber);
+  animation: li-fade 240ms ease 300ms backwards;
+}
+
+/* A moment in the call: a faint line with the words in its middle. The two halves draw out from the words. */
+.li-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--li-faint);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  animation: li-fade 320ms ease backwards;
+}
+.li-mark::before,
+.li-mark::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--li-hair);
+  animation: li-line 460ms var(--li-out) 60ms backwards;
+}
+.li-mark::before {
+  transform-origin: right center;
+}
+.li-mark::after {
+  transform-origin: left center;
+}
+
+/* The foot: the one key ------------------------------------------------------------------------------------- */
+
+.li-fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 320ms var(--li-drawer);
+}
+.li-fold[data-open='false'] {
+  grid-template-rows: 0fr;
+}
+/* Leaving, the key fades in 140ms while its room closes in 320ms, so it is gone before its room is.
+   The room at the sides and below keeps the key's shadow and focus ring inside the clip. */
+.li-fold-in {
+  min-height: 0;
+  margin: 0 -6px -6px;
+  padding: 0 6px 6px;
+  overflow: hidden;
+  transition: opacity 320ms var(--li-out) 70ms;
+}
+.li-fold[data-open='false'] > .li-fold-in {
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+.li-foot {
+  padding-top: 16px;
+}
+
+/* One key in one place, as wide as the card. Both of its words share one cell. */
+.li-key {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.08);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  color: var(--li-text);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 300ms ease,
+    background-image 300ms ease,
+    box-shadow 300ms ease,
+    color 300ms ease,
+    transform 160ms var(--li-out);
+}
+/* While a flag waits, and while the call is yours, it is the one main action: a white key. */
+.li-key[data-main='true'] {
+  background-color: #ececec;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 4px 10px -6px rgba(0, 0, 0, 0.5);
+  color: #121212;
+}
+@media (hover: hover) {
+  .li-key:hover {
+    background-color: rgba(255, 255, 255, 0.13);
+    transition-duration: var(--kit-hover);
+  }
+  .li-key[data-main='true']:hover {
+    background-color: #d2d2d2;
+  }
+}
+.li-key:active {
+  transform: var(--kit-press-key);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 1px 1px rgba(0, 0, 0, 0.25),
+    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+}
+.li-key:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* The key's shortcut, printed on it as a key cap. A touch screen has no T to press. */
+.li-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 10px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--li-text);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 20px;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+.li-key[data-main='true'] .li-kbd {
+  background: rgba(0, 0, 0, 0.09);
+  color: #2a2a2a;
+}
+@media (hover: none) {
+  .li-kbd {
+    display: none;
+  }
+}
+
+.li-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A narrow card: a narrower name column and less room round the transcript. */
+@container (max-width: 340px) {
+  .li-item {
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+  .li-transcript {
+    padding: 12px;
+  }
+}
+
+@keyframes li-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes li-roll-in {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
+@keyframes li-roll-out {
+  to {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+}
+@keyframes li-word {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes li-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes li-draw {
+  from {
+    stroke-dashoffset: 38;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes li-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* A picture: no motion. */
+.li[data-still='true'],
+.li[data-still='true'] *,
+.li[data-still='true'] *::before,
+.li[data-still='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.li[data-still='true'] .li-digit-gone {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .li,
+  .li *,
+  .li *::before,
+  .li *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
