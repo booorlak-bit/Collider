@@ -7,7 +7,12 @@
   --cf-amber: var(--kit-amber);
   --cf-red: var(--kit-red);
   --cf-green: var(--kit-green);
-  --cf-white: rgb(var(--kit-ink) / calc(0.88 * var(--kit-ink-k)));
+  /* What the agent does alone: white in dark, a light grey in light, so the amber and red stand out from it. */
+  --cf-white: color-mix(
+    in srgb,
+    rgb(var(--kit-ink) / calc(0.88 * var(--kit-ink-k))),
+    #c4c4c4 calc(var(--kit-flip) * 100%)
+  );
   /* What arrives or settles: quick off the mark, then a long soft landing. */
   --cf-out: var(--kit-quint);
   /* The cap and its line glide this long to a new value; a drag carries them with no delay. */
@@ -181,7 +186,11 @@
   clip-path: inset(0 calc(100% - var(--cf-at) * 100%) 0 0);
 }
 .cf-fill[data-side='alone'] {
-  background: rgb(var(--kit-ink) / calc(0.6 * var(--kit-ink-k)));
+  background: color-mix(
+    in srgb,
+    rgb(var(--kit-ink) / calc(0.6 * var(--kit-ink-k))),
+    #b8b8b8 calc(var(--kit-flip) * 100%)
+  );
   clip-path: inset(0 0 0 calc(var(--cf-at) * 100%));
 }
 .cf-ticks {

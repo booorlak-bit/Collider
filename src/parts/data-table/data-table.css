@@ -210,17 +210,13 @@
 }
 .dt-key[data-look='red'] {
   background-color: var(--dt-red);
-  background-image: linear-gradient(
-    180deg,
-    rgb(var(--kit-glint) / calc(0.28 * var(--kit-glint-k))),
-    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
-  );
+  background-image: var(--kit-sheen-red);
   box-shadow:
-    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.45 * var(--kit-glint-k))),
+    inset 0 1px 0 var(--kit-red-edge),
     inset 0 -1px 0 rgb(var(--kit-shade) / calc(0.06 * var(--kit-shade-k))),
     0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
     0 4px 10px -6px rgb(var(--kit-shade) / calc(0.5 * var(--kit-shade-k)));
-  color: color-mix(in srgb, #2a0b07, #1a0704 calc(var(--kit-flip) * 100%));
+  color: var(--kit-on-red);
 }
 @media (hover: hover) {
   .dt-key[data-look='red']:hover {

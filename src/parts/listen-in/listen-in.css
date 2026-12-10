@@ -414,8 +414,8 @@
     color 300ms ease;
 }
 .li-key[data-main='true'] .li-kbd {
-  background: rgb(var(--kit-shade) / calc(0.09 * var(--kit-shade-k)));
-  color: color-mix(in srgb, #2a2a2a, rgba(0, 0, 0, 0.09) calc(var(--kit-flip) * 100%));
+  background: color-mix(in srgb, rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.14) calc(var(--kit-flip) * 100%));
+  color: color-mix(in srgb, #2a2a2a, rgba(247, 247, 247, 0.8) calc(var(--kit-flip) * 100%));
 }
 @media (hover: none) {
   .li-kbd {

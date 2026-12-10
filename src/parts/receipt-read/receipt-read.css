@@ -433,7 +433,7 @@
 
 /* A photo of a receipt, drawn. Bring your own photo instead: an img cut to the receipt. */
 .rr-receipt text {
-  fill: color-mix(in srgb, #232323, rgba(0, 0, 0, 0.05) calc(var(--kit-flip) * 100%));
+  fill: #232323;
   font-family: var(--rr-mono);
 }
 .rr-receipt .rr-r-bold {

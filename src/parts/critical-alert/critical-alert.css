@@ -83,13 +83,13 @@
     opacity 240ms ease,
     transform 360ms var(--al-out);
 }
-/* A dark "!" on the red: 8 to 1. */
+/* A "!" on the red: dark in the dark theme, white in the light one. */
 .al-bang {
-  stroke: color-mix(in srgb, #141414, rgba(0, 0, 0, 0.04) calc(var(--kit-flip) * 100%));
+  stroke: var(--kit-on-red);
   stroke-width: 2.3;
 }
 .al-bang circle {
-  fill: color-mix(in srgb, #141414, rgba(0, 0, 0, 0.04) calc(var(--kit-flip) * 100%));
+  fill: var(--kit-on-red);
   stroke: none;
 }
 .al-tick {

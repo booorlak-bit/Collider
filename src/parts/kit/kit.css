@@ -59,6 +59,10 @@
   --kit-shadow-main-down: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(0, 0, 0, 0.05), 0 1px 1px rgba(0, 0, 0, 0.3);
   /* The light along the main key's top edge, and down its face. */
   --kit-main-edge: #ffffff;
+  /* The red key: its words, its sheen and the light along its top. */
+  --kit-on-red: #2a0b07;
+  --kit-sheen-red: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+  --kit-red-edge: rgba(255, 255, 255, 0.45);
   --kit-sheen-main: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
   --kit-shadow-chip:
     inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.25);
@@ -147,6 +151,9 @@
   --kit-main-hover: #363636;
   --kit-on-main: #f7f7f7;
   --kit-main-edge: rgba(255, 255, 255, 0.16);
+  --kit-on-red: #ffffff;
+  --kit-sheen-red: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+  --kit-red-edge: rgba(255, 255, 255, 0.22);
   --kit-sheen-main: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
 
   --kit-shadow-card:
@@ -282,17 +289,13 @@
 }
 .kit-button:where([data-variant='danger']) {
   background-color: var(--kit-red);
-  background-image: linear-gradient(
-    180deg,
-    rgb(var(--kit-glint) / calc(0.28 * var(--kit-glint-k))),
-    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
-  );
+  background-image: var(--kit-sheen-red);
   box-shadow:
-    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.45 * var(--kit-glint-k))),
+    inset 0 1px 0 var(--kit-red-edge),
     inset 0 -1px 0 rgb(var(--kit-shade) / calc(0.06 * var(--kit-shade-k))),
     0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
     0 4px 10px -6px rgb(var(--kit-shade) / calc(0.5 * var(--kit-shade-k)));
-  color: color-mix(in srgb, #2a0b07, #1a0704 calc(var(--kit-flip) * 100%));
+  color: var(--kit-on-red);
 }
 @media (hover: hover) {
   .kit-button:where(:hover:not(:disabled, [aria-disabled='true']:not([aria-busy='true']))) {

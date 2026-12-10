@@ -186,7 +186,7 @@ export function PartPage({
                   setView(item.id);
                   setFrozen(false);
                 }}
-                className={`h-8 rounded-[10px] px-3 text-[13px] font-medium transition-colors ${
+                className={`inline-flex h-8 items-center rounded-[10px] px-3 text-[13px] font-medium leading-[18px] transition-colors ${
                   view === item.id ? 'bg-chip-on text-ink' : 'text-soft hover:bg-chip hover:text-ink'
                 }`}
               >

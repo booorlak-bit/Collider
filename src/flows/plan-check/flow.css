@@ -690,7 +690,7 @@
   stroke-width: 1.3;
 }
 .pc-gap {
-  stroke: color-mix(in srgb, #232323, rgba(0, 0, 0, 0.05) calc(var(--kit-flip) * 100%));
+  stroke: color-mix(in srgb, #232323, var(--kit-surface) calc(var(--kit-flip) * 100%));
   stroke-width: 3.4;
 }
 .pc-glass {
