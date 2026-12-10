@@ -2,6 +2,9 @@
 
 import { useEffect, useRef } from 'react';
 
+import { drawPalette } from './draw-palette';
+import { currentTheme, THEME_EVENT } from './theme';
+
 const RAD = Math.PI / 180;
 /** Where a knob rests between turns, in degrees from the line that points at the title. Below that line is positive. */
 const STOPS = [27, 9, -10, -28];
@@ -39,6 +42,7 @@ export function HeroBackdrop() {
     if (!canvas || !box || !ctx) return;
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pal = drawPalette(currentTheme());
     let wide = 0;
     let tall = 0;
     let ratio = 1;
@@ -66,11 +70,11 @@ export function HeroBackdrop() {
       c.scale(ratio, ratio);
 
       const face = c.createLinearGradient(0, y - body, 0, y + body);
-      face.addColorStop(0, '#272727');
-      face.addColorStop(0.5, '#1c1c1c');
-      face.addColorStop(1, '#141414');
+      face.addColorStop(0, pal.c('#272727'));
+      face.addColorStop(0.5, pal.c('#1c1c1c'));
+      face.addColorStop(1, pal.c('#141414'));
       c.save();
-      c.shadowColor = 'rgba(0, 0, 0, 0.55)';
+      c.shadowColor = pal.c('rgba(0, 0, 0, 0.55)');
       c.shadowBlur = 46 * unit * ratio;
       c.shadowOffsetY = 20 * unit * ratio;
       c.fillStyle = face;
@@ -81,9 +85,9 @@ export function HeroBackdrop() {
 
       // The edge catches the light at the top and loses it on the way down.
       const edge = c.createLinearGradient(0, y - body, 0, y + body);
-      edge.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
-      edge.addColorStop(0.45, 'rgba(255, 255, 255, 0.07)');
-      edge.addColorStop(1, 'rgba(255, 255, 255, 0.02)');
+      edge.addColorStop(0, pal.c('rgba(255, 255, 255, 0.16)'));
+      edge.addColorStop(0.45, pal.c('rgba(255, 255, 255, 0.07)'));
+      edge.addColorStop(1, pal.c('rgba(255, 255, 255, 0.02)'));
       c.strokeStyle = edge;
       c.lineWidth = 1;
       c.beginPath();
@@ -94,16 +98,16 @@ export function HeroBackdrop() {
       const well = body - 78 * unit;
       if (well > 0) {
         const sunk = c.createLinearGradient(0, y - well, 0, y + well);
-        sunk.addColorStop(0, '#111111');
-        sunk.addColorStop(1, '#1a1a1a');
+        sunk.addColorStop(0, pal.c('#111111'));
+        sunk.addColorStop(1, pal.c('#1a1a1a'));
         c.fillStyle = sunk;
         c.beginPath();
         c.arc(x, y, well, 0, Math.PI * 2);
         c.fill();
         const lip = c.createLinearGradient(0, y - well, 0, y + well);
-        lip.addColorStop(0, 'rgba(0, 0, 0, 0.6)');
-        lip.addColorStop(0.55, 'rgba(255, 255, 255, 0.03)');
-        lip.addColorStop(1, 'rgba(255, 255, 255, 0.08)');
+        lip.addColorStop(0, pal.c('rgba(0, 0, 0, 0.6)'));
+        lip.addColorStop(0.55, pal.c('rgba(255, 255, 255, 0.03)'));
+        lip.addColorStop(1, pal.c('rgba(255, 255, 255, 0.08)'));
         c.strokeStyle = lip;
         c.beginPath();
         c.arc(x, y, well - 0.5, 0, Math.PI * 2);
@@ -152,7 +156,7 @@ export function HeroBackdrop() {
         for (let index = -62; index <= 62; index += 1) {
           const deg = index * TICK;
           const lit = clamp((deg - rows[row] + 0.9) / 1.6, 0, 1);
-          const shade = `rgba(255, 255, 255, ${(low + (high - low) * lit).toFixed(3)})`;
+          const shade = pal.ink((low + (high - low) * lit).toFixed(3));
           const same = dots.get(shade);
           if (same) same.push(deg);
           else dots.set(shade, [deg]);
@@ -179,7 +183,7 @@ export function HeroBackdrop() {
       const ticks = new Map<string, number[]>();
       for (let index = -62; index <= 62; index += 1) {
         const lit = clamp((index * TICK - turn + 0.9) / 1.6, 0, 1);
-        const shade = `rgba(255, 255, 255, ${(0.12 + 0.72 * lit).toFixed(3)})`;
+        const shade = pal.ink((0.12 + 0.72 * lit).toFixed(3));
         const same = ticks.get(shade);
         if (same) same.push(index);
         else ticks.set(shade, [index]);
@@ -201,7 +205,7 @@ export function HeroBackdrop() {
       // The grip on the rim turns with the knob.
       ctx.lineCap = 'butt';
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.strokeStyle = pal.ink(0.08);
       ctx.beginPath();
       for (let deg = -90 + (((turn % GRIP) + GRIP) % GRIP); deg <= 90; deg += GRIP) {
         const cos = Math.cos(deg * RAD);
@@ -214,7 +218,7 @@ export function HeroBackdrop() {
       // The one white mark.
       ctx.lineCap = 'round';
       ctx.lineWidth = 5 * unit;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
+      ctx.strokeStyle = pal.ink(0.94);
       ctx.beginPath();
       ctx.moveTo(x + Math.cos(turn * RAD) * (body - 30 * unit), y + Math.sin(turn * RAD) * (body - 30 * unit));
       ctx.lineTo(x + Math.cos(turn * RAD) * (body - 58 * unit), y + Math.sin(turn * RAD) * (body - 58 * unit));
@@ -269,12 +273,23 @@ export function HeroBackdrop() {
     layout();
     draw();
 
+    const onTheme = () => {
+      pal = drawPalette(currentTheme());
+      layout();
+      draw();
+    };
+    window.addEventListener(THEME_EVENT, onTheme);
+
     const sizes = new ResizeObserver(() => {
       layout();
       draw();
     });
     sizes.observe(box);
-    if (still) return () => sizes.disconnect();
+    if (still)
+      return () => {
+        sizes.disconnect();
+        window.removeEventListener(THEME_EVENT, onTheme);
+      };
 
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
@@ -305,6 +320,7 @@ export function HeroBackdrop() {
       cancelAnimationFrame(frame);
       sizes.disconnect();
       watch.disconnect();
+      window.removeEventListener(THEME_EVENT, onTheme);
       window.removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);
     };

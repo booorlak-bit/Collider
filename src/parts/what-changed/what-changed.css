@@ -1,13 +1,13 @@
 /* A panel that slides in from the right and floats 12px off the edges, over a dimmed page.
    Its place, size, close button and motion are the house side panel's, in the dark look of this kit. */
 .wc {
-  --wc-surface: #1b1b1b;
-  --wc-text: #f2f2f2;
-  --wc-soft: rgba(214, 214, 214, 0.62);
-  --wc-faint: rgba(255, 255, 255, 0.5);
-  --wc-hair: rgba(255, 255, 255, 0.07);
-  --wc-green: #6ee7a0;
-  --wc-red: #ff8a7e;
+  --wc-surface: var(--kit-surface);
+  --wc-text: var(--kit-text);
+  --wc-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --wc-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --wc-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --wc-green: var(--kit-green);
+  --wc-red: var(--kit-red);
   /* What arrives or settles: quick off the mark, then a long soft landing. */
   --wc-out: var(--kit-quint);
   /* The panel itself, and height: the curve of a drawer. */
@@ -31,7 +31,7 @@
 .wc-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   animation: wc-overlay-show 150ms var(--kit-select);
 }
 .wc[data-state='closed'] .wc-overlay {
@@ -51,9 +51,9 @@
   border-radius: 12px;
   background: var(--wc-surface);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    0 25px 50px -12px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   outline: none;
   animation: wc-panel-show 400ms var(--wc-drawer);
 }
@@ -132,10 +132,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--wc-text);
   font-family: inherit;
   font-size: 12px;
@@ -193,7 +191,7 @@
   animation-delay: calc(var(--wc-i) * 50ms + 160ms);
 }
 .wc-change[data-at='true'] {
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k)));
 }
 /* The two lines of words at the left, and the count and the key at the right, centred on them. */
 .wc-change-head {
@@ -256,8 +254,8 @@ button.wc-pick {
   height: 16px;
   margin-top: 2px;
   border-radius: 5px;
-  background-color: rgba(255, 255, 255, 0.13);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0);
+  background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k)));
   transition:
     background-color var(--kit-hover) ease,
     box-shadow var(--kit-hover) ease,
@@ -284,8 +282,8 @@ button.wc-pick {
   transition: stroke-dashoffset 260ms var(--wc-out);
 }
 .wc-change[data-off='true'] .wc-box {
-  background-color: rgba(255, 255, 255, 0);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.2);
+  background-color: rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k)));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k)));
 }
 .wc-change[data-off='true'] .wc-box path {
   stroke-dashoffset: 1;
@@ -309,13 +307,13 @@ button.wc-pick {
   padding: 0 11px;
   border: 0;
   border-radius: 9px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--wc-text);
   font: inherit;
   font-size: 13px;
@@ -346,7 +344,7 @@ button.wc-pick {
   margin-top: 10px;
   overflow-x: auto;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k)));
   font-family: var(--wc-mono);
   font-size: 12px;
   line-height: 20px;
@@ -389,10 +387,10 @@ button.wc-pick {
   background: color-mix(in srgb, var(--wc-red) 7%, transparent);
 }
 .wc-line[data-kind='old'] .wc-sign {
-  color: color-mix(in srgb, var(--wc-red) 60%, #fff);
+  color: color-mix(in srgb, var(--wc-red) 60%, rgb(var(--kit-ink)));
 }
 .wc-line[data-kind='old'] .wc-src {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgb(var(--kit-ink) / calc(0.78 * var(--kit-ink-k)));
 }
 .wc-line[data-kind='old'] mark {
   background: color-mix(in srgb, var(--wc-red) 16%, transparent);
@@ -502,10 +500,8 @@ button.wc-pick {
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--wc-text);
   font-family: inherit;
   font-size: 12px;
@@ -547,13 +543,13 @@ button.wc-pick {
   border: 0;
   border-radius: 12px;
   /* A raised key: lit from above, a fine edge, and a soft shadow under it. */
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--wc-text);
   font: inherit;
   font-weight: 500;
@@ -567,14 +563,10 @@ button.wc-pick {
     transform 160ms var(--wc-out);
 }
 .wc-key[data-lit='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 .wc-key:active {
   transform: var(--kit-press-key);
@@ -583,24 +575,24 @@ button.wc-pick {
 @media (hover: hover) {
   .wc-close:hover,
   .wc-step:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--wc-text);
   }
   .wc-undo:hover,
   .wc-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
   /* A white key dims under the pointer. Brighter than white does not show. */
   .wc-key[data-lit='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
   .wc-more:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--wc-text);
   }
   /* A change you can tick lights its whole block under the pointer, like every other row. */
   .wc-change:has(> .wc-change-head > button.wc-pick:hover) {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
   }
 }
 .wc-close:focus-visible,
@@ -609,7 +601,7 @@ button.wc-pick {
 .wc-key:focus-visible,
 button.wc-pick:focus-visible,
 .wc-more:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .wc-more:focus-visible {
@@ -702,12 +694,12 @@ button.wc-pick:focus-visible,
 }
 @keyframes wc-nudge-a {
   30% {
-    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.8 * var(--kit-ink-k)));
   }
 }
 @keyframes wc-nudge-b {
   30% {
-    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.8 * var(--kit-ink-k)));
   }
 }
 

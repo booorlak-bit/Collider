@@ -13,12 +13,12 @@
 }
 
 .tc {
-  --tc-text: #f2f2f2;
-  --tc-soft: rgba(214, 214, 214, 0.62);
-  --tc-dim: rgba(255, 255, 255, 0.46);
-  --tc-faint: rgba(255, 255, 255, 0.5);
-  --tc-red: #ff8a7e;
-  --tc-peak: #ffffff;
+  --tc-text: var(--kit-text);
+  --tc-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --tc-dim: rgb(var(--kit-ink) / calc(0.46 * var(--kit-ink-k)));
+  --tc-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --tc-red: var(--kit-red);
+  --tc-peak: rgb(var(--kit-ink));
   /* What enters or settles: quick off the mark, then a long soft landing. Nothing runs past its place. */
   --tc-out: var(--kit-quint);
   /* Height: the curve of a drawer, so a row starts to open the moment it is asked to. */
@@ -81,14 +81,14 @@
 }
 @media (hover: hover) {
   .tc-line:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
   }
   .tc-line:hover:not(:disabled) .tc-text,
   .tc-line:hover:not(:disabled) .tc-chev {
     color: var(--tc-text);
   }
   .tc-retry:hover {
-    background-color: rgba(255, 255, 255, 0.14);
+    background-color: rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k)));
   }
 }
 /* A press is answered at once, before anything else moves. */
@@ -97,7 +97,7 @@
 }
 .tc-line:focus-visible,
 .tc-retry:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -109,12 +109,16 @@
   width: 26px;
   height: 26px;
   border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.07);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+  background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28);
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.08 * var(--kit-glint-k))),
+    inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.28 * var(--kit-shade-k)));
   color: var(--tc-soft);
   transition:
     background-color 260ms ease,
@@ -135,10 +139,10 @@
   border-radius: 9px;
   background: conic-gradient(
     from var(--tc-turn),
-    rgba(255, 255, 255, 0) 0deg,
-    rgba(255, 255, 255, 0) 190deg,
-    rgba(255, 255, 255, 0.92) 340deg,
-    rgba(255, 255, 255, 0) 360deg
+    rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k))) 0deg,
+    rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k))) 190deg,
+    rgb(var(--kit-ink) / calc(0.92 * var(--kit-ink-k))) 340deg,
+    rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k))) 360deg
   );
   /* Only the edge is drawn: the middle is cut out. */
   -webkit-mask:
@@ -196,7 +200,12 @@
 
 /* A soft band of light that crosses the words, then rests for as long as it took to cross. */
 .tc-shine {
-  background-image: linear-gradient(100deg, var(--tc-soft) 36%, var(--tc-peak, #fff) 50%, var(--tc-soft) 64%);
+  background-image: linear-gradient(
+    100deg,
+    var(--tc-soft) 36%,
+    var(--tc-peak, rgb(var(--kit-ink))) 50%,
+    var(--tc-soft) 64%
+  );
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -271,13 +280,13 @@
   padding: 0 11px;
   border: 0;
   border-radius: 9px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--tc-text);
   font: inherit;
   font-size: 13px;
@@ -294,11 +303,7 @@
 }
 .tc-retry:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 
 /* What folds open ------------------------------------------------------- */
@@ -352,7 +357,7 @@
   margin: 11px 0 6px var(--tc-inset);
   padding: 12px 14px 13px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.045);
+  background: rgb(var(--kit-ink) / calc(0.045 * var(--kit-ink-k)));
   font-size: 13px;
   line-height: 20px;
 }

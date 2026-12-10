@@ -2,13 +2,13 @@
    each say where they land. */
 
 .rd {
-  --rd-surface: #1b1b1b;
-  --rd-text: #f2f2f2;
-  --rd-soft: rgba(214, 214, 214, 0.62);
-  --rd-faint: rgba(255, 255, 255, 0.5);
-  --rd-hair: rgba(255, 255, 255, 0.07);
-  --rd-green: #6ee7a0;
-  --rd-amber: #f5b544;
+  --rd-surface: var(--kit-surface);
+  --rd-text: var(--kit-text);
+  --rd-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --rd-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --rd-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --rd-green: var(--kit-green);
+  --rd-amber: var(--kit-amber);
   --rd-out: var(--kit-quint);
   --rd-drawer: var(--kit-drawer);
   --rd-leave: var(--kit-exit);
@@ -19,10 +19,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--rd-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--rd-text);
   font-size: 14px;
   line-height: 20px;
@@ -50,7 +47,7 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
   color: var(--rd-text);
 }
 .rd-tile svg {
@@ -183,7 +180,7 @@
 
 /* The words while the record is read again: a band of light, for as long as it lasts. */
 .rd-working {
-  background-image: linear-gradient(100deg, var(--rd-soft) 36%, #fff 50%, var(--rd-soft) 64%);
+  background-image: linear-gradient(100deg, var(--rd-soft) 36%, rgb(var(--kit-ink)) 50%, var(--rd-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -218,13 +215,13 @@
 }
 .rd-refresh[data-suggest='true'] {
   grid-template-columns: 16px 1fr;
-  background-color: #ececec;
+  background-color: var(--kit-main);
   box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 3px 8px -5px rgba(0, 0, 0, 0.5);
-  color: #121212;
+    inset 0 1px 0 var(--kit-main-edge),
+    inset 0 -1px 0 rgb(var(--kit-shade) / calc(0.05 * var(--kit-shade-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+    0 3px 8px -5px rgb(var(--kit-shade) / calc(0.5 * var(--kit-shade-k)));
+  color: var(--kit-on-main);
   transition-duration: 440ms, 300ms, 300ms, 300ms, 160ms;
 }
 .rd-turn {
@@ -254,11 +251,11 @@
 }
 @media (hover: hover) {
   .rd-refresh[data-suggest='false']:hover {
-    background-color: rgba(255, 255, 255, 0.07);
+    background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
     color: var(--rd-text);
   }
   .rd-refresh[data-suggest='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .rd-refresh:active {
@@ -271,7 +268,7 @@
   cursor: default;
 }
 .rd-refresh:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .rd-refresh[data-tip]::after {
@@ -282,10 +279,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--rd-text);
   font-size: 12px;
   font-weight: 500;
@@ -332,13 +327,13 @@
   padding: 0 12px;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--rd-text);
   font: inherit;
   font-weight: 500;
@@ -353,39 +348,31 @@
 }
 /* Log a call while its note is open: a lighter paint, so the open fold reads as its own. */
 .rd-key[aria-expanded='true'] {
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k)));
 }
 .rd-key[data-main='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .rd-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
   .rd-key[aria-expanded='true']:hover {
-    background-color: rgba(255, 255, 255, 0.17);
+    background-color: var(--kit-key-hover);
   }
   .rd-key[data-main='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .rd-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .rd-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .rd-key[aria-busy='true'] {
@@ -420,7 +407,7 @@
   transform: var(--kit-press-chip);
 }
 .rd-open:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .rd-out {
@@ -437,7 +424,7 @@
 /* Under the pointer the key lights and its arrow goes a little the way it points, as every out arrow in the kit. */
 @media (hover: hover) and (pointer: fine) {
   .rd-open:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--rd-text);
   }
   .rd-open:hover .rd-out {
@@ -505,24 +492,24 @@
   min-width: 0;
   height: 40px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgb(var(--kit-shade) / calc(0.24 * var(--kit-shade-k)));
 }
 .rd-field::before {
   content: '';
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
   border-radius: inherit;
   pointer-events: none;
   transition: border-color 200ms ease;
 }
 @media (hover: hover) {
   .rd-field:hover::before {
-    border-color: rgba(255, 255, 255, 0.16);
+    border-color: rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k)));
   }
 }
 .rd-field:focus-within::before {
-  border-color: rgba(255, 255, 255, 0.62);
+  border-color: rgb(var(--kit-ink) / calc(0.62 * var(--kit-ink-k)));
 }
 .rd-field input {
   display: block;

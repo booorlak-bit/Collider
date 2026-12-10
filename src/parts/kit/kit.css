@@ -57,6 +57,9 @@
     inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.3),
     0 4px 10px -6px rgba(0, 0, 0, 0.5);
   --kit-shadow-main-down: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(0, 0, 0, 0.05), 0 1px 1px rgba(0, 0, 0, 0.3);
+  /* The light along the main key's top edge, and down its face. */
+  --kit-main-edge: #ffffff;
+  --kit-sheen-main: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
   --kit-shadow-chip:
     inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.25);
   /* Picked: pressed into the card, the light on top gone. */
@@ -95,6 +98,90 @@
   --kit-press-icon: scale(0.95);
   --kit-press-row: scale(0.99);
   --kit-press-time: 200ms;
+
+  /*
+    Theme channels. A part paints with these instead of writing white or black itself, so the light theme is only a
+    second set of values. ink: the words' colour at some strength (white here, near black in light). mist: the soft
+    grey's. shade: black for shadows and sunk wells. glint: the light along a key's top edge. Each has a strength
+    (-k) the theme scales by. flip is 0 in dark and 1 in light, for the few colours that need a value of their own.
+  */
+  --kit-flip: 0;
+  --kit-ink: 255 255 255;
+  --kit-ink-k: 1;
+  --kit-mist: 214 214 214;
+  --kit-shade: 0 0 0;
+  --kit-shade-k: 1;
+  --kit-glint: 255 255 255;
+  --kit-glint-k: 1;
+}
+
+/*
+  Light: the same parts on paper. Grey card on a paler page, keys that stand up off the card in white with a soft
+  shadow under them, words in near black at the same three strengths, and the one main key turned to black. The
+  three meaning colours go deeper, so words in them still read on white. Put data-theme="light" on any element
+  (the <html> for a whole page); everything inside it takes these values.
+*/
+[data-theme='light'] {
+  color-scheme: light;
+  /* Text values are measured on the card: text 17 to 1, soft 5.6 to 1, faint 4.9 to 1 (the floor). */
+  --kit-page: #ececec;
+  --kit-surface: #f7f7f7;
+  --kit-float: #ffffff;
+  --kit-text: #161616;
+  --kit-soft: rgba(22, 22, 22, 0.68);
+  --kit-faint: rgba(0, 0, 0, 0.6);
+  --kit-hair: rgba(0, 0, 0, 0.08);
+  --kit-green: #16804a;
+  --kit-amber: #9a5f00;
+  --kit-red: #cc3a2c;
+  --kit-red-words: color-mix(in srgb, var(--kit-red) 82%, #000);
+  --kit-focus: rgba(0, 0, 0, 0.55);
+  --kit-edge: rgba(0, 0, 0, 0.36);
+
+  --kit-key: #ffffff;
+  --kit-key-hover: #fbfbfb;
+  --kit-chip: rgba(0, 0, 0, 0.05);
+  --kit-tint: rgba(0, 0, 0, 0.045);
+  --kit-sunk: rgba(0, 0, 0, 0.06);
+  --kit-main: #1c1c1c;
+  --kit-main-hover: #363636;
+  --kit-on-main: #f7f7f7;
+  --kit-main-edge: rgba(255, 255, 255, 0.16);
+  --kit-sheen-main: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+
+  --kit-shadow-card:
+    0 0 0 1px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 24px 48px -28px rgba(0, 0, 0, 0.16);
+  --kit-shadow-key:
+    inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.08),
+    0 3px 8px -4px rgba(0, 0, 0, 0.14);
+  --kit-shadow-key-down:
+    inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.07),
+    0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --kit-shadow-main:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.22),
+    0 4px 10px -6px rgba(0, 0, 0, 0.4);
+  --kit-shadow-main-down:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.3), 0 1px 1px rgba(0, 0, 0, 0.22);
+  --kit-shadow-chip:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --kit-shadow-sunk: inset 0 1px 2px rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  --kit-shadow-track:
+    inset 0 1px 1px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 0 rgba(255, 255, 255, 0.9);
+  --kit-shadow-thumb:
+    inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.14),
+    0 2px 6px -3px rgba(0, 0, 0, 0.2);
+  --kit-shadow-float: 0 0 0 1px rgba(0, 0, 0, 0.1), 0 10px 22px -8px rgba(0, 0, 0, 0.22);
+  --kit-raised: #ffffff;
+  --kit-shadow-raised: 0 0 0 1px rgba(0, 0, 0, 0.08), inset 0 1px 0 #ffffff, 0 28px 56px -20px rgba(0, 0, 0, 0.24);
+
+  --kit-flip: 1;
+  --kit-ink: 0 0 0;
+  --kit-ink-k: 1.15;
+  --kit-mist: 22 22 22;
+  --kit-shade: 0 0 0;
+  --kit-shade-k: 0.28;
+  --kit-glint: 255 255 255;
+  --kit-glint-k: 6;
 }
 
 /* How long an icon button waits before its name shows. A row that has just shown one sets it to 0 for a moment. */
@@ -124,7 +211,11 @@
   border: 0;
   border-radius: 12px;
   background-color: var(--kit-key);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
   box-shadow: var(--kit-shadow-key);
   color: var(--kit-text);
   font: inherit;
@@ -170,7 +261,7 @@
 }
 .kit-button:where([data-variant='primary']) {
   background-color: var(--kit-main);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  background-image: var(--kit-sheen-main);
   box-shadow: var(--kit-shadow-main);
   color: var(--kit-on-main);
 }
@@ -186,18 +277,22 @@
 }
 /* A key that stands for the page or view you are on. */
 .kit-button:where([aria-current='page']) {
-  background-color: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  background-color: rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k)));
+  color: rgb(var(--kit-ink));
 }
 .kit-button:where([data-variant='danger']) {
   background-color: var(--kit-red);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.28 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.06),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #2a0b07;
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.45 * var(--kit-glint-k))),
+    inset 0 -1px 0 rgb(var(--kit-shade) / calc(0.06 * var(--kit-shade-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+    0 4px 10px -6px rgb(var(--kit-shade) / calc(0.5 * var(--kit-shade-k)));
+  color: color-mix(in srgb, #2a0b07, #1a0704 calc(var(--kit-flip) * 100%));
 }
 @media (hover: hover) {
   .kit-button:where(:hover:not(:disabled, [aria-disabled='true']:not([aria-busy='true']))) {
@@ -211,7 +306,7 @@
     color: var(--kit-text);
   }
   .kit-button:where([data-variant='danger']:hover:not(:disabled, [aria-disabled='true']:not([aria-busy='true']))) {
-    background-color: color-mix(in srgb, var(--kit-red) 74%, #fff);
+    background-color: color-mix(in srgb, var(--kit-red) 74%, rgb(var(--kit-ink)));
   }
 }
 /* A press is answered at once: the key gives a little and its shadow closes up. */
@@ -394,7 +489,7 @@
 /* Turned off, the icon dims but its name still shows, so it never just does nothing. */
 .kit-icon-button:where(:disabled, [aria-disabled='true']) {
   background-color: transparent;
-  color: rgba(255, 255, 255, 0.24);
+  color: rgb(var(--kit-ink) / calc(0.24 * var(--kit-ink-k)));
   cursor: not-allowed;
 }
 .kit-icon-button:where(:focus-visible) {
@@ -534,7 +629,7 @@
   font: inherit;
   text-align: inherit;
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.25);
+  text-decoration-color: rgb(var(--kit-ink) / calc(0.25 * var(--kit-ink-k)));
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -588,7 +683,11 @@
   border: 0;
   border-radius: 10px;
   background-color: var(--kit-chip);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.035 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
   box-shadow: var(--kit-shadow-chip);
   color: var(--kit-text);
   font: inherit;
@@ -628,12 +727,12 @@
 }
 @media (hover: hover) {
   .kit-chip:where(:not([aria-pressed='true']):hover) {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: rgb(var(--kit-ink) / calc(0.12 * var(--kit-ink-k)));
   }
   .kit-chip:where([aria-pressed='true']:hover) {
     box-shadow:
-      inset 0 1px 2px rgba(0, 0, 0, 0.55),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+      inset 0 1px 2px rgb(var(--kit-shade) / calc(0.55 * var(--kit-shade-k))),
+      inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k)));
   }
 }
 .kit-chip:where(:active) {
@@ -708,7 +807,11 @@
   border: 0;
   border-radius: 12px;
   background-color: var(--kit-key);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
   box-shadow: var(--kit-shadow-key);
   color: var(--kit-text);
   font: inherit;
@@ -841,7 +944,7 @@
   padding: 4px;
   gap: 4px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.18);
+  background: rgb(var(--kit-shade) / calc(0.18 * var(--kit-shade-k)));
   box-shadow: var(--kit-shadow-track);
 }
 .kit-segmented::before {
@@ -852,7 +955,11 @@
   left: 4px;
   width: calc((100% - 8px - (var(--kit-count, 2) - 1) * 4px) / var(--kit-count, 2));
   border-radius: 8px;
-  background: linear-gradient(180deg, #343434, #2d2d2d);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #343434, #cbcbcb calc(var(--kit-flip) * 100%)),
+    color-mix(in srgb, #2d2d2d, #d2d2d2 calc(var(--kit-flip) * 100%))
+  );
   box-shadow: var(--kit-shadow-thumb);
   transform: translateX(calc(var(--kit-at, 0) * (100% + 4px)));
   transition: transform 340ms var(--kit-quint);
@@ -919,7 +1026,7 @@
   gap: 4px;
   overflow-x: auto;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.18);
+  background: rgb(var(--kit-shade) / calc(0.18 * var(--kit-shade-k)));
   box-shadow: var(--kit-shadow-track);
   scrollbar-width: none;
 }
@@ -929,7 +1036,11 @@
 .kit-tabs-thumb,
 .kit-tabs:where(:not([data-ready='true'])) > :where([aria-selected='true']) {
   border-radius: 8px;
-  background: linear-gradient(180deg, #343434, #2d2d2d);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #343434, #cbcbcb calc(var(--kit-flip) * 100%)),
+    color-mix(in srgb, #2d2d2d, #d2d2d2 calc(var(--kit-flip) * 100%))
+  );
   box-shadow: var(--kit-shadow-thumb);
 }
 .kit-tabs-thumb {
@@ -1055,7 +1166,7 @@
   box-sizing: border-box;
   height: 36px;
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgb(var(--kit-shade) / calc(0.24 * var(--kit-shade-k)));
 }
 .kit-field::before {
   content: '';
@@ -1068,11 +1179,11 @@
 }
 @media (hover: hover) {
   .kit-field:where(:hover)::before {
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   }
 }
 .kit-field:where(:focus-within)::before {
-  border-color: rgba(255, 255, 255, 0.82);
+  border-color: rgb(var(--kit-ink) / calc(0.82 * var(--kit-ink-k)));
 }
 .kit-field:where([data-error='true'])::before {
   border-color: color-mix(in srgb, var(--kit-amber) 55%, transparent);
@@ -1335,7 +1446,7 @@
   border-radius: 5px;
   background: var(--kit-sunk);
   box-shadow:
-    inset 0 1px 1px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgb(var(--kit-shade) / calc(0.35 * var(--kit-shade-k))),
     inset 0 0 0 1px var(--kit-edge);
   color: var(--kit-on-main);
   transition:
@@ -1354,7 +1465,7 @@
   stroke-linejoin: round;
 }
 .kit-check-preview {
-  color: rgba(255, 255, 255, 0.36);
+  color: rgb(var(--kit-ink) / calc(0.36 * var(--kit-ink-k)));
   opacity: 0;
   transition: opacity 250ms var(--kit-quint);
 }
@@ -1374,7 +1485,7 @@
 .kit-control-input:checked + .kit-check,
 .kit-control-input:indeterminate + .kit-check {
   background: var(--kit-main);
-  box-shadow: inset 0 1px 0 #ffffff;
+  box-shadow: inset 0 1px 0 var(--kit-main-edge);
 }
 .kit-control-input:checked:not(:indeterminate) + .kit-check .kit-check-tick,
 .kit-control-input:indeterminate + .kit-check .kit-check-dash {
@@ -1383,7 +1494,7 @@
 }
 .kit-control-input:where([aria-invalid='true']):not(:checked, :indeterminate) + .kit-check {
   box-shadow:
-    inset 0 1px 1px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgb(var(--kit-shade) / calc(0.35 * var(--kit-shade-k))),
     inset 0 0 0 1px var(--kit-amber);
 }
 .kit-control-input:disabled + .kit-check {
@@ -1394,8 +1505,8 @@
     .kit-control-input:not(:checked, :indeterminate, :disabled, [aria-invalid='true'])
     + .kit-check {
     box-shadow:
-      inset 0 1px 1px rgba(0, 0, 0, 0.35),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      inset 0 1px 1px rgb(var(--kit-shade) / calc(0.35 * var(--kit-shade-k))),
+      inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.55 * var(--kit-ink-k)));
   }
   .kit-control-row:hover .kit-control-input:not(:checked, :indeterminate, :disabled) + .kit-check .kit-check-preview {
     opacity: 1;
@@ -1442,7 +1553,7 @@
   border-radius: 50%;
   background: var(--kit-sunk);
   box-shadow:
-    inset 0 1px 1px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgb(var(--kit-shade) / calc(0.35 * var(--kit-shade-k))),
     inset 0 0 0 1px var(--kit-edge);
   transition:
     background-color 150ms var(--kit-quint),
@@ -1464,13 +1575,13 @@
     transform 350ms var(--kit-spring);
 }
 .kit-radio-preview {
-  background: rgba(255, 255, 255, 0.36);
+  background: rgb(var(--kit-ink) / calc(0.36 * var(--kit-ink-k)));
   opacity: 0;
   transition: opacity 250ms var(--kit-quint);
 }
 .kit-control-input:checked + .kit-radio {
   background: var(--kit-main);
-  box-shadow: inset 0 1px 0 #ffffff;
+  box-shadow: inset 0 1px 0 var(--kit-main-edge);
 }
 .kit-control-input:checked + .kit-radio .kit-radio-dot {
   opacity: 1;
@@ -1478,7 +1589,7 @@
 }
 .kit-control-input:where([data-invalid='true']):not(:checked) + .kit-radio {
   box-shadow:
-    inset 0 1px 1px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgb(var(--kit-shade) / calc(0.35 * var(--kit-shade-k))),
     inset 0 0 0 1px var(--kit-amber);
 }
 .kit-control-input:disabled + .kit-radio {
@@ -1487,8 +1598,8 @@
 @media (hover: hover) and (pointer: fine) {
   .kit-control-row:hover .kit-control-input:not(:checked, :disabled, [data-invalid='true']) + .kit-radio {
     box-shadow:
-      inset 0 1px 1px rgba(0, 0, 0, 0.35),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      inset 0 1px 1px rgb(var(--kit-shade) / calc(0.35 * var(--kit-shade-k))),
+      inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.55 * var(--kit-ink-k)));
   }
   .kit-control-row:hover .kit-control-input:not(:checked, :disabled) + .kit-radio .kit-radio-preview {
     opacity: 1;
@@ -1531,9 +1642,9 @@
   width: 34px;
   height: 20px;
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgb(var(--kit-shade) / calc(0.24 * var(--kit-shade-k)));
   box-shadow:
-    inset 0 1px 1px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgb(var(--kit-shade) / calc(0.4 * var(--kit-shade-k))),
     inset 0 0 0 1px var(--kit-edge);
   transition:
     background-color 150ms var(--kit-quint),
@@ -1546,8 +1657,8 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #8c8c8c;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  background: color-mix(in srgb, #8c8c8c, #737373 calc(var(--kit-flip) * 100%));
+  box-shadow: 0 1px 2px rgb(var(--kit-shade) / calc(0.45 * var(--kit-shade-k)));
   transition:
     transform 350ms var(--kit-spring),
     background-color 150ms var(--kit-quint);
@@ -1565,13 +1676,13 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .kit-control-row:hover .kit-control-input:not(:checked, :disabled) + .kit-switch {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
     box-shadow:
-      inset 0 1px 1px rgba(0, 0, 0, 0.4),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      inset 0 1px 1px rgb(var(--kit-shade) / calc(0.4 * var(--kit-shade-k))),
+      inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.55 * var(--kit-ink-k)));
   }
   .kit-control-row:hover .kit-control-input:not(:checked, :disabled) + .kit-switch .kit-switch-knob {
-    background: #c4c4c4;
+    background: color-mix(in srgb, #c4c4c4, #3b3b3b calc(var(--kit-flip) * 100%));
     transform: scale(1.1);
   }
   .kit-control-row:hover .kit-control-input:checked:not(:disabled) + .kit-switch {
@@ -1579,7 +1690,7 @@
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kit-green) 62%, transparent);
   }
   .kit-control-row:hover .kit-control-input:checked:not(:disabled) + .kit-switch .kit-switch-knob {
-    background: color-mix(in srgb, var(--kit-green) 78%, #fff);
+    background: color-mix(in srgb, var(--kit-green) 78%, rgb(var(--kit-ink)));
     transform: translateX(14px) scale(1.1);
   }
 }
@@ -1703,14 +1814,14 @@
 }
 @media (hover: hover) {
   .kit-menu-item:where(:not([aria-disabled='true']):hover) {
-    background-color: rgba(255, 255, 255, 0.07);
+    background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   }
 }
 .kit-menu-item:where(:focus) {
   outline: none;
 }
 .kit-menu-item:where(:focus-visible) {
-  background-color: rgba(255, 255, 255, 0.07);
+  background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   outline: 2px solid var(--kit-focus);
   outline-offset: -2px;
 }
@@ -2064,7 +2175,7 @@
   height: 12px;
   overflow: hidden;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
 }
 .kit-skeleton:where([data-shape='circle']) {
   border-radius: 50%;
@@ -2076,7 +2187,12 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0));
+  background: linear-gradient(
+    90deg,
+    rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k))),
+    rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k))),
+    rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k)))
+  );
   transform: translateX(50%);
   animation: kit-skeleton-shimmer 2.4s linear infinite;
 }
@@ -2264,7 +2380,7 @@
   pointer-events: none;
 }
 .kit-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.7);
+  background: rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   animation: kit-dialog-dim-in 150ms var(--kit-select);
 }
 .kit-dialog:where([data-state='closed'])::backdrop {
@@ -2310,7 +2426,7 @@ html:has(.kit-dialog[open])[data-kit-gutter] {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgb(var(--kit-shade) / calc(0.5 * var(--kit-shade-k)));
   opacity: 0;
   pointer-events: none;
   transition: opacity 250ms var(--kit-drawer);
@@ -2644,7 +2760,11 @@ html:has(.kit-dialog[open])[data-kit-gutter] {
   position: fixed;
   inset: 0;
   z-index: 59;
-  background: radial-gradient(130% 90% at 100% 100%, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0) 70%);
+  background: radial-gradient(
+    130% 90% at 100% 100%,
+    rgb(var(--kit-shade) / calc(0.62 * var(--kit-shade-k))),
+    rgb(var(--kit-shade) / calc(0 * var(--kit-shade-k))) 70%
+  );
   animation: kit-dialog-dim-in 300ms var(--kit-select);
 }
 .kit-toast-shade:where([data-state='closed']) {
@@ -2660,7 +2780,11 @@ html:has(.kit-dialog[open])[data-kit-gutter] {
     max-width: none;
   }
   .kit-toast-shade {
-    background: radial-gradient(140% 80% at 50% 100%, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0) 70%);
+    background: radial-gradient(
+      140% 80% at 50% 100%,
+      rgb(var(--kit-shade) / calc(0.62 * var(--kit-shade-k))),
+      rgb(var(--kit-shade) / calc(0 * var(--kit-shade-k))) 70%
+    );
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2722,9 +2846,9 @@ html:has(.kit-dialog[open])[data-kit-gutter] {
   inset: 0;
   border-radius: inherit;
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 18px 36px -12px rgba(0, 0, 0, 0.75);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+    0 18px 36px -12px rgb(var(--kit-shade) / calc(0.75 * var(--kit-shade-k)));
   opacity: 0;
   pointer-events: none;
   transition: opacity 300ms var(--kit-quint);
@@ -2750,7 +2874,7 @@ html:has(.kit-dialog[open])[data-kit-gutter] {
   touch-action: none;
 }
 .kit-sort-row:where([data-lifted]) .kit-sort-grip {
-  background-color: rgba(255, 255, 255, 0.09);
+  background-color: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
   color: var(--kit-text);
   cursor: grabbing;
 }
@@ -2769,7 +2893,7 @@ html:has(.kit-dialog[open])[data-kit-gutter] {
   right: 0;
   left: 0;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgb(var(--kit-shade) / calc(0.24 * var(--kit-shade-k)));
   box-shadow: var(--kit-shadow-track);
   opacity: 0;
   pointer-events: none;

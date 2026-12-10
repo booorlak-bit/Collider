@@ -6,16 +6,16 @@
 }
 
 .dn {
-  --dn-surface: #1b1b1b;
-  --dn-text: #f2f2f2;
-  --dn-soft: rgba(214, 214, 214, 0.62);
+  --dn-surface: var(--kit-surface);
+  --dn-text: var(--kit-text);
+  --dn-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
   /* The quietest text. Still 4.5 to 1 against the card and against a floating note. */
-  --dn-faint: rgba(255, 255, 255, 0.5);
+  --dn-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   /* The one accent: a note to look at before the rest. */
-  --dn-amber: #f5b544;
+  --dn-amber: var(--kit-amber);
   /* What floats over the pages: lighter than a page, with a solid edge. */
-  --dn-float: #262626;
-  --dn-float-edge: #3a3a3a;
+  --dn-float: color-mix(in srgb, #262626, #d9d9d9 calc(var(--kit-flip) * 100%));
+  --dn-float-edge: color-mix(in srgb, #3a3a3a, #c5c5c5 calc(var(--kit-flip) * 100%));
   --dn-serif: Charter, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --dn-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
   /* What arrives or settles: quick off the mark, then a long soft landing. Nothing runs past its place. */
@@ -29,10 +29,7 @@
   max-width: 820px;
   border-radius: 20px;
   background: var(--dn-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--dn-text);
   font-size: 14px;
   text-align: left;
@@ -68,7 +65,7 @@
   height: 24px;
   padding: 0 9px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -81,7 +78,7 @@
 }
 /* While the agent works, a soft band of light crosses its words. */
 .dn-shine {
-  background-image: linear-gradient(100deg, var(--dn-soft) 36%, #fff 50%, var(--dn-soft) 64%);
+  background-image: linear-gradient(100deg, var(--dn-soft) 36%, rgb(var(--kit-ink)) 50%, var(--dn-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -99,8 +96,8 @@
   margin: 0 8px;
   overflow: hidden;
   border-radius: 14px;
-  background: #131313;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, #131313, #ececec calc(var(--kit-flip) * 100%));
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k)));
   animation: dn-in 460ms var(--dn-out) 80ms backwards;
 }
 .dn-doc {
@@ -116,7 +113,7 @@
 }
 /* The pages scroll, so the keyboard can stand on them. */
 .dn-doc:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 /* The pages on the left, and beside them a margin for the notes. Both scroll as one sheet. */
@@ -141,7 +138,7 @@
   width: 2px;
   height: var(--dn-read);
   border-radius: 1px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgb(var(--kit-ink) / calc(0.22 * var(--kit-ink-k)));
   opacity: 0;
   transition:
     opacity 300ms ease,
@@ -157,7 +154,7 @@
   width: 10px;
   height: 2px;
   border-radius: 1px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgb(var(--kit-ink) / calc(0.72 * var(--kit-ink-k)));
   opacity: 0;
   transform: translateY(var(--dn-read));
   transition:
@@ -179,10 +176,10 @@
   margin: 0 0 16px;
   padding: 22px 28px 16px;
   border-radius: 6px;
-  background: #1e1e1e;
+  background: color-mix(in srgb, #1e1e1e, #e1e1e1 calc(var(--kit-flip) * 100%));
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 14px 28px -18px rgba(0, 0, 0, 0.9);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k))),
+    0 14px 28px -18px rgb(var(--kit-shade) / calc(0.9 * var(--kit-shade-k)));
   font-family: var(--dn-serif);
 }
 .dn-page:last-child {
@@ -202,13 +199,13 @@
   cursor: pointer;
 }
 .dn-text ::selection {
-  background: #575757;
-  color: #fff;
+  background: color-mix(in srgb, #575757, #a8a8a8 calc(var(--kit-flip) * 100%));
+  color: rgb(var(--kit-ink));
 }
 /* The words under a mark, in a browser that can colour a stretch of text. */
 .dn-text::highlight(dn-ink),
 .dn-text *::highlight(dn-ink) {
-  color: #fff;
+  color: rgb(var(--kit-ink));
 }
 .dn-text [data-skip] {
   user-select: none;
@@ -217,7 +214,7 @@
 /* A plain page: a running head, a title, numbered clauses. Bring your own instead, with any text in it. */
 .dn-page-head,
 .dn-page-foot {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   font-family: var(--dn-mono);
   font-size: 9.5px;
   letter-spacing: 0.06em;
@@ -230,7 +227,7 @@
 }
 .dn-doc-title {
   margin: 18px 0 0;
-  color: rgba(245, 245, 245, 0.92);
+  color: color-mix(in srgb, rgba(245, 245, 245, 0.92), rgba(0, 0, 0, 0.84) calc(var(--kit-flip) * 100%));
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.005em;
@@ -238,7 +235,7 @@
 }
 .dn-doc-lede {
   margin: 4px 0 0;
-  color: rgba(222, 222, 222, 0.64);
+  color: color-mix(in srgb, rgba(222, 222, 222, 0.64), rgba(0, 0, 0, 0.62) calc(var(--kit-flip) * 100%));
   font-size: 12px;
   font-style: italic;
   line-height: 18px;
@@ -248,20 +245,20 @@
 }
 .dn-section-head {
   margin: 0 0 4px;
-  color: rgba(240, 240, 240, 0.86);
+  color: color-mix(in srgb, rgba(240, 240, 240, 0.86), rgba(0, 0, 0, 0.79) calc(var(--kit-flip) * 100%));
   font-size: 13px;
   font-weight: 600;
   line-height: 20px;
 }
 .dn-clause {
   margin: 0 0 6px;
-  color: rgba(222, 222, 222, 0.64);
+  color: color-mix(in srgb, rgba(222, 222, 222, 0.64), rgba(0, 0, 0, 0.62) calc(var(--kit-flip) * 100%));
   font-size: 12.5px;
   line-height: 20px;
 }
 .dn-num {
   margin-right: 7px;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   font-family: var(--dn-mono);
   font-size: 10.5px;
 }
@@ -271,7 +268,7 @@
 .dn-mark {
   position: absolute;
   border-radius: 3px;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
   transition:
     background-color 200ms ease,
     box-shadow 200ms ease,
@@ -280,7 +277,7 @@
   animation-delay: calc(var(--dn-i) * 130ms + 60ms);
 }
 .dn-mark[data-lit='true'] {
-  background-color: rgba(255, 255, 255, 0.21);
+  background-color: rgb(var(--kit-ink) / calc(0.21 * var(--kit-ink-k)));
 }
 .dn-mark[data-tone='flag'] {
   background-color: color-mix(in srgb, var(--dn-amber) 17%, transparent);
@@ -290,27 +287,35 @@
 }
 /* Words a person has picked, and the words of a note being written: there at once. */
 .dn-mark[data-tone='pick'] {
-  background-color: rgba(255, 255, 255, 0.24);
+  background-color: rgb(var(--kit-ink) / calc(0.24 * var(--kit-ink-k)));
   animation: none;
 }
 /* Where the words can turn white, the paint is solid and dark: white words on it stand at 7 to 1 or more, never
    on a mid grey. The paint alone is too close to the page to be told from it by everyone, so each mark has a fine
    edge at 3 to 1 against the page. The open note's own, and picked words, get a brighter edge. */
 .dn[data-ink='true'] .dn-mark {
-  background-color: #474747;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.36);
+  background-color: color-mix(in srgb, #474747, #b8b8b8 calc(var(--kit-flip) * 100%));
+  box-shadow: 0 0 0 1px rgb(var(--kit-ink) / calc(0.36 * var(--kit-ink-k)));
 }
 .dn[data-ink='true'] .dn-mark[data-tone='flag'] {
-  background-color: color-mix(in srgb, var(--dn-amber) 30%, #1e1e1e);
+  background-color: color-mix(
+    in srgb,
+    var(--dn-amber) 30%,
+    color-mix(in srgb, #1e1e1e, #e1e1e1 calc(var(--kit-flip) * 100%))
+  );
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--dn-amber) 55%, transparent);
 }
 .dn[data-ink='true'] .dn-mark[data-lit='true'],
 .dn[data-ink='true'] .dn-mark[data-tone='pick'] {
-  background-color: #575757;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);
+  background-color: color-mix(in srgb, #575757, #a8a8a8 calc(var(--kit-flip) * 100%));
+  box-shadow: 0 0 0 1px rgb(var(--kit-ink) / calc(0.8 * var(--kit-ink-k)));
 }
 .dn[data-ink='true'] .dn-mark[data-tone='flag'][data-lit='true'] {
-  background-color: color-mix(in srgb, var(--dn-amber) 36%, #1e1e1e);
+  background-color: color-mix(
+    in srgb,
+    var(--dn-amber) 36%,
+    color-mix(in srgb, #1e1e1e, #e1e1e1 calc(var(--kit-flip) * 100%))
+  );
   box-shadow: 0 0 0 1px var(--dn-amber);
 }
 .dn-mark[data-leaving='true'] {
@@ -349,20 +354,20 @@
     opacity 220ms ease;
 }
 .dn-note[data-hot='true'] {
-  background-color: rgba(255, 255, 255, 0.055);
+  background-color: rgb(var(--kit-ink) / calc(0.055 * var(--kit-ink-k)));
 }
 .dn-note[data-open='true'] {
   z-index: 2;
   background-color: var(--dn-float);
   box-shadow:
     0 0 0 1px var(--dn-float-edge),
-    0 18px 36px -14px rgba(0, 0, 0, 0.9);
+    0 18px 36px -14px rgb(var(--kit-shade) / calc(0.9 * var(--kit-shade-k)));
 }
 /* The note being written shows it has the keyboard: a brighter edge, as on every field in the kit. */
 .dn-note[data-open='true']:has(textarea:focus) {
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.3),
-    0 18px 36px -14px rgba(0, 0, 0, 0.9);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.3 * var(--kit-ink-k))),
+    0 18px 36px -14px rgb(var(--kit-shade) / calc(0.9 * var(--kit-shade-k)));
 }
 .dn-note[data-leaving='true'] {
   opacity: 0;
@@ -385,7 +390,7 @@
   border: 0;
   border-radius: 12px;
   background: none;
-  color: rgba(232, 232, 232, 0.82);
+  color: color-mix(in srgb, rgba(232, 232, 232, 0.82), rgba(0, 0, 0, 0.75) calc(var(--kit-flip) * 100%));
   font: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -396,7 +401,7 @@
   transition: color var(--kit-hover) ease;
 }
 .dn-note-row:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 /* On an open note the ring goes round the whole card, not round its first line. */
@@ -405,8 +410,8 @@
 }
 .dn-note[data-open='true']:has(.dn-note-row:focus-visible) {
   box-shadow:
-    0 0 0 2px rgba(255, 255, 255, 0.5),
-    0 18px 36px -14px rgba(0, 0, 0, 0.9);
+    0 0 0 2px rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k))),
+    0 18px 36px -14px rgb(var(--kit-shade) / calc(0.9 * var(--kit-shade-k)));
 }
 .dn-note[data-open='true'] .dn-note-row,
 .dn-note[data-hot='true'] .dn-note-row {
@@ -419,7 +424,7 @@
   height: 8px;
   margin-top: 6px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.42 * var(--kit-ink-k)));
 }
 /* Flagged is not said by colour alone: its ring has a point in the middle. */
 .dn-dot[data-flagged='true'] {
@@ -427,7 +432,7 @@
   box-shadow: inset 0 0 0 1.5px var(--dn-amber);
 }
 .dn-dot[data-by='you'] {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgb(var(--kit-ink) / calc(0.8 * var(--kit-ink-k)));
   box-shadow: none;
 }
 .dn-note-name {
@@ -511,10 +516,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--dn-text);
   font-family: inherit;
   font-size: 12px;
@@ -568,12 +571,12 @@
 .dn-send:focus-visible,
 .dn-pick-key:focus-visible,
 .dn-undo:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 @media (hover: hover) {
   .dn-icon:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
     color: var(--dn-text);
   }
 }
@@ -605,7 +608,7 @@
   outline: 0;
   background: none;
   color: var(--dn-text);
-  caret-color: #fff;
+  caret-color: rgb(var(--kit-ink));
   font: inherit;
   font-size: 13px;
   line-height: 20px;
@@ -626,7 +629,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
   color: var(--dn-faint);
   font: inherit;
   cursor: pointer;
@@ -643,24 +646,24 @@
   height: 16px;
 }
 .dn-send[data-ready='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
   box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 1px 2px rgba(0, 0, 0, 0.3);
-  color: #121212;
+    inset 0 1px 0 var(--kit-main-edge),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k)));
+  color: var(--kit-on-main);
 }
 .dn-send:active {
   transform: var(--kit-press-icon);
 }
 @media (hover: hover) {
   .dn-send:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
     color: var(--dn-text);
   }
   .dn-send[data-ready='true']:hover {
-    background-color: #d2d2d2;
-    color: #121212;
+    background-color: var(--kit-main-hover);
+    color: var(--kit-on-main);
   }
 }
 
@@ -710,7 +713,7 @@
   background: var(--dn-float);
   box-shadow:
     0 0 0 1px var(--dn-float-edge),
-    0 12px 26px -12px rgba(0, 0, 0, 0.9);
+    0 12px 26px -12px rgb(var(--kit-shade) / calc(0.9 * var(--kit-shade-k)));
   white-space: nowrap;
   transform: translate(-50%, -100%);
   transform-origin: 50% 100%;
@@ -751,7 +754,7 @@
 }
 @media (hover: hover) {
   .dn-pick-key:hover {
-    background-color: rgba(255, 255, 255, 0.09);
+    background-color: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
   }
 }
 
@@ -802,11 +805,15 @@
   padding: 0 10px;
   border: 0;
   border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.09);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+  background-color: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.08 * var(--kit-glint-k))),
+    0 3px 8px -4px rgb(var(--kit-shade) / calc(0.4 * var(--kit-shade-k)));
   color: var(--dn-text);
   font: inherit;
   font-size: 13px;
@@ -822,7 +829,7 @@
 }
 @media (hover: hover) {
   .dn-undo:hover {
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: rgb(var(--kit-ink) / calc(0.15 * var(--kit-ink-k)));
   }
 }
 

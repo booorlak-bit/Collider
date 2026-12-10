@@ -1,7 +1,7 @@
 .pb {
-  --pb-text: #f2f2f2;
-  --pb-soft: rgba(214, 214, 214, 0.62);
-  --pb-faint: rgba(255, 255, 255, 0.5);
+  --pb-text: var(--kit-text);
+  --pb-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --pb-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   /* What arrives or settles: quick off the mark, then a long soft landing. Nothing runs past its place. */
   --pb-out: var(--kit-quint);
   /* Height: the curve of a drawer. */
@@ -9,10 +9,10 @@
   /* A drop coming off: it swells slowly, lets go fast, and lands softly. */
   --pb-drop: cubic-bezier(0.45, 0.1, 0.1, 1);
   /* The buttons' own greys, solid, so two of them can flow into one shape. */
-  --pb-key: #2e2e2e;
-  --pb-key-hover: #373737;
-  --pb-key-lit: #333333;
-  --pb-key-lit-hover: #404040;
+  --pb-key: color-mix(in srgb, #2e2e2e, #d1d1d1 calc(var(--kit-flip) * 100%));
+  --pb-key-hover: color-mix(in srgb, #373737, #c8c8c8 calc(var(--kit-flip) * 100%));
+  --pb-key-lit: color-mix(in srgb, #333333, #cccccc calc(var(--kit-flip) * 100%));
+  --pb-key-lit-hover: color-mix(in srgb, #404040, #bfbfbf calc(var(--kit-flip) * 100%));
 
   width: 100%;
   max-width: 456px;
@@ -25,13 +25,17 @@
 .pb-box {
   padding: 14px 12px 10px;
   border-radius: 22px;
-  background-color: #1c1c1c;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0) 60%);
+  background-color: color-mix(in srgb, #1c1c1c, #e3e3e3 calc(var(--kit-flip) * 100%));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.025 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k))) 60%
+  );
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 14px 28px -18px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+    0 14px 28px -18px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   cursor: text;
   transition:
     background-color var(--kit-hover) ease,
@@ -39,10 +43,10 @@
 }
 .pb-box:focus-within {
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 14px 28px -18px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+    0 14px 28px -18px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
 }
 .pb-box:has(.pb-input:focus-visible) {
   outline: 2px solid var(--kit-focus);
@@ -79,7 +83,7 @@
   outline: 0;
   background: none;
   color: inherit;
-  caret-color: #fff;
+  caret-color: rgb(var(--kit-ink));
   resize: none;
   overflow: hidden;
 }
@@ -195,10 +199,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--pb-text);
   font-family: inherit;
   font-size: 12px;
@@ -241,7 +243,7 @@
 }
 .pb-round:focus-visible,
 .pb-x:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -268,20 +270,16 @@
   transform: scale(0.5);
 }
 .pb-send[data-ready='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 
 /* One version: Stop takes Send's place while the agent works and there is nothing to send. The arrow turns into the square. */
 .pb-send[data-kind='stop'] {
   background-color: var(--pb-key-lit);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgb(var(--kit-glint) / calc(0.08 * var(--kit-glint-k)));
   color: var(--pb-text);
 }
 .pb-send[data-kind='stop'] svg {
@@ -307,7 +305,7 @@
 }
 .pb-stop {
   background-color: var(--pb-key-lit);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgb(var(--kit-glint) / calc(0.08 * var(--kit-glint-k)));
   color: var(--pb-text);
   transition:
     background-color var(--kit-hover) ease,
@@ -339,18 +337,18 @@
 @media (hover: hover) {
   /* Under the pointer the box lifts a shade and its edge brightens, halfway to the edge it has with the caret in it. */
   .pb-box:hover:not(:focus-within) {
-    background-color: #222222;
+    background-color: color-mix(in srgb, #222222, #dddddd calc(var(--kit-flip) * 100%));
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05),
-      0 1px 2px rgba(0, 0, 0, 0.3),
-      0 14px 28px -18px rgba(0, 0, 0, 0.7);
+      0 0 0 1px rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k))),
+      inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+      0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+      0 14px 28px -18px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   }
   .pb-box:hover:not(:focus-within) .pb-input::placeholder {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   }
   .pb-attach:hover {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
     color: var(--pb-text);
   }
   .pb-send[data-ready='false']:hover {
@@ -360,13 +358,13 @@
     background-color: var(--pb-key-lit-hover);
   }
   .pb-send[data-ready='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
   .pb-stop:hover {
     background-color: var(--pb-key-lit-hover);
   }
   .pb-x:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--pb-text);
   }
 }
@@ -420,7 +418,7 @@
   height: 32px;
   padding: 0 5px 0 9px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   font-size: 13px;
   white-space: nowrap;
   transition: padding 200ms var(--pb-out);
@@ -448,7 +446,7 @@
 }
 .pb-file-meta {
   flex-shrink: 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgb(var(--kit-ink) / calc(0.72 * var(--kit-ink-k)));
 }
 .pb-x {
   position: relative;
@@ -486,10 +484,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--pb-text);
   font-family: inherit;
   font-size: 12px;

@@ -1,9 +1,9 @@
 .cq {
-  --cq-surface: #1b1b1b;
-  --cq-text: #f2f2f2;
-  --cq-soft: rgba(214, 214, 214, 0.62);
-  --cq-faint: rgba(255, 255, 255, 0.5);
-  --cq-hair: rgba(255, 255, 255, 0.07);
+  --cq-surface: var(--kit-surface);
+  --cq-text: var(--kit-text);
+  --cq-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --cq-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --cq-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   --cq-ease: var(--kit-quint);
   --cq-drawer: var(--kit-drawer);
 
@@ -58,10 +58,7 @@
   list-style: none;
   border-radius: 18px;
   background: var(--cq-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   animation: cq-rise 460ms var(--cq-ease) both;
 }
 
@@ -114,15 +111,15 @@
   transition: background-color var(--kit-hover) ease;
 }
 .cq-row-form {
-  background: rgba(255, 255, 255, 0.055);
+  background: rgb(var(--kit-ink) / calc(0.055 * var(--kit-ink-k)));
 }
 @media (hover: hover) {
   .cq-row:hover {
-    background: rgba(255, 255, 255, 0.055);
+    background: rgb(var(--kit-ink) / calc(0.055 * var(--kit-ink-k)));
   }
 }
 .cq-row:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 .cq-row-form {
@@ -141,15 +138,19 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--cq-tint, #ffffff) 12%, transparent);
-  color: color-mix(in srgb, var(--cq-tint, #e3e3e3) 50%, #fff);
+  background: color-mix(in srgb, var(--cq-tint, rgb(var(--kit-ink))) 12%, transparent);
+  color: color-mix(
+    in srgb,
+    var(--cq-tint, color-mix(in srgb, #e3e3e3, rgba(0, 0, 0, 0.84) calc(var(--kit-flip) * 100%))) 50%,
+    rgb(var(--kit-ink))
+  );
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 .cq-mark-plus {
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k)));
   color: var(--cq-soft);
 }
 .cq-mark svg {
@@ -180,7 +181,7 @@
   width: 22px;
   height: 22px;
   border-radius: 7px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.12 * var(--kit-ink-k)));
   color: var(--cq-faint);
   font-family: inherit;
   font-size: 11px;
@@ -210,7 +211,7 @@
 }
 @media (hover: hover) {
   .cq-close:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--cq-text);
   }
 }
@@ -218,7 +219,7 @@
   transform: var(--kit-press-icon);
 }
 .cq-close:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .cq-close svg {
@@ -234,10 +235,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--cq-text);
   font-family: inherit;
   font-size: 12px;
@@ -273,11 +272,8 @@
   z-index: 5;
   padding: 6px;
   border-radius: 16px;
-  background: #212121;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 28px 56px -20px rgba(0, 0, 0, 0.85);
+  background: var(--kit-raised);
+  box-shadow: var(--kit-shadow-raised);
   /* Opens and leaves like the house Select: it grows from its top corner in 150ms and goes the same way. */
   transform-origin: left top;
   animation: cq-drop-show 150ms var(--kit-select) both;
@@ -302,10 +298,10 @@
 }
 /* The pointer and the arrow keys share one highlight. Only the keys draw a ring. */
 .cq-opt[aria-selected='true'] {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
 }
 .cq-opt[data-keys='true'] {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 .cq-opt .cq-mark {
@@ -323,7 +319,7 @@
   white-space: nowrap;
 }
 .cq-opt-title b {
-  color: #fff;
+  color: rgb(var(--kit-ink));
   font-weight: 600;
 }
 .cq-opt-hint {
@@ -337,7 +333,7 @@
   color: var(--cq-text);
 }
 .cq-opt[aria-selected='true'] .cq-opt-hint {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgb(var(--kit-ink) / calc(0.72 * var(--kit-ink-k)));
 }
 .cq-empty {
   display: flex;
@@ -352,7 +348,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   color: var(--cq-soft);
   animation: cq-rise 360ms var(--cq-ease) both;
 }
@@ -381,7 +377,7 @@
   font-size: 13px;
   line-height: 18px;
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.25);
+  text-decoration-color: rgb(var(--kit-ink) / calc(0.25 * var(--kit-ink-k)));
   text-underline-offset: 3px;
   cursor: pointer;
   transition:
@@ -396,7 +392,7 @@
   }
 }
 .cq-empty-link:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -421,7 +417,7 @@
   height: 18px;
   padding: 0 4px;
   border-radius: 5px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.12 * var(--kit-ink-k)));
   font-family: inherit;
   font-size: 10.5px;
   line-height: 1;
@@ -456,12 +452,12 @@
   margin-right: 1px;
 }
 .cq-check circle {
-  fill: rgba(255, 255, 255, 0.13);
+  fill: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   animation: cq-fade 240ms ease both;
 }
 .cq-check path {
   fill: none;
-  stroke: #fff;
+  stroke: rgb(var(--kit-ink));
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;

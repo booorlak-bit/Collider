@@ -2,13 +2,13 @@
    can touch; once scheduled it keeps saying so, with a switch that pauses it in one press. */
 
 .sk {
-  --sk-surface: #1b1b1b;
-  --sk-text: #f2f2f2;
-  --sk-soft: rgba(214, 214, 214, 0.62);
-  --sk-faint: rgba(255, 255, 255, 0.5);
-  --sk-hair: rgba(255, 255, 255, 0.07);
-  --sk-green: #6ee7a0;
-  --sk-red: #ff8a7e;
+  --sk-surface: var(--kit-surface);
+  --sk-text: var(--kit-text);
+  --sk-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --sk-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --sk-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --sk-green: var(--kit-green);
+  --sk-red: var(--kit-red);
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --sk-out: var(--kit-quint);
   /* Room that opens or closes. */
@@ -22,10 +22,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--sk-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--sk-text);
   font-size: 14px;
   line-height: 20px;
@@ -54,7 +51,7 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
   color: var(--sk-text);
 }
 .sk-tile svg {
@@ -118,10 +115,10 @@
   width: 34px;
   height: 20px;
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgb(var(--kit-shade) / calc(0.24 * var(--kit-shade-k)));
   box-shadow:
-    inset 0 1px 1px rgba(0, 0, 0, 0.4),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    inset 0 1px 1px rgb(var(--kit-shade) / calc(0.4 * var(--kit-shade-k))),
+    inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k)));
   transition:
     background-color 200ms ease,
     box-shadow 200ms ease;
@@ -133,8 +130,8 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #8c8c8c;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  background: color-mix(in srgb, #8c8c8c, #737373 calc(var(--kit-flip) * 100%));
+  box-shadow: 0 1px 2px rgb(var(--kit-shade) / calc(0.45 * var(--kit-shade-k)));
   transition:
     transform 240ms var(--sk-out),
     background-color 200ms ease;
@@ -149,14 +146,14 @@
 }
 @media (hover: hover) {
   .sk-toggle[aria-checked='false']:hover .sk-knob {
-    background: #a6a6a6;
+    background: color-mix(in srgb, #a6a6a6, #595959 calc(var(--kit-flip) * 100%));
   }
 }
 .sk-toggle:active {
   transform: var(--kit-press-chip);
 }
 .sk-toggle:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 /* Its name: after a 400ms rest under a mouse, at once from the keyboard, never under a finger. */
@@ -169,10 +166,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--sk-text);
   font-size: 12px;
   font-weight: 500;
@@ -251,7 +246,7 @@
   padding: 0;
   border: 0;
   border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0);
+  background-color: rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k)));
   color: var(--sk-faint);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -261,7 +256,7 @@
     transform 160ms var(--sk-out);
 }
 .sk-more[aria-expanded='true'] {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   color: var(--sk-text);
 }
 .sk-chev {
@@ -274,7 +269,7 @@
 }
 @media (hover: hover) {
   .sk-more:hover {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
     color: var(--sk-text);
   }
   .sk-more:hover .sk-chev {
@@ -288,7 +283,7 @@
   transform: var(--kit-press-chip);
 }
 .sk-more:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 /* The line sits in a fold that clips, so the key's name stands at its left, inside the line's own height. */
@@ -428,7 +423,7 @@
 
 /* What the agent is on right now: a band of light crosses the words for as long as it works. */
 .sk-working {
-  background-image: linear-gradient(100deg, var(--sk-soft) 36%, #fff 50%, var(--sk-soft) 64%);
+  background-image: linear-gradient(100deg, var(--sk-soft) 36%, rgb(var(--kit-ink)) 50%, var(--sk-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -492,13 +487,13 @@
   padding: 0 12px;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--sk-text);
   font: inherit;
   font-weight: 500;
@@ -521,34 +516,26 @@
 }
 /* The one main action: a white key. */
 .sk-key[data-main='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .sk-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   }
   .sk-key[data-main='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 /* A press is answered at once: the key sinks a little and its shadow closes up. */
 .sk-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .sk-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .sk-key[aria-busy='true'] {

@@ -1,12 +1,12 @@
 .sp {
-  --sp-surface: #1b1b1b;
-  --sp-text: #f2f2f2;
-  --sp-soft: rgba(214, 214, 214, 0.62);
-  --sp-faint: rgba(255, 255, 255, 0.5);
-  --sp-green: #6ee7a0;
+  --sp-surface: var(--kit-surface);
+  --sp-text: var(--kit-text);
+  --sp-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --sp-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --sp-green: var(--kit-green);
   /* The one accent: a step that waits for a person. */
-  --sp-amber: #f5b544;
-  --sp-red: #ff8a7e;
+  --sp-amber: var(--kit-amber);
+  --sp-red: var(--kit-red);
   /* What arrives or settles: quick off the mark, then a long soft landing. */
   --sp-out: var(--kit-quint);
   /* Height: the curve of a drawer. */
@@ -18,10 +18,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--sp-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--sp-text);
   font-size: 14px;
   text-align: left;
@@ -46,7 +43,7 @@
   height: 24px;
   padding: 0 9px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--sp-text);
   font-size: 12px;
   font-weight: 500;
@@ -58,7 +55,7 @@
 }
 .sp-pill[data-kind='failed'] {
   background: color-mix(in srgb, var(--sp-red) 13%, transparent);
-  color: color-mix(in srgb, var(--sp-red) 60%, #fff);
+  color: color-mix(in srgb, var(--sp-red) 60%, rgb(var(--kit-ink)));
 }
 .sp-pill[data-kind='done'] {
   background: color-mix(in srgb, var(--sp-green) 13%, transparent);
@@ -99,7 +96,7 @@
   animation-delay: calc(80ms + var(--sp-i) * var(--kit-stagger));
 }
 .sp-run + .sp-run {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgb(var(--kit-glint) / calc(0.06 * var(--kit-glint-k)));
 }
 .sp-name {
   min-width: 0;
@@ -130,11 +127,11 @@
   width: 8px;
   height: 1.5px;
   border-radius: 1px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgb(var(--kit-ink) / calc(0.12 * var(--kit-ink-k)));
   transition: background-color 300ms ease;
 }
 .sp-link[data-lit='true'] {
-  background: rgba(255, 255, 255, 0.42);
+  background: rgb(var(--kit-ink) / calc(0.42 * var(--kit-ink-k)));
 }
 .sp-dot {
   position: relative;
@@ -151,10 +148,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--sp-text);
   font-family: inherit;
   font-size: 12px;
@@ -192,7 +187,7 @@
 }
 .sp-dot:focus-visible {
   border-radius: 50%;
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 /* Once one name has shown, the next shows at once, until the pointer has been away for 300ms. */
@@ -307,13 +302,13 @@
   padding: 0 11px;
   border: 0;
   border-radius: 9px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--sp-text);
   font: inherit;
   font-size: 13px;
@@ -329,14 +324,14 @@
 }
 @media (hover: hover) {
   .sp-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
 }
 .sp-key:active {
   transform: var(--kit-press-key);
 }
 .sp-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -358,25 +353,25 @@
   stroke-linejoin: round;
 }
 .sp-ring {
-  stroke: rgba(255, 255, 255, 0.22);
+  stroke: rgb(var(--kit-ink) / calc(0.22 * var(--kit-ink-k)));
   stroke-width: 1.5;
 }
 .sp-track {
-  stroke: rgba(255, 255, 255, 0.14);
+  stroke: rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k)));
   stroke-width: 1.5;
 }
 .sp-arc {
-  stroke: #fff;
+  stroke: rgb(var(--kit-ink));
   stroke-width: 1.5;
   stroke-dasharray: 13 38.84;
   transform-origin: 10px 10px;
   animation: sp-spin 800ms linear infinite;
 }
 .sp-mark .sp-disc {
-  fill: rgba(255, 255, 255, 0.13);
+  fill: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
 }
 .sp-draw {
-  stroke: #fff;
+  stroke: rgb(var(--kit-ink));
   stroke-width: 1.6;
   stroke-dasharray: 1;
 }
@@ -394,7 +389,7 @@
   stroke: var(--sp-red);
 }
 .sp-dash {
-  stroke: rgba(255, 255, 255, 0.5);
+  stroke: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   stroke-width: 1.6;
 }
 

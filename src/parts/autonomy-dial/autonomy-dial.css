@@ -1,10 +1,10 @@
 .au {
-  --ad-surface: #1b1b1b;
-  --ad-text: #f2f2f2;
-  --ad-soft: rgba(214, 214, 214, 0.62);
-  --ad-faint: rgba(255, 255, 255, 0.5);
-  --ad-hair: rgba(255, 255, 255, 0.07);
-  --ad-amber: #f5b544;
+  --ad-surface: var(--kit-surface);
+  --ad-text: var(--kit-text);
+  --ad-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --ad-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --ad-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --ad-amber: var(--kit-amber);
   --ad-ease: var(--kit-quint);
   --ad-move: 640ms;
   --ad-move-ease: var(--ad-ease);
@@ -17,10 +17,7 @@
   padding: 20px 20px 10px;
   border-radius: 20px;
   background: var(--ad-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--ad-text);
   font-size: 14px;
   text-align: left;
@@ -75,7 +72,7 @@
   cursor: grabbing;
 }
 .au-dial:focus-visible .au-knob {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -87,21 +84,26 @@
   background:
     conic-gradient(
       from 0deg,
-      rgba(255, 255, 255, 0.07),
+      rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k))),
       transparent 14%,
       transparent 36%,
-      rgba(255, 255, 255, 0.035) 50%,
+      rgb(var(--kit-ink) / calc(0.035 * var(--kit-ink-k))) 50%,
       transparent 64%,
       transparent 86%,
-      rgba(255, 255, 255, 0.07)
+      rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)))
     ),
-    radial-gradient(120% 120% at 50% 0%, #303030 0%, #232323 46%, #1a1a1a 100%);
+    radial-gradient(
+      120% 120% at 50% 0%,
+      color-mix(in srgb, #303030, #cfcfcf calc(var(--kit-flip) * 100%)) 0%,
+      color-mix(in srgb, #232323, #dcdcdc calc(var(--kit-flip) * 100%)) 46%,
+      color-mix(in srgb, #1a1a1a, #e5e5e5 calc(var(--kit-flip) * 100%)) 100%
+    );
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.17),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
-    0 18px 28px -12px rgba(0, 0, 0, 0.95),
-    0 3px 6px rgba(0, 0, 0, 0.32);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.17 * var(--kit-glint-k))),
+    inset 0 -1px 0 rgb(var(--kit-shade) / calc(0.45 * var(--kit-shade-k))),
+    0 18px 28px -12px rgb(var(--kit-shade) / calc(0.95 * var(--kit-shade-k))),
+    0 3px 6px rgb(var(--kit-shade) / calc(0.32 * var(--kit-shade-k)));
   transition:
     box-shadow var(--kit-hover) ease,
     filter 180ms ease;
@@ -114,22 +116,22 @@
 }
 .au-dial[data-held='true'] .au-knob {
   box-shadow:
-    0 0 0 1.5px rgba(255, 255, 255, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.17),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
-    0 8px 14px -8px rgba(0, 0, 0, 0.95),
-    0 1px 3px rgba(0, 0, 0, 0.4);
+    0 0 0 1.5px rgb(var(--kit-ink) / calc(0.6 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.17 * var(--kit-glint-k))),
+    inset 0 -1px 0 rgb(var(--kit-shade) / calc(0.45 * var(--kit-shade-k))),
+    0 8px 14px -8px rgb(var(--kit-shade) / calc(0.95 * var(--kit-shade-k))),
+    0 1px 3px rgb(var(--kit-shade) / calc(0.4 * var(--kit-shade-k)));
   filter: brightness(1.16);
 }
 .au-face {
   position: absolute;
   inset: 24px;
   border-radius: 50%;
-  background: #161616;
+  background: color-mix(in srgb, #161616, #e9e9e9 calc(var(--kit-flip) * 100%));
   box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.7),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.35),
-    0 1px 0 rgba(255, 255, 255, 0.08);
+    inset 0 2px 5px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k))),
+    inset 0 0 0 1px rgb(var(--kit-shade) / calc(0.35 * var(--kit-shade-k))),
+    0 1px 0 rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
 }
 
 .au-svg {
@@ -142,23 +144,23 @@
 }
 .au-ticks {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.16);
+  stroke: rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k)));
   stroke-width: 10;
 }
 .au-scale line {
-  stroke: #4a4a4a;
+  stroke: color-mix(in srgb, #4a4a4a, rgba(0, 0, 0, 0.28) calc(var(--kit-flip) * 100%));
   stroke-width: 2;
   stroke-linecap: round;
 }
 .au-scale[data-lit='true'] .au-ticks {
-  stroke: rgba(255, 255, 255, 0.92);
+  stroke: rgb(var(--kit-ink) / calc(0.92 * var(--kit-ink-k)));
 }
 .au-scale[data-lit='true'] line {
-  stroke: #fff;
+  stroke: rgb(var(--kit-ink));
 }
 .au-sweep {
   fill: none;
-  stroke: #fff;
+  stroke: rgb(var(--kit-ink));
   stroke-width: 28;
   transition: stroke-dasharray var(--ad-move) var(--ad-move-ease);
 }
@@ -179,20 +181,20 @@
 }
 .au-grip {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.09);
+  stroke: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
   stroke-width: 6;
   transition: stroke var(--kit-hover) ease;
 }
 @media (hover: hover) {
   .au-dial:hover .au-grip {
-    stroke: rgba(255, 255, 255, 0.17);
+    stroke: rgb(var(--kit-ink) / calc(0.17 * var(--kit-ink-k)));
   }
 }
 .au-dial[data-held='true'] .au-grip {
-  stroke: rgba(255, 255, 255, 0.42);
+  stroke: rgb(var(--kit-ink) / calc(0.42 * var(--kit-ink-k)));
 }
 .au-notch {
-  fill: #fff;
+  fill: rgb(var(--kit-ink));
   transform-box: fill-box;
   transform-origin: left center;
   transition: transform 220ms var(--ad-ease);
@@ -287,7 +289,7 @@
 }
 @media (hover: hover) {
   .au-stop:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--ad-text);
   }
 }
@@ -319,7 +321,7 @@
   cursor: grabbing;
 }
 .au-rail:focus-visible .au-wheel {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 /* The groove is cut into the card: dark, with the light catching its lower lip. */
@@ -327,11 +329,11 @@
   position: absolute;
   inset: 8px 0;
   border-radius: 20px;
-  background: #141414;
+  background: color-mix(in srgb, #141414, #ebebeb calc(var(--kit-flip) * 100%));
   box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.7),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.35),
-    0 1px 0 rgba(255, 255, 255, 0.07);
+    inset 0 2px 5px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k))),
+    inset 0 0 0 1px rgb(var(--kit-shade) / calc(0.35 * var(--kit-shade-k))),
+    0 1px 0 rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
 }
 /* The scale runs from the middle of the knob at the first stop to its middle at the last. */
 .au-rule {
@@ -346,22 +348,22 @@
   width: 1.5px;
   height: 10px;
   border-radius: 1px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k)));
 }
 .au-rule i[data-stop='true'] {
   width: 2px;
   height: 18px;
-  background: #4a4a4a;
+  background: color-mix(in srgb, #4a4a4a, #b5b5b5 calc(var(--kit-flip) * 100%));
 }
 .au-rule[data-lit='true'] {
   clip-path: inset(0 calc(100% - 100% * var(--ad-along)) 0 0);
   transition: clip-path var(--ad-move) var(--ad-move-ease);
 }
 .au-rule[data-lit='true'] i {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgb(var(--kit-ink) / calc(0.92 * var(--kit-ink-k)));
 }
 .au-rule[data-lit='true'] i[data-stop='true'] {
-  background: #fff;
+  background: rgb(var(--kit-ink));
 }
 /* What carries the knob is as wide as the rail, so a share of its own width is a share of the way. */
 .au-run {
@@ -381,32 +383,37 @@
   background:
     conic-gradient(
       from 0deg,
-      rgba(255, 255, 255, 0.07),
+      rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k))),
       transparent 14%,
       transparent 36%,
-      rgba(255, 255, 255, 0.035) 50%,
+      rgb(var(--kit-ink) / calc(0.035 * var(--kit-ink-k))) 50%,
       transparent 64%,
       transparent 86%,
-      rgba(255, 255, 255, 0.07)
+      rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)))
     ),
-    radial-gradient(120% 120% at 50% 0%, #343434 0%, #262626 46%, #1c1c1c 100%);
+    radial-gradient(
+      120% 120% at 50% 0%,
+      color-mix(in srgb, #343434, #cbcbcb calc(var(--kit-flip) * 100%)) 0%,
+      color-mix(in srgb, #262626, #d9d9d9 calc(var(--kit-flip) * 100%)) 46%,
+      color-mix(in srgb, #1c1c1c, #e3e3e3 calc(var(--kit-flip) * 100%)) 100%
+    );
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
-    0 10px 16px -8px rgba(0, 0, 0, 0.95),
-    0 2px 4px rgba(0, 0, 0, 0.35);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.18 * var(--kit-glint-k))),
+    inset 0 -1px 0 rgb(var(--kit-shade) / calc(0.45 * var(--kit-shade-k))),
+    0 10px 16px -8px rgb(var(--kit-shade) / calc(0.95 * var(--kit-shade-k))),
+    0 2px 4px rgb(var(--kit-shade) / calc(0.35 * var(--kit-shade-k)));
   transition:
     box-shadow var(--kit-hover) ease,
     filter 180ms ease;
 }
 .au-rail[data-held='true'] .au-wheel {
   box-shadow:
-    0 0 0 1.5px rgba(255, 255, 255, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
-    0 5px 9px -6px rgba(0, 0, 0, 0.95),
-    0 1px 2px rgba(0, 0, 0, 0.4);
+    0 0 0 1.5px rgb(var(--kit-ink) / calc(0.6 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.18 * var(--kit-glint-k))),
+    inset 0 -1px 0 rgb(var(--kit-shade) / calc(0.45 * var(--kit-shade-k))),
+    0 5px 9px -6px rgb(var(--kit-shade) / calc(0.95 * var(--kit-shade-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.4 * var(--kit-shade-k)));
   filter: brightness(1.16);
 }
 /* The light on the knob stays put. Only its grip and its mark roll. */
@@ -418,7 +425,7 @@
   stroke-width: 4;
 }
 .au-rail[data-held='true'] .au-grip {
-  stroke: rgba(255, 255, 255, 0.42);
+  stroke: rgb(var(--kit-ink) / calc(0.42 * var(--kit-ink-k)));
 }
 .au-wheel .au-notch {
   transform-origin: center top;
@@ -466,7 +473,7 @@
     filter: brightness(1.07);
   }
   .au-rail:hover:not([data-held='true']) .au-grip {
-    stroke: rgba(255, 255, 255, 0.17);
+    stroke: rgb(var(--kit-ink) / calc(0.17 * var(--kit-ink-k)));
   }
 }
 
@@ -568,7 +575,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--ad-soft);
 }
 .au-disc svg {
@@ -620,15 +627,15 @@
   transition: background-color var(--kit-hover) ease;
 }
 .au-mode[aria-expanded='true'] {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
 }
 @media (hover: hover) {
   .au-mode:hover {
-    background: rgba(255, 255, 255, 0.07);
+    background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   }
 }
 .au-mode:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 1px;
 }
 .au-mode-words {
@@ -649,7 +656,7 @@
   color: var(--ad-amber);
 }
 .au-mode[data-mode='tell'] .au-mode-words {
-  color: rgba(226, 226, 226, 0.74);
+  color: color-mix(in srgb, rgba(226, 226, 226, 0.74), rgba(0, 0, 0, 0.69) calc(var(--kit-flip) * 100%));
 }
 .au-mode[data-mode='own'] .au-mode-words {
   color: var(--ad-text);
@@ -684,11 +691,8 @@
   width: 236px;
   padding: 4px;
   border-radius: 12px;
-  background: #212121;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 28px 56px -20px rgba(0, 0, 0, 0.85);
+  background: var(--kit-raised);
+  box-shadow: var(--kit-shadow-raised);
   transform-origin: right top;
   animation: au-menu-show 150ms var(--kit-select) both;
 }
@@ -723,10 +727,10 @@
 /* The pointer, the arrow keys and the choice in force share one tint. Only the keys draw a ring. */
 .au-option[data-active='true'],
 .au-option[data-selected='true'] {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
 }
 .au-option[data-keys='true'] {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 .au-option-icon {

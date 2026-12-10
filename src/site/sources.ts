@@ -2446,11 +2446,19 @@ const KIT_UI = readFileSync(path.join(process.cwd(), 'src/parts/kit/ui.tsx'), 'u
 /** The kit's pieces, each under its `/* @kit <name> *\/` line. What stands before the first one is the values. */
 const PIECE_LINE = /^\/\* @kit ([a-z-]+) \*\/\n/gm;
 const KIT_VALUES = KIT_CSS.slice(0, KIT_CSS.search(PIECE_LINE));
-const KIT = Object.fromEntries(
-  [...(KIT_VALUES.match(/:root \{[\s\S]*?\n\}/)?.[0] ?? '').matchAll(/^\s*(--kit-[a-z0-9-]+):\s*([^;]+);/gm)].map(
-    ([, name, value]) => [name, value.replace(/\s+/g, ' ').trim()],
-  ),
-);
+/** The values one block of kit.css sets: `:root` for the dark theme, `[data-theme='light']` for the light one. */
+function kitBlock(opening: string): Record<string, string> {
+  const at = KIT_VALUES.indexOf(`${opening} {`);
+  const block = at < 0 ? '' : KIT_VALUES.slice(at, KIT_VALUES.indexOf('\n}', at));
+  return Object.fromEntries(
+    [...block.matchAll(/^\s*(--kit-[a-z0-9-]+):\s*([^;]+);/gm)].map(([, name, value]) => [
+      name,
+      value.replace(/\s+/g, ' ').trim(),
+    ]),
+  );
+}
+const KIT = kitBlock(':root');
+const KIT_LIGHT = kitBlock("[data-theme='light']");
 // A kit value that has to move, like the tooltip's wait, is registered so a transition can carry it.
 const KIT_REGISTERED = Object.fromEntries(
   [...KIT_VALUES.matchAll(/^@property (--kit-[a-z0-9-]+) \{[^}]*\}/gm)].map(([block, name]) => [name, block]),
@@ -2520,12 +2528,23 @@ function piecesFor(codes: string[]) {
 /** A copied part must work on its own, so its CSS tab opens with the shared kit values and pieces it reads. */
 function withKit(css: string, pieces: string[]) {
   const shared = pieces.map((piece) => PIECES.get(piece) ?? '');
-  const names = [...new Set([...shared, css].join('\n').match(/--kit-[a-z0-9-]+/g) ?? [])];
-  const values = names.filter((name) => name in KIT);
-  const registered = names.filter((name) => name in KIT_REGISTERED);
+  const names = new Set([...shared, css].join('\n').match(/--kit-[a-z0-9-]+/g) ?? []);
+  // A value can be built from other kit values, so those come along too.
+  for (const name of names) {
+    for (const used of `${KIT[name] ?? ''} ${KIT_LIGHT[name] ?? ''}`.match(/--kit-[a-z0-9-]+/g) ?? []) names.add(used);
+  }
+  const values = [...names].filter((name) => name in KIT);
+  const light = values.filter((name) => name in KIT_LIGHT);
+  const registered = [...names].filter((name) => name in KIT_REGISTERED);
   if (!values.length && !registered.length && !shared.length) return css;
+  const list = (from: Record<string, string>, of: string[]) => of.map((name) => `  ${name}: ${from[name]};`).join('\n');
   const blocks = [
-    ...(values.length ? [`:root {\n${values.map((name) => `  ${name}: ${KIT[name]};`).join('\n')}\n}`] : []),
+    ...(values.length ? [`:root {\n${list(KIT, values)}\n}`] : []),
+    ...(light.length
+      ? [
+          `/* Light theme: set data-theme="light" on <html> or any wrapper. */\n[data-theme='light'] {\n${list(KIT_LIGHT, light)}\n}`,
+        ]
+      : []),
     ...registered.map((name) => KIT_REGISTERED[name]),
     ...shared,
   ];

@@ -130,11 +130,8 @@
   margin-top: 16px;
   padding: 4px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.18);
-  box-shadow:
-    inset 0 1px 1px rgba(0, 0, 0, 0.4),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 0 rgba(255, 255, 255, 0.025);
+  background: rgb(var(--kit-shade) / calc(0.18 * var(--kit-shade-k)));
+  box-shadow: var(--kit-shadow-track);
   animation: pt-in 380ms var(--kit-quint) 80ms backwards;
 }
 .pt-days::before {
@@ -145,12 +142,12 @@
   left: 4px;
   width: calc((100% - 8px - (var(--pt-count) - 1) * 4px) / var(--pt-count));
   border-radius: 8px;
-  background: linear-gradient(180deg, #343434, #2d2d2d);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.35),
-    0 2px 6px -3px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #343434, #cbcbcb calc(var(--kit-flip) * 100%)),
+    color-mix(in srgb, #2d2d2d, #d2d2d2 calc(var(--kit-flip) * 100%))
+  );
+  box-shadow: var(--kit-shadow-thumb);
   transform: translateX(calc(var(--pt-at) * (100% + 4px)));
   transition:
     transform 340ms var(--kit-quint),
@@ -202,7 +199,7 @@
 }
 /* On the lighter thumb the soft grey falls short of 4.5 to 1. */
 .pt-day[aria-pressed='true'] .pt-weekday {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgb(var(--kit-ink) / calc(0.6 * var(--kit-ink-k)));
 }
 /* A day when nothing suits everyone: still pressable, and it says so, but it reads quieter than the rest. */
 .pt-day[data-empty='true'] {
@@ -210,7 +207,7 @@
 }
 @media (hover: hover) {
   .pt-day[aria-pressed='false']:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--kit-text);
   }
   .pt-day[aria-pressed='false']:hover .pt-weekday {
@@ -221,7 +218,7 @@
   transform: var(--kit-press-chip);
 }
 .pt-day:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -273,7 +270,7 @@
   justify-content: center;
   margin: 0;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgb(var(--kit-ink) / calc(0.03 * var(--kit-ink-k)));
   color: var(--kit-soft);
   font-size: 13px;
   line-height: 18px;

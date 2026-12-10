@@ -1,7 +1,7 @@
 .tt {
-  --tt-text: #f2f2f2;
-  --tt-soft: rgba(214, 214, 214, 0.62);
-  --tt-faint: rgba(255, 255, 255, 0.5);
+  --tt-text: var(--kit-text);
+  --tt-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --tt-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   /* What arrives or settles: quick off the mark, then a long soft landing. Nothing runs past its place. */
   --tt-out: var(--kit-quint);
   /* Room that opens or closes. */
@@ -9,10 +9,10 @@
   /* What leaves is short and starts at once. */
   --tt-leave: var(--kit-exit);
   /* The round keys' own greys. */
-  --tt-key: #2e2e2e;
-  --tt-key-hover: #373737;
-  --tt-key-lit: #3a3a3a;
-  --tt-key-lit-hover: #444444;
+  --tt-key: color-mix(in srgb, #2e2e2e, #d1d1d1 calc(var(--kit-flip) * 100%));
+  --tt-key-hover: color-mix(in srgb, #373737, #c8c8c8 calc(var(--kit-flip) * 100%));
+  --tt-key-lit: color-mix(in srgb, #3a3a3a, #c5c5c5 calc(var(--kit-flip) * 100%));
+  --tt-key-lit-hover: color-mix(in srgb, #444444, #bbbbbb calc(var(--kit-flip) * 100%));
 
   width: 100%;
   max-width: 456px;
@@ -28,13 +28,17 @@
   position: relative;
   padding: 14px 12px 10px;
   border-radius: 22px;
-  background-color: #1c1c1c;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0) 60%);
+  background-color: color-mix(in srgb, #1c1c1c, #e3e3e3 calc(var(--kit-flip) * 100%));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.025 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k))) 60%
+  );
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 14px 28px -18px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+    0 14px 28px -18px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   cursor: text;
   transition:
     background-color var(--kit-hover) ease,
@@ -42,10 +46,10 @@
 }
 .tt-box:focus-within {
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 14px 28px -18px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+    0 14px 28px -18px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
 }
 .tt[data-drawing='true'] .tt-box {
   cursor: default;
@@ -95,7 +99,7 @@
   outline: 0;
   background: none;
   color: inherit;
-  caret-color: #fff;
+  caret-color: rgb(var(--kit-ink));
   resize: none;
   overflow: hidden;
 }
@@ -107,8 +111,8 @@
 }
 /* A word picked to fix: white on the kit's picked grey, 7.2 to 1. */
 .tt-input::selection {
-  background: #575757;
-  color: #fff;
+  background: color-mix(in srgb, #575757, #a8a8a8 calc(var(--kit-flip) * 100%));
+  color: rgb(var(--kit-ink));
 }
 
 /* A word lands with a small rise. The words still being guessed are grey, and turn white as they settle. */
@@ -308,7 +312,7 @@
   transform: var(--kit-press-chip);
 }
 .tt-discard:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -349,10 +353,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--tt-text);
   font-family: inherit;
   font-size: 12px;
@@ -393,7 +395,7 @@
   transform: var(--kit-press-icon);
 }
 .tt-round:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -417,10 +419,10 @@
   height: 34px;
   overflow: hidden;
   border-radius: 12px;
-  background: #262626;
+  background: color-mix(in srgb, #262626, #d9d9d9 calc(var(--kit-flip) * 100%));
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.09),
-    0 8px 16px -8px rgba(0, 0, 0, 0.8);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k))),
+    0 8px 16px -8px rgb(var(--kit-shade) / calc(0.8 * var(--kit-shade-k)));
   color: var(--tt-faint);
   pointer-events: none;
   opacity: 0;
@@ -454,7 +456,7 @@
 .tt-lock-fill {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k)));
   transform-origin: bottom;
 }
 
@@ -481,7 +483,7 @@
 }
 .tt:not([data-listening='no']) .tt-mic {
   background-color: var(--tt-key-lit);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgb(var(--kit-glint) / calc(0.08 * var(--kit-glint-k)));
   color: var(--tt-text);
 }
 /* Held: it stays down for as long as the hand is on it. */
@@ -502,25 +504,21 @@
   color: var(--tt-faint);
 }
 .tt-send[data-ready='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 
 @media (hover: hover) {
   /* Under the pointer the box lifts a shade and its edge brightens, halfway to the edge it has with the keyboard in it. */
   .tt-box:hover:not(:focus-within) {
-    background-color: #222222;
+    background-color: color-mix(in srgb, #222222, #dddddd calc(var(--kit-flip) * 100%));
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05),
-      0 1px 2px rgba(0, 0, 0, 0.3),
-      0 14px 28px -18px rgba(0, 0, 0, 0.7);
+      0 0 0 1px rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k))),
+      inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+      0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+      0 14px 28px -18px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   }
   .tt-round:hover {
     background-color: var(--tt-key-hover);
@@ -533,11 +531,11 @@
     background-color: var(--tt-key-lit-hover);
   }
   .tt-send[data-ready='true']:hover {
-    background-color: #d2d2d2;
-    color: #121212;
+    background-color: var(--kit-main-hover);
+    color: var(--kit-on-main);
   }
   .tt-discard:hover {
-    background-color: rgba(255, 255, 255, 0.07);
+    background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
     color: var(--tt-text);
   }
 }
@@ -588,7 +586,7 @@
   width: 3px;
   height: 14px;
   border-radius: 1.5px;
-  background: #ffffff;
+  background: rgb(var(--kit-ink));
   transform: translateY(14px);
 }
 /* The only colour of many hues in the kit, so it stays calm: soft blue at the left, through violet and pink, to a
@@ -605,19 +603,19 @@
   height: 14px;
   background: linear-gradient(
     90deg,
-    #6f9bff 0%,
-    #a58bff 8.33%,
-    #ff8fc8 16.67%,
-    #ffb47a 25%,
-    #ff8fc8 33.33%,
-    #a58bff 41.67%,
-    #6f9bff 50%,
-    #a58bff 58.33%,
-    #ff8fc8 66.67%,
-    #ffb47a 75%,
-    #ff8fc8 83.33%,
-    #a58bff 91.67%,
-    #6f9bff 100%
+    color-mix(in srgb, #6f9bff, #45609e calc(var(--kit-flip) * 100%)) 0%,
+    color-mix(in srgb, #a58bff, #66569e calc(var(--kit-flip) * 100%)) 8.33%,
+    color-mix(in srgb, #ff8fc8, #9e597c calc(var(--kit-flip) * 100%)) 16.67%,
+    color-mix(in srgb, #ffb47a, #9e704c calc(var(--kit-flip) * 100%)) 25%,
+    color-mix(in srgb, #ff8fc8, #9e597c calc(var(--kit-flip) * 100%)) 33.33%,
+    color-mix(in srgb, #a58bff, #66569e calc(var(--kit-flip) * 100%)) 41.67%,
+    color-mix(in srgb, #6f9bff, #45609e calc(var(--kit-flip) * 100%)) 50%,
+    color-mix(in srgb, #a58bff, #66569e calc(var(--kit-flip) * 100%)) 58.33%,
+    color-mix(in srgb, #ff8fc8, #9e597c calc(var(--kit-flip) * 100%)) 66.67%,
+    color-mix(in srgb, #ffb47a, #9e704c calc(var(--kit-flip) * 100%)) 75%,
+    color-mix(in srgb, #ff8fc8, #9e597c calc(var(--kit-flip) * 100%)) 83.33%,
+    color-mix(in srgb, #a58bff, #66569e calc(var(--kit-flip) * 100%)) 91.67%,
+    color-mix(in srgb, #6f9bff, #45609e calc(var(--kit-flip) * 100%)) 100%
   );
   mix-blend-mode: darken;
   animation: tt-drift 64s linear infinite paused;

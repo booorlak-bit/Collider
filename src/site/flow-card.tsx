@@ -30,7 +30,7 @@ export function FlowStage({ slug, playing }: { slug: string; playing: boolean })
       >
         {TILES[slug]?.(playing)}
       </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#151515] to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-well to-transparent" />
     </>
   );
 }
@@ -45,7 +45,7 @@ export function FlowCard({ slug }: { slug: string }) {
   return (
     <article className="group relative" onMouseEnter={() => setPlaying(true)} onMouseLeave={() => setPlaying(false)}>
       <div
-        className="relative aspect-[488/366] overflow-hidden rounded-[20px] bg-[#151515] sm:aspect-[12/5]"
+        className="relative aspect-[488/366] overflow-hidden rounded-[20px] bg-well sm:aspect-[12/5]"
         style={{ containerType: 'inline-size' }}
       >
         {/* The app is a picture here: the card is the link, so nothing inside takes the pointer or the keyboard. */}
@@ -63,15 +63,15 @@ export function FlowCard({ slug }: { slug: string }) {
           {TILES[slug]?.(playing)}
         </div>
         {/* On a phone the app runs past the card's foot and fades out there. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#151515] to-transparent sm:hidden" />
-        <div className="pointer-events-none absolute inset-0 rounded-[20px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] transition-shadow duration-200 group-hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-well to-transparent sm:hidden" />
+        <div className="pointer-events-none absolute inset-0 rounded-[20px] shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.06)] transition-shadow duration-200 group-hover:shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.12)]" />
       </div>
 
       <div className="mt-3.5 flex items-baseline justify-between gap-3 px-1">
         <h2 className="text-[15px] font-medium tracking-[-0.005em] text-ink">
           <SiteLink
             href={flowHref(slug)}
-            className="outline-none after:absolute after:inset-0 after:rounded-[20px] focus-visible:after:shadow-[0_0_0_2px_rgba(255,255,255,0.5)]"
+            className="outline-none after:absolute after:inset-0 after:rounded-[20px] focus-visible:after:shadow-[0_0_0_2px_rgb(var(--kit-ink)/0.5)]"
           >
             {flow.name}
           </SiteLink>

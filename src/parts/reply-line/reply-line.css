@@ -1,15 +1,15 @@
 /* A chat whose answers can be quoted a line at a time: the thread, Reply over picked words, and the box. */
 
 .rl {
-  --rl-text: #f2f2f2;
-  --rl-soft: rgba(214, 214, 214, 0.62);
-  --rl-faint: rgba(255, 255, 255, 0.5);
+  --rl-text: var(--kit-text);
+  --rl-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --rl-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   /* Words being picked, by the browser's selection or the arrow keys: a neutral grey, never an accent. */
-  --rl-pick: rgba(255, 255, 255, 0.2);
+  --rl-pick: rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k)));
   /* The words a quote in the box is about: the same grey, quieter, for as long as the quote is there. */
-  --rl-wash: rgba(255, 255, 255, 0.1);
+  --rl-wash: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
   /* Quoted words lit again from the message that quotes them. */
-  --rl-flash: rgba(255, 255, 255, 0.2);
+  --rl-flash: rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k)));
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --rl-out: var(--kit-quint);
   /* Room that opens or closes. */
@@ -93,7 +93,7 @@
   max-width: 82%;
   padding: 9px 14px;
   border-radius: 18px 18px 6px 18px;
-  background-color: rgba(255, 255, 255, 0.09);
+  background-color: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
   white-space: pre-wrap;
   overflow-wrap: break-word;
 }
@@ -132,7 +132,7 @@
   transform: var(--kit-press-chip);
 }
 .rl-strip:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -142,7 +142,7 @@
   align-self: stretch;
   width: 2px;
   border-radius: 1px;
-  background: rgba(255, 255, 255, 0.36);
+  background: rgb(var(--kit-ink) / calc(0.36 * var(--kit-ink-k)));
   transition: background-color var(--kit-hover) ease;
 }
 
@@ -161,7 +161,7 @@
   margin-top: 12px;
 }
 .rl-answer:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 4px;
 }
 
@@ -237,10 +237,8 @@
   padding: 0 11px 0 9px;
   border: 0;
   border-radius: 10px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--rl-text);
   font: inherit;
   font-size: 13px;
@@ -290,13 +288,17 @@
   flex-shrink: 0;
   padding: 8px 8px 8px 16px;
   border-radius: 22px;
-  background-color: #1c1c1c;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0) 60%);
+  background-color: color-mix(in srgb, #1c1c1c, #e3e3e3 calc(var(--kit-flip) * 100%));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.025 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k))) 60%
+  );
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 14px 28px -18px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+    0 14px 28px -18px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   cursor: text;
   transition:
     background-color var(--kit-hover) ease,
@@ -304,10 +306,10 @@
 }
 .rl-box:focus-within {
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 14px 28px -18px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+    0 14px 28px -18px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
 }
 
 /* The quote makes its own room at the top of the box, then rises into it. */
@@ -425,7 +427,7 @@
   outline: 0;
   background: none;
   color: inherit;
-  caret-color: #fff;
+  caret-color: rgb(var(--kit-ink));
   resize: none;
   overflow: hidden;
 }
@@ -444,7 +446,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background-color: #2e2e2e;
+  background-color: color-mix(in srgb, #2e2e2e, #d1d1d1 calc(var(--kit-flip) * 100%));
   color: var(--rl-faint);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -461,21 +463,17 @@
 }
 /* Once there is something to send: the white key. */
 .rl-send[data-ready='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 .rl-send:active {
   transform: var(--kit-press-icon);
 }
 .rl-send:focus-visible,
 .rl-x:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -490,10 +488,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--rl-text);
   font-family: inherit;
   font-size: 12px;
@@ -533,31 +529,31 @@
 
 @media (hover: hover) {
   .rl-box:hover:not(:focus-within) {
-    background-color: #222222;
+    background-color: color-mix(in srgb, #222222, #dddddd calc(var(--kit-flip) * 100%));
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05),
-      0 1px 2px rgba(0, 0, 0, 0.3),
-      0 14px 28px -18px rgba(0, 0, 0, 0.7);
+      0 0 0 1px rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k))),
+      inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+      0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+      0 14px 28px -18px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   }
   .rl-strip:hover {
     color: var(--rl-text);
   }
   .rl-strip:hover .rl-rule {
-    background-color: rgba(255, 255, 255, 0.62);
+    background-color: rgb(var(--kit-ink) / calc(0.62 * var(--kit-ink-k)));
   }
   .rl-key:hover {
-    background-color: #1f1f1f;
+    background-color: color-mix(in srgb, #1f1f1f, #e0e0e0 calc(var(--kit-flip) * 100%));
   }
   .rl-x:hover {
-    background-color: rgba(255, 255, 255, 0.07);
+    background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
     color: var(--rl-text);
   }
   .rl-send[data-ready='false']:hover {
-    background-color: #373737;
+    background-color: color-mix(in srgb, #373737, #c8c8c8 calc(var(--kit-flip) * 100%));
   }
   .rl-send[data-ready='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 @media (hover: hover) and (pointer: fine) {

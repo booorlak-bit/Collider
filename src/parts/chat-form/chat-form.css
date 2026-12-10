@@ -125,7 +125,7 @@
 /* At the end of the range: dimmed on purpose, and its name says why. */
 .fc-step[aria-disabled='true'] {
   background-color: transparent;
-  color: rgba(255, 255, 255, 0.26);
+  color: rgb(var(--kit-ink) / calc(0.26 * var(--kit-ink-k)));
   cursor: default;
   transform: none;
 }

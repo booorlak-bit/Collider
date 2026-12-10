@@ -2,11 +2,11 @@
    happens next. Needs kit.css loaded once in the app for the --kit-* variables. */
 
 .fa {
-  --fa-text: #f2f2f2;
-  --fa-soft: rgba(214, 214, 214, 0.62);
-  --fa-faint: rgba(255, 255, 255, 0.5);
-  --fa-green: #6ee7a0;
-  --fa-red: #ff8a7e;
+  --fa-text: var(--kit-text);
+  --fa-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --fa-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --fa-green: var(--kit-green);
+  --fa-red: var(--kit-red);
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --fa-out: var(--kit-quint);
   /* Room that opens or closes. */
@@ -113,7 +113,7 @@
   margin-top: 5px;
 }
 .fa-disc {
-  fill: rgba(255, 255, 255, 0.08);
+  fill: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
 }
 .fa-ink {
   fill: none;
@@ -163,13 +163,13 @@
   padding: 0 11px;
   border: 0;
   border-radius: 9px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--fa-text);
   font: inherit;
   font-size: 13px;
@@ -185,20 +185,16 @@
 }
 @media (hover: hover) {
   .fa-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
 }
 /* A press is answered at once: the key sinks a little and its shadow closes up. */
 .fa-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .fa-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -233,7 +229,7 @@
 
 /* While it tries again: a band of light crosses the word for as long as it works. */
 .fa-working {
-  background-image: linear-gradient(100deg, var(--fa-soft) 36%, #fff 50%, var(--fa-soft) 64%);
+  background-image: linear-gradient(100deg, var(--fa-soft) 36%, rgb(var(--kit-ink)) 50%, var(--fa-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -315,10 +311,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--fa-text);
   font-family: inherit;
   font-size: 12px;
@@ -337,12 +331,12 @@
   --fa-tip-x: -14px;
 }
 .fa-icon[aria-disabled='true'] {
-  color: rgba(255, 255, 255, 0.22);
+  color: rgb(var(--kit-ink) / calc(0.22 * var(--kit-ink-k)));
   cursor: default;
 }
 @media (hover: hover) and (pointer: fine) {
   .fa-icon:not([aria-disabled='true']):hover {
-    background-color: rgba(255, 255, 255, 0.07);
+    background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
     color: var(--fa-text);
   }
   .fa-icon:hover::after {
@@ -359,7 +353,7 @@
   }
 }
 .fa-icon:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .fa-icon:focus-visible::after {

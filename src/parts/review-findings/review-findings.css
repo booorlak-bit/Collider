@@ -1,11 +1,11 @@
 .rf {
-  --rf-surface: #1b1b1b;
-  --rf-text: #f2f2f2;
-  --rf-soft: rgba(214, 214, 214, 0.62);
-  --rf-faint: rgba(255, 255, 255, 0.5);
-  --rf-green: #6ee7a0;
-  --rf-amber: #f5b544;
-  --rf-red: #ff8a7e;
+  --rf-surface: var(--kit-surface);
+  --rf-text: var(--kit-text);
+  --rf-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --rf-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --rf-green: var(--kit-green);
+  --rf-amber: var(--kit-amber);
+  --rf-red: var(--kit-red);
   /* What arrives or settles: quick off the mark, then a long soft landing. Nothing runs past its place. */
   --rf-out: var(--kit-quint);
   /* Height: the curve of a drawer. */
@@ -20,10 +20,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--rf-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--rf-text);
   font-size: 14px;
   text-align: left;
@@ -54,7 +51,7 @@
   height: 22px;
   padding: 0 7px;
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
   color: var(--rf-text);
   font-size: 12px;
   font-weight: 600;
@@ -76,7 +73,7 @@
   height: 24px;
   padding: 0 9px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--rf-text);
   font-size: 12px;
   font-weight: 500;
@@ -239,7 +236,7 @@
 }
 /* The fix in hand: its row is lit a little, and the light moves down the list as the fixes go. */
 .rf-item[data-mark='fixing'] > .rf-item-in {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
 }
 .rf-row {
   display: flex;
@@ -266,15 +263,15 @@
 }
 .rf-pick:focus-visible,
 .rf-more:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 @media (hover: hover) {
   .rf-item-in:hover {
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k)));
   }
   .rf-more:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--rf-text);
   }
 }
@@ -288,8 +285,8 @@
   height: 16px;
   margin-top: 2px;
   border-radius: 5px;
-  background-color: rgba(255, 255, 255, 0);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.2);
+  background-color: rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k)));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k)));
   transition:
     border-radius 340ms var(--rf-out),
     background-color var(--kit-hover) ease,
@@ -326,7 +323,7 @@
   box-sizing: border-box;
   width: 16px;
   height: 16px;
-  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgb(var(--kit-ink) / calc(0.18 * var(--kit-ink-k)));
   border-top-color: var(--rf-text);
   border-radius: 50%;
   opacity: 0;
@@ -334,8 +331,8 @@
 }
 /* Ticked is a quiet grey box with a white check, so the findings stay the loudest thing in the row. */
 .rf-item[data-mark='on'] .rf-mark {
-  background-color: rgba(255, 255, 255, 0.13);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0);
+  background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k)));
 }
 .rf-item[data-mark='on'] .rf-tick path {
   stroke-dashoffset: 0;
@@ -348,11 +345,11 @@
   transform: scale(0.875);
 }
 .rf-item[data-mark='waiting'] .rf-mark {
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k)));
 }
 .rf-item[data-mark='fixing'] .rf-mark,
 .rf-item[data-mark='fixed'] .rf-mark {
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0);
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k)));
 }
 .rf-item[data-mark='fixing'] .rf-spin {
   opacity: 1;
@@ -408,7 +405,7 @@
 }
 /* While a fix is in hand, a band of light crosses the name of its file. */
 .rf-item[data-mark='fixing'] .rf-file {
-  background-image: linear-gradient(100deg, var(--rf-soft) 36%, #fff 50%, var(--rf-soft) 64%);
+  background-image: linear-gradient(100deg, var(--rf-soft) 36%, rgb(var(--kit-ink)) 50%, var(--rf-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -514,10 +511,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--rf-text);
   font-family: inherit;
   font-size: 12px;
@@ -573,12 +568,12 @@
     color var(--kit-hover) ease;
 }
 .rf-left:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 @media (hover: hover) {
   .rf-left:hover {
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k)));
     color: var(--rf-soft);
   }
 }
@@ -644,13 +639,13 @@
   border: 0;
   border-radius: 12px;
   /* A raised key: lit from above, a fine edge, and a soft shadow under it. */
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--rf-text);
   font: inherit;
   font-weight: 500;
@@ -669,21 +664,17 @@
 }
 /* The one that starts the work is a lit white key. */
 .rf-key[data-lit='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .rf-key:hover:not([data-held='true']) {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
   .rf-key[data-lit='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 /* A press is answered at once: the key sinks a little and its shadow closes up. */
@@ -702,7 +693,7 @@
   pointer-events: none;
 }
 .rf-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 /* The square that says Stop. It takes its room only while the key is Stop. */
@@ -767,12 +758,12 @@
 }
 @keyframes rf-nudge-a {
   30% {
-    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.8 * var(--kit-ink-k)));
   }
 }
 @keyframes rf-nudge-b {
   30% {
-    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.8 * var(--kit-ink-k)));
   }
 }
 

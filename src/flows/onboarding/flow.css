@@ -6,7 +6,7 @@
   flex-direction: column;
   height: 100dvh;
   min-height: 560px;
-  background: #0c0c0c;
+  background: var(--kit-float);
 }
 
 .of-strip {
@@ -41,7 +41,7 @@
   width: 1px;
   height: 16px;
   margin: 0 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
 }
 .of-film-steps {
   min-width: 0;
@@ -57,12 +57,12 @@
 
 /* The app: one screen with round corners and a fine edge. No shadow under it, it does not float. */
 .of-window {
-  --of-text: #f2f2f2;
-  --of-soft: rgba(214, 214, 214, 0.62);
-  --of-faint: rgba(255, 255, 255, 0.36);
-  --of-hair: rgba(255, 255, 255, 0.06);
-  --of-ground: #151515;
-  --of-side: #111111;
+  --of-text: var(--kit-text);
+  --of-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --of-faint: rgb(var(--kit-ink) / calc(0.36 * var(--kit-ink-k)));
+  --of-hair: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
+  --of-ground: color-mix(in srgb, #151515, #eaeaea calc(var(--kit-flip) * 100%));
+  --of-side: color-mix(in srgb, #111111, #eeeeee calc(var(--kit-flip) * 100%));
 
   container-type: inline-size;
   flex: 1;
@@ -71,7 +71,7 @@
   overflow: hidden;
   border-radius: 16px;
   background: var(--of-ground);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 1px rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--of-text);
   text-align: left;
 }
@@ -131,12 +131,16 @@
   width: 24px;
   height: 24px;
   border-radius: 7px;
-  background-color: rgba(255, 255, 255, 0.09);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0));
+  background-color: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.06 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 1px 2px rgba(0, 0, 0, 0.3);
-  color: #fff;
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.08 * var(--kit-glint-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k)));
+  color: rgb(var(--kit-ink));
 }
 .of-mark svg {
   width: 14px;
@@ -183,7 +187,7 @@
 /* The step in hand is lit like the open page of any sidebar. */
 .of-plan .pl-step[data-state='waiting'] > .pl-step-row,
 .of-plan .pl-step[data-state='running'] > .pl-step-row {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
 }
 .of-plan .pl-note {
   padding: 0 8px 4px 34px;
@@ -205,7 +209,7 @@
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: rgba(214, 214, 214, 0.82);
+  color: rgb(var(--kit-mist) / calc(0.82 * var(--kit-ink-k)));
   font: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -225,19 +229,19 @@
 }
 @media (hover: hover) {
   .of-person:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff;
+    background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
+    color: rgb(var(--kit-ink));
   }
 }
 .of-person[data-on='true'] {
-  background: rgba(255, 255, 255, 0.09);
-  color: #fff;
+  background: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
+  color: rgb(var(--kit-ink));
 }
 .of-person:active {
   transform: var(--kit-press-row);
 }
 .of-person:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -314,7 +318,7 @@
   max-width: 82%;
   padding: 9px 14px;
   border-radius: 18px 18px 6px 18px;
-  background: rgba(255, 255, 255, 0.09);
+  background: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
   color: var(--of-text);
   font-size: 15px;
   line-height: 22px;
@@ -338,14 +342,10 @@
   padding: 0 16px;
   border: 0;
   border-radius: 12px;
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -358,14 +358,14 @@
 }
 @media (hover: hover) {
   .of-go:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .of-go:active {
   transform: var(--kit-press-key);
 }
 .of-go:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .of-go[data-done='true'] {
@@ -457,7 +457,7 @@
     height: 30px;
     padding: 0 12px;
     border-radius: 9px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   }
   .of-person svg {
     display: none;

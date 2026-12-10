@@ -1,11 +1,11 @@
 .dr {
-  --dr-surface: #1b1b1b;
-  --dr-text: #f2f2f2;
-  --dr-soft: rgba(214, 214, 214, 0.62);
-  --dr-faint: rgba(255, 255, 255, 0.5);
-  --dr-hair: rgba(255, 255, 255, 0.07);
-  --dr-amber: #f5b544;
-  --dr-green: #6ee7a0;
+  --dr-surface: var(--kit-surface);
+  --dr-text: var(--kit-text);
+  --dr-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --dr-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --dr-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --dr-amber: var(--kit-amber);
+  --dr-green: var(--kit-green);
   /* What arrives or settles: quick off the mark, then a long soft landing. Nothing runs past its place. */
   --dr-out: var(--kit-quint);
   /* Height: the curve of a drawer. */
@@ -19,10 +19,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--dr-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--dr-text);
   font-size: 14px;
   text-align: left;
@@ -47,7 +44,7 @@
   height: 24px;
   padding: 0 9px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--dr-text);
   font-size: 12px;
   font-weight: 500;
@@ -96,7 +93,7 @@
 }
 /* While it rehearses, a soft band of light crosses the words, then rests. */
 .dr-swap [data-shine='true'] {
-  background-image: linear-gradient(100deg, var(--dr-soft) 36%, #fff 50%, var(--dr-soft) 64%);
+  background-image: linear-gradient(100deg, var(--dr-soft) 36%, rgb(var(--kit-ink)) 50%, var(--dr-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -177,7 +174,7 @@
   margin-top: 14px;
   overflow: hidden;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
 }
 .dr-bar span {
   display: block;
@@ -196,7 +193,7 @@
   margin-top: 16px;
   padding: 2px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
 }
 .dr-skel,
 .dr-list {
@@ -260,9 +257,9 @@
   border-radius: 6px;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.08) 25%,
-    rgba(255, 255, 255, 0.15) 50%,
-    rgba(255, 255, 255, 0.08) 75%
+    rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k))) 25%,
+    rgb(var(--kit-ink) / calc(0.15 * var(--kit-ink-k))) 50%,
+    rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k))) 75%
   );
   background-size: 200% 100%;
   animation: dr-bone 2.4s ease-in-out infinite;
@@ -326,7 +323,7 @@
     color 300ms ease;
 }
 .dr-note[data-tone='quiet'] {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
   color: var(--dr-soft);
 }
 .dr-note-text {
@@ -352,13 +349,13 @@
   padding: 0 12px;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--dr-text);
   font: inherit;
   font-weight: 500;
@@ -372,20 +369,16 @@
 }
 @media (hover: hover) {
   .dr-btn:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
 }
 /* A press is answered at once: the key sinks a little and its shadow closes up. */
 .dr-btn:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .dr-btn:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 

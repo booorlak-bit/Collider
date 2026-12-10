@@ -1,10 +1,10 @@
 .nr {
-  --nr-surface: #1b1b1b;
-  --nr-text: #f2f2f2;
-  --nr-soft: rgba(214, 214, 214, 0.62);
-  --nr-faint: rgba(255, 255, 255, 0.5);
-  --nr-hair: rgba(255, 255, 255, 0.07);
-  --nr-green: #6ee7a0;
+  --nr-surface: var(--kit-surface);
+  --nr-text: var(--kit-text);
+  --nr-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --nr-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --nr-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --nr-green: var(--kit-green);
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --nr-out: var(--kit-quint);
   /* Room that opens or closes. */
@@ -16,10 +16,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--nr-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--nr-text);
   font-size: 14px;
   text-align: left;
@@ -52,7 +49,7 @@
   padding: 0 9px;
   border-radius: 8px;
   outline: none;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--nr-text);
   font-size: 12px;
   font-weight: 500;
@@ -78,7 +75,7 @@
   margin-top: 16px;
   padding: 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
 }
 .nr-who {
   display: flex;
@@ -93,8 +90,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
+  box-shadow: inset 0 1px 0 rgb(var(--kit-glint) / calc(0.06 * var(--kit-glint-k)));
   color: var(--nr-text);
   font-size: 12.5px;
   font-weight: 600;
@@ -237,13 +234,13 @@
   padding: 0 16px;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--nr-text);
   font: inherit;
   font-weight: 500;
@@ -263,14 +260,10 @@
   font-size: 12.5px;
 }
 .nr-key[data-main='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 /* A long name on the key is cut with an ellipsis, never wrapped. */
 .nr-key-words {
@@ -281,24 +274,20 @@
 @media (hover: hover) {
   .nr-key:hover,
   .nr-small:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
   .nr-key[data-main='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .nr-key:active,
 .nr-small:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .nr-key:focus-visible,
 .nr-small:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -316,7 +305,7 @@
   display: grid;
   margin-top: 8px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
 }
 .nr-person {
   position: relative;
@@ -355,14 +344,14 @@
 }
 @media (hover: hover) {
   .nr-person:not([aria-disabled='true']):hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   }
 }
 .nr-person:not([aria-disabled='true']):active {
-  background-color: rgba(255, 255, 255, 0.09);
+  background-color: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
 }
 .nr-person:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 /* Away: listed, with the reason where the role would be, and not to be picked. */
@@ -374,7 +363,7 @@
   color: var(--nr-faint);
 }
 .nr-person[aria-disabled='true'] .nr-disc {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
   color: var(--nr-faint);
 }
 .nr-keep {

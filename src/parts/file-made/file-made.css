@@ -1,15 +1,15 @@
 /* A file the agent made: what it is, what is in it, a preview that opens in place, and the keys to take it away. */
 
 .fl {
-  --fl-surface: #1b1b1b;
-  --fl-text: #f2f2f2;
-  --fl-soft: rgba(214, 214, 214, 0.62);
-  --fl-faint: rgba(255, 255, 255, 0.5);
-  --fl-hair: rgba(255, 255, 255, 0.07);
-  --fl-green: #6ee7a0;
-  --fl-red: #ff8a7e;
+  --fl-surface: var(--kit-surface);
+  --fl-text: var(--kit-text);
+  --fl-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --fl-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --fl-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --fl-green: var(--kit-green);
+  --fl-red: var(--kit-red);
   /* The preview's ground. Solid, so the fade over its last row can match it exactly. */
-  --fl-sheet: #161616;
+  --fl-sheet: color-mix(in srgb, #161616, #e9e9e9 calc(var(--kit-flip) * 100%));
   --fl-rowh: 28px;
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --fl-out: var(--kit-quint);
@@ -25,10 +25,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--fl-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--fl-text);
   font-size: 14px;
   line-height: 20px;
@@ -57,7 +54,7 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--fl-soft);
 }
 .fl-mark svg {
@@ -89,7 +86,7 @@
 
 /* What the agent is on right now: a band of light crosses the words for as long as it works. */
 .fl-working {
-  background-image: linear-gradient(100deg, var(--fl-soft) 36%, #fff 50%, var(--fl-soft) 64%);
+  background-image: linear-gradient(100deg, var(--fl-soft) 36%, rgb(var(--kit-ink)) 50%, var(--fl-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -142,12 +139,12 @@
   padding: 4px 4px 2px;
   border-radius: 12px;
   background: var(--fl-sheet);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   transition: box-shadow var(--kit-hover) ease;
 }
 @media (hover: hover) {
   .fl-pane[data-open='false']:has(.fl-table[data-more='true']:hover) {
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.12 * var(--kit-ink-k)));
   }
 }
 
@@ -173,12 +170,16 @@
   left: 0;
   width: var(--fl-w, 0);
   border-radius: 8px;
-  background: linear-gradient(180deg, #2f2f2f, #292929);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #2f2f2f, #d0d0d0 calc(var(--kit-flip) * 100%)),
+    color-mix(in srgb, #292929, #d6d6d6 calc(var(--kit-flip) * 100%))
+  );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.35),
-    0 2px 6px -3px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.08 * var(--kit-glint-k))),
+    inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.35 * var(--kit-shade-k))),
+    0 2px 6px -3px rgb(var(--kit-shade) / calc(0.45 * var(--kit-shade-k)));
   transform: translateX(var(--fl-x, 0));
   transition:
     transform 340ms var(--fl-out),
@@ -212,7 +213,7 @@
 }
 @media (hover: hover) {
   .fl-tab[aria-pressed='false']:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--fl-text);
   }
 }
@@ -220,7 +221,7 @@
   transform: var(--kit-press-chip);
 }
 .fl-tab:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 .fl-tabs-one {
@@ -282,7 +283,7 @@
     visibility 0s;
 }
 .fl-icon:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 
@@ -296,10 +297,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--fl-text);
   font-family: inherit;
   font-size: 12px;
@@ -315,7 +314,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .fl-icon:hover {
-    background-color: rgba(255, 255, 255, 0.07);
+    background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
     color: var(--fl-text);
   }
   .fl-tip:hover::after {
@@ -348,7 +347,11 @@
   left: 0;
   height: 26px;
   border-radius: 0 0 10px 10px;
-  background: linear-gradient(180deg, rgba(22, 22, 22, 0), var(--fl-sheet) 90%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, rgba(22, 22, 22, 0), rgba(233, 233, 233, 0) calc(var(--kit-flip) * 100%)),
+    var(--fl-sheet) 90%
+  );
   pointer-events: none;
   opacity: 0;
   transition: opacity 200ms ease;
@@ -482,13 +485,13 @@
   padding: 0 12px;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--fl-text);
   font: inherit;
   font-weight: 500;
@@ -507,33 +510,25 @@
 }
 /* The one main action: a white key. */
 .fl-key[data-main='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 .fl-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .fl-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 @media (hover: hover) {
   .fl-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   }
   .fl-key[data-main='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 

@@ -1,12 +1,12 @@
 .rs {
-  --rs-surface: #1b1b1b;
-  --rs-text: #f2f2f2;
-  --rs-soft: rgba(214, 214, 214, 0.62);
-  --rs-faint: rgba(255, 255, 255, 0.5);
-  --rs-line: rgba(255, 255, 255, 0.09);
-  --rs-line-on: rgba(255, 255, 255, 0.32);
-  --rs-red: #ff8a7e;
-  --rs-green: #6ee7a0;
+  --rs-surface: var(--kit-surface);
+  --rs-text: var(--kit-text);
+  --rs-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --rs-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --rs-line: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
+  --rs-line-on: rgb(var(--kit-ink) / calc(0.32 * var(--kit-ink-k)));
+  --rs-red: var(--kit-red);
+  --rs-green: var(--kit-green);
   --rs-ease: var(--kit-quint);
   --rs-drawer: var(--kit-drawer);
 
@@ -16,10 +16,7 @@
   padding: 20px 20px 8px;
   border-radius: 20px;
   background: var(--rs-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--rs-text);
   font-size: 14px;
   text-align: left;
@@ -46,7 +43,7 @@
   height: 24px;
   padding: 0 9px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--rs-text);
   font-size: 12px;
   font-weight: 500;
@@ -60,7 +57,7 @@
 /* "Needs you" and "Stopped" keep the plain pill: the failed step's own mark is the one accent. */
 .rs-pill[data-status='failed'] {
   background: color-mix(in srgb, var(--rs-red) 13%, transparent);
-  color: color-mix(in srgb, var(--rs-red) 60%, #fff);
+  color: color-mix(in srgb, var(--rs-red) 60%, rgb(var(--kit-ink)));
 }
 .rs-pill[data-status='done'] {
   background: color-mix(in srgb, var(--rs-green) 12%, transparent);
@@ -148,11 +145,11 @@
 .rs-step[data-status='running'] .rs-label {
   background: linear-gradient(
     100deg,
-    rgba(255, 255, 255, 0.5) 0%,
-    rgba(255, 255, 255, 0.5) 40%,
-    #fff 50%,
-    rgba(255, 255, 255, 0.5) 60%,
-    rgba(255, 255, 255, 0.5) 100%
+    rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k))) 0%,
+    rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k))) 40%,
+    rgb(var(--kit-ink)) 50%,
+    rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k))) 60%,
+    rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k))) 100%
   );
   background-size: 250% 100%;
   -webkit-background-clip: text;
@@ -204,11 +201,11 @@
   margin-top: 10px;
   padding: 14px 14px 12px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
 }
 .rs-reason {
   margin: 0;
-  color: #ededed;
+  color: color-mix(in srgb, #ededed, rgba(0, 0, 0, 0.86) calc(var(--kit-flip) * 100%));
   font-size: 13.5px;
   line-height: 20px;
 }
@@ -260,13 +257,13 @@
   padding: 10px 12px;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--rs-text);
   font: inherit;
   font-size: 14px;
@@ -287,38 +284,27 @@
   height: 16px;
 }
 .rs-key[data-lit='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .rs-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   }
   .rs-key[data-lit='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 /* A press is answered at once: the key gives a little and its shadow closes up. */
 .rs-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
   transition-duration: var(--kit-hover), var(--kit-hover), 75ms;
 }
 .rs-key[data-lit='true']:active {
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-main-down);
 }
 /* Under about 300px of room the keys stand one over another, full width, so no label is cut. */
 @container (max-width: 300px) {
@@ -330,7 +316,7 @@
   }
 }
 .rs-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .rs-note,
@@ -358,26 +344,26 @@
   stroke-linejoin: round;
 }
 .rs-i-ring {
-  stroke: rgba(255, 255, 255, 0.22);
+  stroke: rgb(var(--kit-ink) / calc(0.22 * var(--kit-ink-k)));
   stroke-width: 1.5;
 }
 .rs-i-track {
-  stroke: rgba(255, 255, 255, 0.14);
+  stroke: rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k)));
   stroke-width: 1.5;
 }
 .rs-i-arc {
-  stroke: #fff;
+  stroke: rgb(var(--kit-ink));
   stroke-width: 1.5;
   stroke-dasharray: 12 33.55;
   transform-origin: 9px 9px;
   animation: rs-spin 800ms linear infinite;
 }
 .rs-icon .rs-i-disc {
-  fill: rgba(255, 255, 255, 0.13);
+  fill: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   animation: rs-fade 260ms ease 140ms both;
 }
 .rs-i-close {
-  stroke: rgba(255, 255, 255, 0.6);
+  stroke: rgb(var(--kit-ink) / calc(0.6 * var(--kit-ink-k)));
   stroke-width: 1.5;
   stroke-dasharray: 45.55;
   transform-origin: 9px 9px;
@@ -385,7 +371,7 @@
   animation: rs-close 460ms ease-out both;
 }
 .rs-i-mark {
-  stroke: #fff;
+  stroke: rgb(var(--kit-ink));
   stroke-width: 1.6;
   stroke-dasharray: 12;
   animation: rs-draw 320ms var(--rs-ease) 200ms both;
@@ -404,7 +390,7 @@
   animation-delay: 160ms;
 }
 .rs-i-dash {
-  stroke: rgba(255, 255, 255, 0.5);
+  stroke: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   stroke-width: 1.6;
 }
 .rs-icon[data-status='failed'],

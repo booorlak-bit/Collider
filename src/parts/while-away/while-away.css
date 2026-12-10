@@ -1,11 +1,11 @@
 .wa {
-  --wa-surface: #1b1b1b;
-  --wa-text: #f2f2f2;
-  --wa-soft: rgba(214, 214, 214, 0.62);
-  --wa-faint: rgba(255, 255, 255, 0.5);
+  --wa-surface: var(--kit-surface);
+  --wa-text: var(--kit-text);
+  --wa-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --wa-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   /* The one accent: what waits for the person. */
-  --wa-amber: #f5b544;
-  --wa-green: #6ee7a0;
+  --wa-amber: var(--kit-amber);
+  --wa-green: var(--kit-green);
   --wa-out: var(--kit-quint);
   --wa-drawer: var(--kit-drawer);
   --wa-leave: var(--kit-exit);
@@ -16,10 +16,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--wa-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--wa-text);
   font-size: 14px;
   text-align: left;
@@ -45,7 +42,7 @@
   height: 24px;
   padding: 0 9px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--wa-text);
   font-size: 12px;
   font-weight: 500;
@@ -122,7 +119,7 @@
   position: absolute;
   inset: 2px -8px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.045);
+  background: rgb(var(--kit-ink) / calc(0.045 * var(--kit-ink-k)));
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--kit-hover) ease;
@@ -149,7 +146,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--wa-soft);
   transition:
     background-color 300ms ease,
@@ -231,7 +228,7 @@
 .wa-list {
   margin: 2px 0 8px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
 }
 .wa-change {
   position: relative;
@@ -244,7 +241,7 @@
   right: 14px;
   left: 14px;
   height: 1px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
 }
 .wa-change-row {
   display: flex;
@@ -284,13 +281,13 @@
   padding: 0 11px 0 10px;
   border: 0;
   border-radius: 9px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--wa-text);
   font: inherit;
   font-size: 13px;
@@ -313,7 +310,7 @@
 }
 @media (hover: hover) {
   .wa-undo:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   }
 }
 .wa-undo:active {
@@ -351,7 +348,7 @@
   position: absolute;
   inset: 3px 6px 6px;
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--kit-hover) ease;
@@ -363,7 +360,7 @@
   right: 14px;
   left: 14px;
   height: 1px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
 }
 @media (hover: hover) {
   .wa-more:hover {
@@ -412,13 +409,13 @@
   overflow: hidden;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--wa-text);
   font: inherit;
   font-weight: 500;
@@ -432,7 +429,7 @@
 }
 @media (hover: hover) {
   .wa-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
 }
 .wa-key:active {
@@ -459,14 +456,10 @@
   padding: 0 16px;
   border: 0;
   border-radius: 12px;
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -477,7 +470,7 @@
 }
 @media (hover: hover) {
   .wa-seen:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .wa-seen:active {
@@ -558,9 +551,9 @@
   border-radius: 6px;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.08) 25%,
-    rgba(255, 255, 255, 0.15) 50%,
-    rgba(255, 255, 255, 0.08) 75%
+    rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k))) 25%,
+    rgb(var(--kit-ink) / calc(0.15 * var(--kit-ink-k))) 50%,
+    rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k))) 75%
   );
   background-size: 200% 100%;
   animation: wa-bone 2.4s ease-in-out infinite;
@@ -616,7 +609,7 @@
 .wa-undo:focus-visible,
 .wa-key:focus-visible,
 .wa-seen:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .wa-row:focus-visible {
@@ -624,7 +617,7 @@
   border-radius: 10px;
 }
 .wa-more:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -4px;
 }
 

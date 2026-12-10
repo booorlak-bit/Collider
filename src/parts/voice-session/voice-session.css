@@ -1,10 +1,10 @@
 .vs {
-  --vs-surface: #1b1b1b;
-  --vs-text: #f2f2f2;
-  --vs-soft: rgba(214, 214, 214, 0.62);
-  --vs-faint: rgba(255, 255, 255, 0.5);
+  --vs-surface: var(--kit-surface);
+  --vs-text: var(--kit-text);
+  --vs-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --vs-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   /* The agent's voice: the soft grey made solid, so a bar's round ends and its middle do not show where they meet. */
-  --vs-agent: #8f8f8f;
+  --vs-agent: color-mix(in srgb, #8f8f8f, #707070 calc(var(--kit-flip) * 100%));
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --vs-out: var(--kit-quint);
   /* Room that opens or closes. */
@@ -18,10 +18,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--vs-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--vs-text);
   font-size: 14px;
   text-align: left;
@@ -155,7 +152,7 @@
 }
 /* Thinking: a band of light crosses the word for as long as it lasts. */
 .vs-swap > [data-shine='true'] {
-  background-image: linear-gradient(100deg, var(--vs-soft) 36%, #fff 50%, var(--vs-soft) 64%);
+  background-image: linear-gradient(100deg, var(--vs-soft) 36%, rgb(var(--kit-ink)) 50%, var(--vs-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -283,13 +280,13 @@
   padding: 0 12px;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--vs-text);
   font: inherit;
   font-weight: 500;
@@ -303,26 +300,22 @@
 }
 /* Muted, the key stays lit, so a glance says the microphone is off. Its words say what a press does: Unmute. */
 .vs-key[data-muted='true'] {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgb(var(--kit-ink) / calc(0.15 * var(--kit-ink-k)));
 }
 @media (hover: hover) {
   .vs-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
   .vs-key[data-muted='true']:hover {
-    background-color: rgba(255, 255, 255, 0.19);
+    background-color: var(--kit-key-hover);
   }
 }
 .vs-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .vs-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .vs-icon {

@@ -16,7 +16,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
   color: var(--kit-soft);
   transition:
     background-color 300ms ease,
@@ -106,7 +106,7 @@
   margin-top: 16px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
   font-size: 13.5px;
   line-height: 20px;
 }

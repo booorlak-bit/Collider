@@ -2,6 +2,9 @@
 
 import { useEffect, useRef } from 'react';
 
+import { drawPalette } from './draw-palette';
+import { currentTheme, THEME_EVENT } from './theme';
+
 /** Where a cap rests between moves, as a share of its travel from the top. */
 const STOPS = [0.2, 0.4, 0.6, 0.8];
 /** The stops each cap visits by itself. The left and the right one are out of step. */
@@ -37,6 +40,7 @@ export function AboutBackdrop() {
     if (!canvas || !box || !ctx) return;
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pal = drawPalette(currentTheme());
     let wide = 0;
     let tall = 0;
     let ratio = 1;
@@ -81,11 +85,11 @@ export function AboutBackdrop() {
       c.scale(ratio, ratio);
 
       const face = c.createLinearGradient(0, top, 0, bottom);
-      face.addColorStop(0, '#272727');
-      face.addColorStop(0.5, '#1c1c1c');
-      face.addColorStop(1, '#141414');
+      face.addColorStop(0, pal.c('#272727'));
+      face.addColorStop(0.5, pal.c('#1c1c1c'));
+      face.addColorStop(1, pal.c('#141414'));
       c.save();
-      c.shadowColor = 'rgba(0, 0, 0, 0.55)';
+      c.shadowColor = pal.c('rgba(0, 0, 0, 0.55)');
       c.shadowBlur = 46 * unit * ratio;
       c.shadowOffsetY = 20 * unit * ratio;
       c.fillStyle = face;
@@ -96,9 +100,9 @@ export function AboutBackdrop() {
 
       // The edge catches the light at the top and loses it on the way down.
       const rim = c.createLinearGradient(0, top, 0, bottom);
-      rim.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
-      rim.addColorStop(0.45, 'rgba(255, 255, 255, 0.07)');
-      rim.addColorStop(1, 'rgba(255, 255, 255, 0.02)');
+      rim.addColorStop(0, pal.c('rgba(255, 255, 255, 0.16)'));
+      rim.addColorStop(0.45, pal.c('rgba(255, 255, 255, 0.07)'));
+      rim.addColorStop(1, pal.c('rgba(255, 255, 255, 0.02)'));
       c.strokeStyle = rim;
       c.lineWidth = 1;
       c.beginPath();
@@ -110,15 +114,15 @@ export function AboutBackdrop() {
       const from = top + 26 * unit;
       const to = bottom - 26 * unit;
       const sunk = c.createLinearGradient(0, from, 0, to);
-      sunk.addColorStop(0, '#0c0c0c');
-      sunk.addColorStop(1, '#151515');
+      sunk.addColorStop(0, pal.c('#0c0c0c'));
+      sunk.addColorStop(1, pal.c('#151515'));
       c.fillStyle = sunk;
       c.beginPath();
       c.roundRect(slot - width / 2, from, width, to - from, width / 2);
       c.fill();
       const lip = c.createLinearGradient(slot - width / 2, 0, slot + width / 2, 0);
-      lip.addColorStop(0, 'rgba(0, 0, 0, 0.6)');
-      lip.addColorStop(1, 'rgba(255, 255, 255, 0.07)');
+      lip.addColorStop(0, pal.c('rgba(0, 0, 0, 0.6)'));
+      lip.addColorStop(1, pal.c('rgba(255, 255, 255, 0.07)'));
       c.strokeStyle = lip;
       c.beginPath();
       c.roundRect(slot - width / 2 + 0.5, from + 0.5, width - 1, to - from - 1, width / 2);
@@ -175,7 +179,7 @@ export function AboutBackdrop() {
         const dots = new Map<string, number[]>();
         for (let index = 0; index <= count; index += 1) {
           const y = first + index * step;
-          const shade = `rgba(255, 255, 255, ${(low + (high - low) * lit(y, mark)).toFixed(3)})`;
+          const shade = pal.ink((low + (high - low) * lit(y, mark)).toFixed(3));
           const same = dots.get(shade);
           if (same) same.push(y);
           else dots.set(shade, [y]);
@@ -198,7 +202,7 @@ export function AboutBackdrop() {
       ctx.lineWidth = Math.max(1.2, 1.7 * unit);
       const ticks = new Map<string, number[]>();
       for (let index = 0; index <= count; index += 1) {
-        const shade = `rgba(255, 255, 255, ${(0.12 + 0.72 * lit(first + index * step, cap)).toFixed(3)})`;
+        const shade = pal.ink((0.12 + 0.72 * lit(first + index * step, cap)).toFixed(3));
         const same = ticks.get(shade);
         if (same) same.push(index);
         else ticks.set(shade, [index]);
@@ -218,10 +222,10 @@ export function AboutBackdrop() {
       const capWide = 56 * unit;
       const capTall = 30 * unit;
       const face = ctx.createLinearGradient(0, cap - capTall / 2, 0, cap + capTall / 2);
-      face.addColorStop(0, '#2c2c2c');
-      face.addColorStop(1, '#181818');
+      face.addColorStop(0, pal.c('#2c2c2c'));
+      face.addColorStop(1, pal.c('#181818'));
       ctx.save();
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+      ctx.shadowColor = pal.c('rgba(0, 0, 0, 0.6)');
       ctx.shadowBlur = 16 * unit * ratio;
       ctx.shadowOffsetY = 6 * unit * ratio;
       ctx.fillStyle = face;
@@ -230,8 +234,8 @@ export function AboutBackdrop() {
       ctx.fill();
       ctx.restore();
       const rim = ctx.createLinearGradient(0, cap - capTall / 2, 0, cap + capTall / 2);
-      rim.addColorStop(0, 'rgba(255, 255, 255, 0.18)');
-      rim.addColorStop(1, 'rgba(255, 255, 255, 0.03)');
+      rim.addColorStop(0, pal.c('rgba(255, 255, 255, 0.18)'));
+      rim.addColorStop(1, pal.c('rgba(255, 255, 255, 0.03)'));
       ctx.strokeStyle = rim;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -239,7 +243,7 @@ export function AboutBackdrop() {
       ctx.stroke();
 
       ctx.lineCap = 'butt';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.strokeStyle = pal.ink(0.08);
       ctx.beginPath();
       for (const offset of [-10, -6, 6, 10]) {
         ctx.moveTo(slot - 16 * unit, cap + offset * unit);
@@ -249,7 +253,7 @@ export function AboutBackdrop() {
 
       ctx.lineCap = 'round';
       ctx.lineWidth = 3 * unit;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
+      ctx.strokeStyle = pal.ink(0.94);
       ctx.beginPath();
       ctx.moveTo(slot - 16 * unit, cap);
       ctx.lineTo(slot + 16 * unit, cap);
@@ -304,12 +308,23 @@ export function AboutBackdrop() {
     layout();
     draw();
 
+    const onTheme = () => {
+      pal = drawPalette(currentTheme());
+      layout();
+      draw();
+    };
+    window.addEventListener(THEME_EVENT, onTheme);
+
     const sizes = new ResizeObserver(() => {
       layout();
       draw();
     });
     sizes.observe(box);
-    if (still) return () => sizes.disconnect();
+    if (still)
+      return () => {
+        sizes.disconnect();
+        window.removeEventListener(THEME_EVENT, onTheme);
+      };
 
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
@@ -340,6 +355,7 @@ export function AboutBackdrop() {
       cancelAnimationFrame(frame);
       sizes.disconnect();
       watch.disconnect();
+      window.removeEventListener(THEME_EVENT, onTheme);
       window.removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);
     };

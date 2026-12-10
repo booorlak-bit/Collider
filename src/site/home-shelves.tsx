@@ -18,7 +18,7 @@ function ShelfTile({ shelf }: { shelf: Shelf }) {
     <div ref={ref} {...handlers}>
       <SiteLink
         href={shelfHref(shelf)}
-        className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-stage shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)] outline-none transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] focus-visible:shadow-[0_0_0_2px_rgba(255,255,255,0.5)] sm:rounded-[28px]"
+        className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-stage shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.04)] outline-none transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.1)] focus-visible:shadow-[0_0_0_2px_rgb(var(--kit-ink)/0.5)] sm:rounded-[28px]"
       >
         <div className="flex items-start justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-6">
           <div className="min-w-0">

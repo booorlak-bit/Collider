@@ -1,8 +1,8 @@
 .aa {
-  --aa-text: #f2f2f2;
-  --aa-dim: rgba(255, 255, 255, 0.46);
-  --aa-faint: rgba(255, 255, 255, 0.5);
-  --aa-green: #6ee7a0;
+  --aa-text: var(--kit-text);
+  --aa-dim: rgb(var(--kit-ink) / calc(0.46 * var(--kit-ink-k)));
+  --aa-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --aa-green: var(--kit-green);
   /* What enters or settles: quick off the mark, then a long soft landing. Nothing runs past its place. */
   --aa-out: var(--kit-quint);
   /* Height: the curve of a drawer. */
@@ -57,7 +57,7 @@
 .aa-chip:focus-visible,
 .aa-x:focus-visible,
 .aa-send:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .aa-btn[aria-pressed='true'],
@@ -167,10 +167,8 @@
   z-index: 2;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--aa-text);
   font-size: 12px;
   font-weight: 500;
@@ -198,18 +196,18 @@
 
 @media (hover: hover) {
   .aa-btn:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--aa-text);
   }
   .aa-chip:hover {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: rgb(var(--kit-ink) / calc(0.12 * var(--kit-ink-k)));
   }
   .aa-x:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--aa-text);
   }
   .aa-send[data-ready='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 /* A finger has no hover: the buttons get more room to be hit. */
@@ -254,7 +252,7 @@
   margin-top: 8px;
   padding: 11px 12px 12px 14px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.045);
+  background: rgb(var(--kit-ink) / calc(0.045 * var(--kit-ink-k)));
 }
 .aa-panel-head {
   display: flex;
@@ -299,10 +297,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--aa-text);
   font-family: inherit;
   font-size: 12px;
@@ -343,12 +339,13 @@
   padding: 0 12px;
   border: 0;
   border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.07);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.25);
+  background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.035 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-chip);
   color: var(--aa-text);
   font: inherit;
   white-space: nowrap;
@@ -377,10 +374,10 @@
   border: 0;
   border-radius: 10px;
   outline: 0;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   box-shadow: 0 0 0 1px transparent;
   color: var(--aa-text);
-  caret-color: #fff;
+  caret-color: rgb(var(--kit-ink));
   font: inherit;
   transition: box-shadow var(--kit-hover) ease;
 }
@@ -388,7 +385,7 @@
   color: var(--aa-faint);
 }
 .aa-input:focus {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 1px rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k)));
 }
 .aa-send {
   position: relative;
@@ -400,7 +397,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
   color: var(--aa-faint);
   font: inherit;
   cursor: pointer;
@@ -417,12 +414,12 @@
   height: 16px;
 }
 .aa-send[data-ready='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
   box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 1px 2px rgba(0, 0, 0, 0.3);
-  color: #121212;
+    inset 0 1px 0 var(--kit-main-edge),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k)));
+  color: var(--kit-on-main);
 }
 /* Its name, over it: after a rest of 400ms under a mouse, at once from the keyboard, never under a finger. */
 .aa-send::after {
@@ -433,10 +430,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--aa-text);
   font-family: inherit;
   font-size: 12px;

@@ -1,12 +1,12 @@
 .sb {
-  --sb-surface: #1b1b1b;
-  --sb-text: #f2f2f2;
-  --sb-soft: rgba(214, 214, 214, 0.62);
-  --sb-faint: rgba(255, 255, 255, 0.5);
-  --sb-hair: rgba(255, 255, 255, 0.07);
-  --sb-green: #6ee7a0;
-  --sb-amber: #f5b544;
-  --sb-red: #ff8a7e;
+  --sb-surface: var(--kit-surface);
+  --sb-text: var(--kit-text);
+  --sb-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --sb-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --sb-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --sb-green: var(--kit-green);
+  --sb-amber: var(--kit-amber);
+  --sb-red: var(--kit-red);
   --sb-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --sb-out: var(--kit-quint);
@@ -21,10 +21,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--sb-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--sb-text);
   font-size: 14px;
   text-align: left;
@@ -50,7 +47,7 @@
   padding: 0 9px;
   border-radius: 8px;
   outline: none;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--sb-text);
   font-size: 12px;
   font-weight: 500;
@@ -106,7 +103,7 @@
   width: 12px;
   height: 8px;
   border-radius: 2.5px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
   transition: background-color 300ms ease;
 }
 .sb-cell[data-done='true'] {
@@ -121,7 +118,7 @@
   margin-left: 5px;
   overflow: hidden;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
 }
 .sb-rest span {
   display: block;
@@ -139,7 +136,7 @@
   margin-top: 14px;
   padding: 2px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
 }
 .sb-row {
   position: relative;
@@ -240,14 +237,14 @@
 }
 @media (hover: hover) {
   .sb-row:not(:disabled):hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   }
 }
 .sb-row:not(:disabled):active {
   transform: var(--kit-press-row);
 }
 .sb-row:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 /* What a press does, over the row's mark: after a short rest under a mouse, at once from the keyboard. */
@@ -259,10 +256,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--sb-text);
   font-size: 12px;
   font-weight: 500;
@@ -324,7 +319,7 @@
   height: 18px;
 }
 .sb-working {
-  background-image: linear-gradient(100deg, var(--sb-soft) 36%, #fff 50%, var(--sb-soft) 64%);
+  background-image: linear-gradient(100deg, var(--sb-soft) 36%, rgb(var(--kit-ink)) 50%, var(--sb-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -391,13 +386,13 @@
   padding: 0 12px;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--sb-text);
   font: inherit;
   font-weight: 500;
@@ -410,33 +405,25 @@
     transform 160ms var(--sb-out);
 }
 .sb-key[data-main='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .sb-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
   .sb-key[data-main='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .sb-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .sb-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 

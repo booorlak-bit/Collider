@@ -1,12 +1,12 @@
 .tw {
-  --tw-surface: #1b1b1b;
-  --tw-text: #f2f2f2;
-  --tw-soft: rgba(214, 214, 214, 0.62);
-  --tw-faint: rgba(255, 255, 255, 0.5);
-  --tw-hair: rgba(255, 255, 255, 0.07);
-  --tw-green: #6ee7a0;
-  --tw-amber: #f5b544;
-  --tw-red: #ff8a7e;
+  --tw-surface: var(--kit-surface);
+  --tw-text: var(--kit-text);
+  --tw-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --tw-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --tw-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --tw-green: var(--kit-green);
+  --tw-amber: var(--kit-amber);
+  --tw-red: var(--kit-red);
   --tw-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --tw-out: var(--kit-quint);
@@ -21,10 +21,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--tw-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--tw-text);
   font-size: 14px;
   text-align: left;
@@ -50,7 +47,7 @@
   padding: 0 9px;
   border-radius: 8px;
   outline: none;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--tw-text);
   font-size: 12px;
   font-weight: 500;
@@ -72,15 +69,15 @@
   position: relative;
   margin-top: 14px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.24);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: rgb(var(--kit-shade) / calc(0.24 * var(--kit-shade-k)));
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
 }
 /* While the person drives, a ring stands round the screen: clicks and keys go there now. A layer that only fades. */
 .tw-frame::after {
   content: '';
   position: absolute;
   inset: -4px;
-  border: 2px solid rgba(255, 255, 255, 0.5);
+  border: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   border-radius: 16px;
   opacity: 0;
   pointer-events: none;
@@ -118,7 +115,7 @@
   margin: 0 4px 4px;
   overflow: hidden;
   border-radius: 9px;
-  background: #0c0c0c;
+  background: var(--kit-float);
   container-type: size;
 }
 .tw-screen > :where(img, video, canvas) {
@@ -156,8 +153,8 @@
   overflow: visible;
 }
 .tw-pointer path {
-  fill: #121212;
-  stroke: #ffffff;
+  fill: var(--kit-on-main);
+  stroke: rgb(var(--kit-ink));
   stroke-width: 0.9;
   stroke-linejoin: round;
 }
@@ -169,11 +166,11 @@
   height: 20px;
   padding: 0 7px;
   border-radius: 3px 7px 7px 7px;
-  background: #121212;
+  background: var(--kit-page);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 3px 8px -3px rgba(0, 0, 0, 0.5);
-  color: #f2f2f2;
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k))),
+    0 3px 8px -3px rgb(var(--kit-shade) / calc(0.5 * var(--kit-shade-k)));
+  color: var(--kit-text);
   font-size: 12px;
   font-weight: 500;
   line-height: 20px;
@@ -192,9 +189,9 @@
   left: -9px;
   width: 18px;
   height: 18px;
-  border: 1.5px solid #121212;
+  border: 1.5px solid var(--kit-page);
   border-radius: 50%;
-  outline: 1px solid rgba(255, 255, 255, 0.7);
+  outline: 1px solid rgb(var(--kit-ink) / calc(0.7 * var(--kit-ink-k)));
   animation: tw-click 460ms var(--tw-out) forwards;
 }
 
@@ -233,7 +230,7 @@
   height: 18px;
 }
 .tw-working {
-  background-image: linear-gradient(100deg, var(--tw-soft) 36%, #fff 50%, var(--tw-soft) 64%);
+  background-image: linear-gradient(100deg, var(--tw-soft) 36%, rgb(var(--kit-ink)) 50%, var(--tw-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -301,13 +298,13 @@
   padding: 0 12px;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--tw-text);
   font: inherit;
   font-weight: 500;
@@ -322,34 +319,26 @@
 }
 /* Once the wheel is the person's to take or give, the key is the one main action: a white key. */
 .tw-key[data-main='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .tw-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
     transition-duration: var(--kit-hover), var(--kit-hover), var(--kit-hover), 160ms;
   }
   .tw-key[data-main='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .tw-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .tw-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 

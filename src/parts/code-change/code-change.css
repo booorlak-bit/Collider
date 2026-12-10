@@ -1,16 +1,16 @@
 /* A code change the agent proposes: the diff to read, file by file, and one key that writes it. */
 
 .cd {
-  --cd-surface: #1b1b1b;
-  --cd-text: #f2f2f2;
-  --cd-soft: rgba(214, 214, 214, 0.62);
-  --cd-faint: rgba(255, 255, 255, 0.5);
-  --cd-green: #6ee7a0;
-  --cd-red: #ff8a7e;
+  --cd-surface: var(--kit-surface);
+  --cd-text: var(--kit-text);
+  --cd-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --cd-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --cd-green: var(--kit-green);
+  --cd-red: var(--kit-red);
   /* The diff's ground. Solid, so a line's wash reads the same on every row. */
-  --cd-code: #161616;
+  --cd-code: color-mix(in srgb, #161616, #e9e9e9 calc(var(--kit-flip) * 100%));
   /* A line the change leaves alone: between what goes (faint) and what comes (the text colour). */
-  --cd-kept: rgba(242, 242, 242, 0.66);
+  --cd-kept: color-mix(in srgb, rgba(242, 242, 242, 0.66), rgba(13, 13, 13, 0.759) calc(var(--kit-flip) * 100%));
   --cd-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
   --cd-lineh: 20px;
   /* What arrives or settles: fast off the mark, then a long soft landing. */
@@ -25,10 +25,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--cd-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--cd-text);
   font-size: 14px;
   line-height: 20px;
@@ -68,7 +65,7 @@
   padding: 4px;
   border-radius: 12px;
   background: var(--cd-code);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
 }
 
 /* The files, as an editor shows them: a bar of names over the code, a white line under the one shown that slides to
@@ -81,7 +78,7 @@
   padding: 0 6px;
   overflow-x: auto;
   scrollbar-width: none;
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 -1px 0 rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
 }
 .cd-tabs::before {
   content: '';
@@ -148,7 +145,7 @@
   }
 }
 .cd-tab:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -6px;
   border-radius: 10px;
 }
@@ -225,7 +222,7 @@
 .cd-row[data-kind='removed'] {
   background: color-mix(in srgb, var(--cd-red) 8%, var(--cd-code));
   box-shadow: inset 2px 0 0 var(--cd-red);
-  color: rgba(242, 242, 242, 0.74);
+  color: color-mix(in srgb, rgba(242, 242, 242, 0.74), rgba(0, 0, 0, 0.72) calc(var(--kit-flip) * 100%));
 }
 .cd-row[data-kind='removed'] .cd-sign {
   color: var(--cd-red);
@@ -248,11 +245,15 @@
   padding: 0 10px 0 7px;
   border: 0;
   border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));
+  background-color: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.03 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 1px 2px rgba(0, 0, 0, 0.3);
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.07 * var(--kit-glint-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k)));
   color: var(--cd-text);
   font: inherit;
   font-size: 12.5px;
@@ -277,14 +278,14 @@
 }
 @media (hover: hover) {
   .cd-more:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   }
 }
 .cd-more:active {
   transform: var(--kit-press-chip);
 }
 .cd-more:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .cd-lines {
@@ -366,13 +367,13 @@
   padding: 0 12px;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--cd-text);
   font: inherit;
   font-weight: 500;
@@ -403,39 +404,31 @@
 }
 /* The one main action: a white key. While the files are written it says so, and stays white: it is not switched off. */
 .cd-key[data-main='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 .cd-key[aria-busy='true'] {
   cursor: default;
 }
 .cd-key:active:not([aria-busy='true']) {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .cd-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 @media (hover: hover) {
   .cd-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   }
   .cd-key[data-main='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
   .cd-key[data-main='true'][aria-busy='true']:hover {
-    background-color: #ececec;
+    background-color: var(--kit-main);
   }
 }
 

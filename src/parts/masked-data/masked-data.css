@@ -1,12 +1,12 @@
 .mk {
-  --mk-surface: #1b1b1b;
-  --mk-text: #f2f2f2;
-  --mk-soft: rgba(214, 214, 214, 0.62);
-  --mk-faint: rgba(255, 255, 255, 0.5);
-  --mk-hair: rgba(255, 255, 255, 0.07);
-  --mk-green: #6ee7a0;
-  --mk-amber: #f5b544;
-  --mk-red: #ff8a7e;
+  --mk-surface: var(--kit-surface);
+  --mk-text: var(--kit-text);
+  --mk-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --mk-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --mk-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --mk-green: var(--kit-green);
+  --mk-amber: var(--kit-amber);
+  --mk-red: var(--kit-red);
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --mk-out: var(--kit-quint);
   /* What leaves is short and starts at once. */
@@ -18,10 +18,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--mk-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--mk-text);
   font-size: 14px;
   text-align: left;
@@ -48,8 +45,8 @@
   margin-top: 14px;
   padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.24);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: rgb(var(--kit-shade) / calc(0.24 * var(--kit-shade-k)));
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   font-size: 14px;
   line-height: 26px;
 }
@@ -101,7 +98,11 @@
     box-shadow 240ms ease;
 }
 .mk-piece[data-open='true'] .mk-real {
-  background: color-mix(in srgb, var(--mk-amber) 30%, #1e1e1e);
+  background: color-mix(
+    in srgb,
+    var(--mk-amber) 30%,
+    color-mix(in srgb, #1e1e1e, #e1e1e1 calc(var(--kit-flip) * 100%))
+  );
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--mk-amber) 45%, transparent);
 }
 /* The cover: a painted bar with the kind of detail on it. It is drawn over the words from the left, and leaves to the right. */
@@ -118,8 +119,8 @@
 .mk-bar {
   overflow: hidden;
   border-radius: 6px;
-  background: #474747;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.36);
+  background: color-mix(in srgb, #474747, #b8b8b8 calc(var(--kit-flip) * 100%));
+  box-shadow: 0 0 0 1px rgb(var(--kit-ink) / calc(0.36 * var(--kit-ink-k)));
   font-size: 12.5px;
   font-weight: 500;
   text-align: left;
@@ -136,14 +137,14 @@
 }
 @media (hover: hover) {
   .mk-piece:not(:disabled):hover .mk-bar {
-    background: #575757;
+    background: color-mix(in srgb, #575757, #a8a8a8 calc(var(--kit-flip) * 100%));
   }
 }
 .mk-piece:not(:disabled):active {
   transform: var(--kit-press-chip);
 }
 .mk-piece:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -156,10 +157,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--mk-text);
   font-size: 12px;
   font-weight: 500;
@@ -225,7 +224,7 @@
   height: 18px;
 }
 .mk-working {
-  background-image: linear-gradient(100deg, var(--mk-soft) 36%, #fff 50%, var(--mk-soft) 64%);
+  background-image: linear-gradient(100deg, var(--mk-soft) 36%, rgb(var(--kit-ink)) 50%, var(--mk-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -261,14 +260,10 @@
   padding: 0 16px;
   border: 0;
   border-radius: 12px;
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
   font: inherit;
   font-weight: 500;
   white-space: nowrap;
@@ -289,19 +284,15 @@
 }
 @media (hover: hover) {
   .mk-key:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .mk-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .mk-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 

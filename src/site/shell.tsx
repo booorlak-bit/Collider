@@ -19,6 +19,7 @@ import { SearchIcon } from './glyphs';
 import { preloadPart } from './preload';
 import { shelfHref, SHELVES, type Shelf } from './shelves';
 import { AUTHOR } from './site';
+import { ThemeKey } from './theme';
 
 // True after a press on a link inside the site, so the next page starts at its top. Back and forward keep their place.
 let fromLink = false;
@@ -117,7 +118,7 @@ function ShelfMark({ icon: Icon }: { icon: Shelf['icon'] }) {
   return (
     <span
       aria-hidden
-      className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-[7px] bg-chip bg-gradient-to-b from-white/[0.06] to-white/0 text-soft shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_0_0_1px_rgba(255,255,255,0.04),0_1px_2px_rgba(0,0,0,0.3)]"
+      className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-[7px] bg-chip bg-gradient-to-b from-white/[0.06] to-white/0 text-soft shadow-[inset_0_1px_0_rgb(var(--kit-ink)/0.08),inset_0_0_0_1px_rgb(var(--kit-ink)/0.04),0_1px_2px_rgb(var(--kit-shade)/calc(0.3*var(--kit-shade-k)))]"
     >
       <Icon width={14} height={14} />
     </span>
@@ -439,6 +440,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <NavKey href="/about/" current={about ? 'page' : undefined}>
               About
             </NavKey>
+            <ThemeKey />
           </nav>
         </div>
       </header>

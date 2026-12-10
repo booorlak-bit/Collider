@@ -53,7 +53,7 @@ export function ShelfPage({ slug }: { slug: string }) {
           <div
             ref={ref}
             {...handlers}
-            className="relative hidden flex-shrink-0 overflow-hidden rounded-[28px] bg-stage shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)] sm:block [&_svg]:overflow-visible"
+            className="relative hidden flex-shrink-0 overflow-hidden rounded-[28px] bg-stage shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.04)] sm:block [&_svg]:overflow-visible"
             style={{ width: CARD_WIDE, height: CARD_TALL }}
           >
             <div className="absolute w-full" style={{ top, left }}>

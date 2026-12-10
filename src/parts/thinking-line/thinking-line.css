@@ -7,10 +7,10 @@
 }
 
 .tl {
-  --tl-text: #f2f2f2;
-  --tl-soft: rgba(214, 214, 214, 0.62);
-  --tl-faint: rgba(255, 255, 255, 0.5);
-  --tl-peak: #ffffff;
+  --tl-text: var(--kit-text);
+  --tl-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --tl-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --tl-peak: rgb(var(--kit-ink));
   /* What enters or settles: quick off the mark, then a long soft landing. Nothing runs past its place. */
   --tl-out: var(--kit-quint);
   /* Height: the curve of a drawer, so the trail starts to move the moment it is asked to. */
@@ -70,14 +70,14 @@
 }
 @media (hover: hover) {
   .tl-line:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   }
   .tl-line:hover:not(:disabled) .tl-text,
   .tl-line:hover:not(:disabled) .tl-chev {
     color: var(--tl-text);
   }
   .tl-stop:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   }
 }
 /* A press is answered at once, before anything else moves. */
@@ -86,7 +86,7 @@
 }
 .tl-line:focus-visible,
 .tl-stop:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -203,7 +203,12 @@
 
 /* A soft band of light that crosses the words, then rests for as long as it took to cross. */
 .tl-shine {
-  background-image: linear-gradient(100deg, var(--tl-soft) 36%, var(--tl-peak, #fff) 50%, var(--tl-soft) 64%);
+  background-image: linear-gradient(
+    100deg,
+    var(--tl-soft) 36%,
+    var(--tl-peak, rgb(var(--kit-ink))) 50%,
+    var(--tl-soft) 64%
+  );
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -280,13 +285,13 @@
   padding: 0 11px 0 9px;
   border: 0;
   border-radius: 9px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--tl-text);
   font: inherit;
   font-size: 13px;
@@ -308,11 +313,7 @@
 }
 .tl-stop:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .tl-stop[data-on='false'] {
   opacity: 0;
@@ -393,12 +394,12 @@
 }
 @media (hover: hover) {
   .tl-earlier-btn:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--tl-text);
   }
 }
 .tl-earlier-btn:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 0;
 }
 
@@ -435,7 +436,7 @@
   left: 11px;
   width: 2px;
   border-radius: 1px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
   transform-origin: top;
   animation: tl-rail 420ms var(--tl-out) backwards;
 }
@@ -533,7 +534,7 @@
   transition: --tl-peak 500ms ease;
 }
 .tl-step[data-state='live'] .tl-step-text {
-  --tl-peak: #ffffff;
+  --tl-peak: rgb(var(--kit-ink));
   animation-play-state: running;
 }
 .tl-took {

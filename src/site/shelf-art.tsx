@@ -81,7 +81,7 @@ function ChatArt({ on }: ArtProps) {
         <path d={box(140, 14, 146, 54, [22, 22, 6, 22])} fill={`url(#${id}-face)`} filter={`url(#${id}-cap)`} />
         <path d={box(140.5, 14.5, 145, 53, [21.5, 21.5, 5.5, 21.5])} fill="none" stroke={`url(#${id}-edge)`} />
         {ASK.map((x) => (
-          <circle key={x} cx={x} cy={41} r={2.4} fill="#fff" fillOpacity={0.62} />
+          <circle key={x} cx={x} cy={41} r={2.4} fill="currentColor" fillOpacity={0.62} />
         ))}
       </g>
 
@@ -94,7 +94,7 @@ function ChatArt({ on }: ArtProps) {
           cx={x}
           cy={y}
           r={2.4}
-          fill="#fff"
+          fill="currentColor"
           fillOpacity={index >= typed ? 0.1 : row === next.row ? 0.94 : 0.56}
         />
       ))}
@@ -104,7 +104,7 @@ function ChatArt({ on }: ArtProps) {
         y1={-10}
         x2={0}
         y2={10}
-        stroke="#fff"
+        stroke="currentColor"
         strokeOpacity={0.94}
         strokeWidth={3}
         strokeLinecap="round"
@@ -196,7 +196,7 @@ function ChecksArt({ on }: ArtProps) {
               cx={x}
               cy={y}
               r={tip ? row.r + 0.4 : row.r}
-              fill={tip ? AMBER : '#fff'}
+              fill={tip ? AMBER : 'currentColor'}
               fillOpacity={lit ? (tip ? Math.max(row.lit, 0.5) : row.lit) : row.dim}
             />
           );
@@ -297,7 +297,7 @@ function VoiceArt({ on }: ArtProps) {
             cx={x}
             cy={y}
             r={round(2.3 - ring * 0.1)}
-            fill="#fff"
+            fill="currentColor"
             fillOpacity={round(Math.max(0.06, level))}
           />
         );
@@ -307,7 +307,7 @@ function VoiceArt({ on }: ArtProps) {
       <g
         transform={`translate(${KEY.x} ${KEY.y + 1})`}
         fill="none"
-        stroke="#fff"
+        stroke="currentColor"
         strokeOpacity={0.94}
         strokeWidth={2.4}
         strokeLinecap="round"
@@ -351,7 +351,7 @@ function WorkingArt({ on }: ArtProps) {
               cx={x}
               cy={y}
               r={1.9 - row * 0.5}
-              fill="#fff"
+              fill="currentColor"
               fillOpacity={round(0.06 + (0.6 - row * 0.28) * trail(deg, 10 + row * 10))}
             />
           );
@@ -369,7 +369,7 @@ function WorkingArt({ on }: ArtProps) {
             y1={y1}
             x2={x2}
             y2={y2}
-            stroke={tip ? AMBER : '#fff'}
+            stroke={tip ? AMBER : 'currentColor'}
             strokeWidth={2}
             strokeLinecap="round"
             strokeOpacity={tip ? 1 : round(0.1 + 0.8 * trail(deg))}
@@ -386,7 +386,7 @@ function WorkingArt({ on }: ArtProps) {
           cx={SPIN.x + dx}
           cy={SPIN.y}
           r={3}
-          fill="#fff"
+          fill="currentColor"
           fillOpacity={on ? round(0.3 + 0.64 * Math.max(0, Math.sin(time / 170 - index * 1.1))) : 0.62}
         />
       ))}
@@ -448,7 +448,7 @@ function AnswersArt({ on }: ArtProps) {
             cx={x}
             cy={y}
             r={2.2}
-            fill="#fff"
+            fill="currentColor"
             fillOpacity={lit ? 0.94 : 0.2}
           />
         );
@@ -460,7 +460,7 @@ function AnswersArt({ on }: ArtProps) {
           cx={x}
           cy={y}
           r={1.6}
-          fill="#fff"
+          fill="currentColor"
           fillOpacity={t <= linked + 0.0001 ? 0.84 : 0.1}
         />
       ))}
@@ -489,7 +489,7 @@ function AnswersArt({ on }: ArtProps) {
               cx={from + index * 10}
               cy={y}
               r={2}
-              fill="#fff"
+              fill="currentColor"
               fillOpacity={found ? (row === 0 ? 0.94 : 0.56) : 0.2}
             />
           )),
@@ -519,7 +519,7 @@ function ResultCard({ id, front }: { id: string; front?: boolean }) {
         <>
           <circle cx={x + w - 30} cy={y + 30} r={6} fill={AMBER} />
           {hills.map((dot) => (
-            <circle key={dot.x} cx={dot.x} cy={dot.y} r={1.8} fill="#fff" fillOpacity={0.5} />
+            <circle key={dot.x} cx={dot.x} cy={dot.y} r={1.8} fill="currentColor" fillOpacity={0.5} />
           ))}
         </>
       )}
@@ -533,20 +533,20 @@ function ResultCard({ id, front }: { id: string; front?: boolean }) {
             cx={x + 16 + index * 10}
             cy={line.y}
             r={2}
-            fill="#fff"
+            fill="currentColor"
             fillOpacity={front ? line.lit : 0.22}
           />
         )),
       )}
       {front && (
         <>
-          <rect x={x + 14} y={y + 136} width={56} height={22} rx={11} fill="#fff" fillOpacity={0.94} />
+          <rect x={x + 14} y={y + 136} width={56} height={22} rx={11} fill="currentColor" fillOpacity={0.94} />
           <line
             x1={x + 30}
             y1={y + 147}
             x2={x + 54}
             y2={y + 147}
-            stroke="#131313"
+            style={{ stroke: 'var(--site-stage)' }}
             strokeWidth={2.4}
             strokeLinecap="round"
           />
@@ -612,7 +612,7 @@ function WorkflowsArt({ on }: ArtProps) {
             cx={x}
             cy={y}
             r={2}
-            fill="#fff"
+            fill="currentColor"
             fillOpacity={t <= railShare(index) + 0.0001 ? 0.84 : 0.12}
           />
         )),
@@ -645,7 +645,7 @@ function WorkflowsArt({ on }: ArtProps) {
               cx={x}
               cy={y}
               r={3}
-              fill="#fff"
+              fill="currentColor"
               fillOpacity={0.24}
               opacity={done || waits ? 0 : 1}
             />
@@ -654,7 +654,7 @@ function WorkflowsArt({ on }: ArtProps) {
               d={`M${x - 7} ${y + 0.5} L${x - 2} ${y + 5.5} L${x + 7.5} ${y - 5}`}
               pathLength={1}
               fill="none"
-              stroke="#fff"
+              stroke="currentColor"
               strokeOpacity={0.94}
               strokeWidth={2.5}
               strokeLinecap="round"
@@ -687,7 +687,7 @@ function ControlArt({ on }: ArtProps) {
   const { at, from } = useStop(on, DIAL_STOPS.length, 1300, 1);
   const mark = DIAL_STOPS[at];
   const was = DIAL_STOPS[from];
-  const lightOf = (deg: number) => (deg > DIAL_AMBER ? AMBER : '#fff');
+  const lightOf = (deg: number) => (deg > DIAL_AMBER ? AMBER : 'currentColor');
 
   return (
     <svg viewBox="0 0 300 230" className="hs-art" aria-hidden>
@@ -703,7 +703,7 @@ function ControlArt({ on }: ArtProps) {
               cx={x}
               cy={y}
               r={2 - 0.45 * row}
-              fill={lit ? lightOf(deg) : '#fff'}
+              fill={lit ? lightOf(deg) : 'currentColor'}
               fillOpacity={round(lit ? 0.62 * (1 - row / 4) ** 1.4 : 0.1 * (1 - row / 4))}
               style={delay(passAt(deg, was, mark, row + 1))}
             />
@@ -722,7 +722,7 @@ function ControlArt({ on }: ArtProps) {
             y1={y1}
             x2={x2}
             y2={y2}
-            stroke={lit ? lightOf(deg) : '#fff'}
+            stroke={lit ? lightOf(deg) : 'currentColor'}
             strokeWidth={2}
             strokeLinecap="round"
             strokeOpacity={lit ? 0.84 : 0.12}
@@ -736,14 +736,14 @@ function ControlArt({ on }: ArtProps) {
         {Array.from({ length: 90 }, (_, index) => {
           const [x1, y1] = polar(DIAL.x, DIAL.y, 82, index * 4);
           const [x2, y2] = polar(DIAL.x, DIAL.y, 90, index * 4);
-          return <line key={index} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#fff" strokeOpacity={0.08} />;
+          return <line key={index} x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeOpacity={0.08} />;
         })}
         <line
           x1={DIAL.x + 58}
           y1={DIAL.y}
           x2={DIAL.x + 76}
           y2={DIAL.y}
-          stroke="#fff"
+          stroke="currentColor"
           strokeOpacity={0.94}
           strokeWidth={5}
           strokeLinecap="round"

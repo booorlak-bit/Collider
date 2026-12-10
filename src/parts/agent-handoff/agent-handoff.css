@@ -1,13 +1,13 @@
 .ah {
-  --ah-surface: #1b1b1b;
-  --ah-text: #f2f2f2;
-  --ah-soft: rgba(214, 214, 214, 0.62);
-  --ah-faint: rgba(255, 255, 255, 0.5);
-  --ah-green: #6ee7a0;
+  --ah-surface: var(--kit-surface);
+  --ah-text: var(--kit-text);
+  --ah-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --ah-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --ah-green: var(--kit-green);
   /* The one accent: a job that waits for a person. */
-  --ah-amber: #f5b544;
+  --ah-amber: var(--kit-amber);
   /* Only for a job the agent could not finish. */
-  --ah-red: #ff8a7e;
+  --ah-red: var(--kit-red);
   /* What arrives or settles: quick off the mark, then a long soft landing. */
   --ah-out: var(--kit-quint);
   /* Height: the curve of a drawer. */
@@ -25,10 +25,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--ah-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--ah-text);
   font-size: 14px;
   text-align: left;
@@ -57,7 +54,7 @@
   height: 24px;
   padding: 0 9px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--ah-text);
   font-size: 12px;
   font-weight: 500;
@@ -115,8 +112,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   color: var(--ah-text);
   font-size: 11px;
   font-weight: 600;
@@ -163,7 +160,7 @@
   left: 0;
   height: 1.5px;
   border-radius: 1px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgb(var(--kit-ink) / calc(0.12 * var(--kit-ink-k)));
 }
 /* The dot rides a rail as wide as the track, so it travels by transform: a percentage there is the rail's own width. */
 .ah-rail {
@@ -180,7 +177,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #fff;
+  background: rgb(var(--kit-ink));
   transition: background-color 300ms ease;
 }
 /* Handed over: the dot sets off from the agent on arrival, and waits at the person's end in amber. */
@@ -205,7 +202,7 @@
   margin: 16px 0 0;
   padding: 2px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k)));
 }
 .ah-row {
   display: grid;
@@ -216,7 +213,7 @@
   line-height: 18px;
 }
 .ah-row + .ah-row {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k)));
 }
 .ah-row dt {
   color: var(--ah-faint);
@@ -254,7 +251,7 @@
   background: color-mix(in srgb, var(--ah-green) 13%, transparent);
 }
 .ah-end-icon[data-kind='declined'] {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
 }
 .ah-end-icon svg {
   width: 20px;
@@ -346,7 +343,7 @@
 }
 @media (hover: hover) {
   .ah-icon:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--ah-text);
   }
 }
@@ -354,7 +351,7 @@
   transform: var(--kit-press-icon);
 }
 .ah-icon:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 /* Its name, beside it: after a rest of 400ms under a mouse, at once from the keyboard, never under a finger.
@@ -367,10 +364,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--ah-text);
   font-family: inherit;
   font-size: 12px;
@@ -455,13 +450,13 @@
   overflow: hidden;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--ah-text);
   font: inherit;
   font-weight: 500;
@@ -482,14 +477,10 @@
     max-height 460ms linear 460ms;
 }
 .ah-key[data-lit='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
   /* Its new words may need a second line as Decline takes half the row: the key opens to it at an even pace. */
   transition:
     background-color var(--kit-hover) ease,
@@ -503,17 +494,17 @@
 }
 @media (hover: hover) {
   .ah-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   }
   .ah-key[data-lit='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .ah-key:active {
   transform: var(--kit-press-key);
 }
 .ah-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .ah-key[data-gone='true'] {
@@ -575,7 +566,7 @@
 }
 /* While the agent works, a soft band of light crosses its words. */
 .ah-typed[data-shine='true'] {
-  background-image: linear-gradient(100deg, var(--ah-soft) 36%, #fff 50%, var(--ah-soft) 64%);
+  background-image: linear-gradient(100deg, var(--ah-soft) 36%, rgb(var(--kit-ink)) 50%, var(--ah-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;

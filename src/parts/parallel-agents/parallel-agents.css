@@ -1,15 +1,15 @@
 .pa {
-  --pa-surface: #1b1b1b;
-  --pa-text: #f2f2f2;
-  --pa-soft: rgba(214, 214, 214, 0.62);
-  --pa-faint: rgba(255, 255, 255, 0.5);
-  --pa-green: #6ee7a0;
+  --pa-surface: var(--kit-surface);
+  --pa-text: var(--kit-text);
+  --pa-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --pa-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --pa-green: var(--kit-green);
   /* The one accent: an agent that waits for a person. */
-  --pa-amber: #f5b544;
+  --pa-amber: var(--kit-amber);
   /* An agent that failed. */
-  --pa-red: #ff8a7e;
+  --pa-red: var(--kit-red);
   /* The trunk and its branches. A solid grey, so two strokes that overlap do not add up. */
-  --pa-rail: #484848;
+  --pa-rail: color-mix(in srgb, #484848, #b7b7b7 calc(var(--kit-flip) * 100%));
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --pa-out: var(--kit-quint);
   /* Room that opens or closes. */
@@ -19,10 +19,10 @@
   width: 100%;
   max-width: 420px;
   border-radius: 20px;
-  background: #161616;
+  background: color-mix(in srgb, #161616, #e9e9e9 calc(var(--kit-flip) * 100%));
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k))),
+    0 24px 48px -28px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   color: var(--pa-text);
   font-size: 14px;
   text-align: left;
@@ -32,8 +32,8 @@
 }
 .pa[data-under='true'] {
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k))),
+    0 24px 48px -28px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
 }
 /* The card itself sits on the shell, a shade lighter, with its own fine edge. */
 .pa-card {
@@ -41,16 +41,16 @@
   border-radius: 20px;
   background: var(--pa-surface);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 10px 20px -16px rgba(0, 0, 0, 0);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    0 10px 20px -16px rgb(var(--kit-shade) / calc(0 * var(--kit-shade-k)));
   transition: box-shadow 300ms ease;
 }
 .pa[data-under='true'] > .pa-card {
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 10px 20px -16px rgba(0, 0, 0, 0.8);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    0 10px 20px -16px rgb(var(--kit-shade) / calc(0.8 * var(--kit-shade-k)));
 }
 
 .pa-head {
@@ -72,7 +72,7 @@
   padding: 0 9px;
   border-radius: 8px;
   outline: none;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--pa-text);
   font-size: 12px;
   font-weight: 500;
@@ -89,7 +89,7 @@
 }
 .pa-pill[data-tone='failed'] {
   background: color-mix(in srgb, var(--pa-red) 13%, transparent);
-  color: color-mix(in srgb, var(--pa-red) 60%, #fff);
+  color: color-mix(in srgb, var(--pa-red) 60%, rgb(var(--kit-ink)));
 }
 
 /* The fork and the join: a point at the top, a point at the foot ----------------------------------------------- */
@@ -143,7 +143,7 @@ button.pa-join {
   -webkit-tap-highlight-color: transparent;
 }
 button.pa-join:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .pa-more {
@@ -200,10 +200,10 @@ button.pa-join:focus-visible {
   height: 7px;
   box-sizing: border-box;
   border-radius: 50%;
-  background: #8a8a8a;
+  background: color-mix(in srgb, #8a8a8a, #757575 calc(var(--kit-flip) * 100%));
 }
 .pa-dot[data-hollow='true']::before {
-  border: 1.5px solid #8a8a8a;
+  border: 1.5px solid color-mix(in srgb, #8a8a8a, rgba(0, 0, 0, 0.57) calc(var(--kit-flip) * 100%));
   background: none;
 }
 
@@ -325,7 +325,7 @@ button.pa-join:focus-visible {
   fill: none;
 }
 .pa-ring {
-  stroke: rgba(255, 255, 255, 0.24);
+  stroke: rgb(var(--kit-ink) / calc(0.24 * var(--kit-ink-k)));
   stroke-width: 1.5;
 }
 .pa-spin circle {
@@ -370,7 +370,7 @@ button.pa-join:focus-visible {
   stroke: var(--pa-green);
 }
 .pa-working {
-  background-image: linear-gradient(100deg, var(--pa-soft) 36%, #fff 50%, var(--pa-soft) 64%);
+  background-image: linear-gradient(100deg, var(--pa-soft) 36%, rgb(var(--kit-ink)) 50%, var(--pa-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -419,7 +419,7 @@ button.pa-join:focus-visible {
   margin: 2px 0 10px;
   padding: 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
 }
 .pa-question {
   font-size: 13.5px;
@@ -452,13 +452,13 @@ button.pa-join:focus-visible {
   padding: 8px 12px;
   border: 0;
   border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--pa-text);
   font: inherit;
   font-size: 13.5px;
@@ -473,33 +473,25 @@ button.pa-join:focus-visible {
     transform 160ms var(--pa-out);
 }
 .pa-key[data-main='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .pa-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
   .pa-key[data-main='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .pa-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .pa-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .pa-key[data-size='small'] {
@@ -557,7 +549,7 @@ button.pa-join:focus-visible {
   transition: color var(--kit-hover) ease;
 }
 .pa-under-head:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -4px;
   border-radius: 12px;
 }

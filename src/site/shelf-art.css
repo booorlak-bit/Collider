@@ -4,6 +4,8 @@
   width: 100%;
   height: auto;
   overflow: hidden;
+  /* The drawings are in the words' colour: white in dark, near black in light. */
+  color: rgb(var(--kit-ink));
 }
 
 .hs-dot {

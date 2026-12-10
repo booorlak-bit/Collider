@@ -58,7 +58,7 @@ function Board({
   first?: boolean;
 }) {
   return (
-    <figure className="mt-12 overflow-hidden rounded-[20px] shadow-[0_0_0_1px_rgba(255,255,255,0.06)]">
+    <figure className="mt-12 overflow-hidden rounded-[20px] shadow-[0_0_0_1px_rgb(var(--kit-ink)/0.06)]">
       <picture>
         <source media="(max-width: 536px)" srcSet={small.src} width={small.width} height={small.height} />
         <img
@@ -141,7 +141,7 @@ export function IntroPage() {
               <dt className="flex items-center gap-3 self-start">
                 <span
                   aria-hidden
-                  className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-[7px] bg-chip bg-gradient-to-b from-white/[0.06] to-white/0 text-soft shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_0_0_1px_rgba(255,255,255,0.04),0_1px_2px_rgba(0,0,0,0.3)]"
+                  className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-[7px] bg-chip bg-gradient-to-b from-white/[0.06] to-white/0 text-soft shadow-[inset_0_1px_0_rgb(var(--kit-ink)/0.08),inset_0_0_0_1px_rgb(var(--kit-ink)/0.04),0_1px_2px_rgb(var(--kit-shade)/calc(0.3*var(--kit-shade-k)))]"
                 >
                   <Icon width={14} height={14} />
                 </span>

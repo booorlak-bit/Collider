@@ -56,30 +56,33 @@ import { SITE_URL } from './site';
 const TEXT = 'max-w-[640px] text-pretty text-base leading-[26px] text-soft';
 const HEADING = 'mt-14 text-[22px] font-medium leading-[30px] tracking-[-0.015em] text-ink';
 
-const COLOURS: { group: string; items: { token: string; value: string; use: string; words?: boolean }[] }[] = [
+const COLOURS: {
+  group: string;
+  items: { token: string; value: string; light: string; use: string; words?: boolean }[];
+}[] = [
   {
     group: 'Ground',
     items: [
-      { token: 'page', value: '#121212', use: 'What the parts sit on' },
-      { token: 'surface', value: '#1b1b1b', use: 'The card' },
-      { token: 'raised', value: '#212121', use: 'Menus and popovers' },
-      { token: 'float', value: '#0c0c0c', use: 'Tips' },
+      { token: 'page', value: '#121212', light: '#ececec', use: 'What the parts sit on' },
+      { token: 'surface', value: '#1b1b1b', light: '#f7f7f7', use: 'The card' },
+      { token: 'raised', value: '#212121', light: '#ffffff', use: 'Menus and popovers' },
+      { token: 'float', value: '#0c0c0c', light: '#ffffff', use: 'Tips' },
     ],
   },
   {
     group: 'Words',
     items: [
-      { token: 'text', value: '#f2f2f2', use: 'Titles, values, keys', words: true },
-      { token: 'soft', value: '#d6d6d6 at 62%', use: 'Details, second lines', words: true },
-      { token: 'faint', value: 'white at 50%', use: 'Times, counts. Never lower', words: true },
+      { token: 'text', value: '#f2f2f2', light: '#161616', use: 'Titles, values, keys', words: true },
+      { token: 'soft', value: '#d6d6d6 at 62%', light: '#161616 at 68%', use: 'Details, second lines', words: true },
+      { token: 'faint', value: 'white at 50%', light: 'black at 60%', use: 'Times, counts. Never lower', words: true },
     ],
   },
   {
     group: 'Meaning',
     items: [
-      { token: 'green', value: '#6ee7a0', use: 'Done, safe, kept' },
-      { token: 'amber', value: '#f5b544', use: 'Waits on a person' },
-      { token: 'red', value: '#ff8a7e', use: 'Failed, can’t be undone' },
+      { token: 'green', value: '#6ee7a0', light: '#16804a', use: 'Done, safe, kept' },
+      { token: 'amber', value: '#f5b544', light: '#9a5f00', use: 'Waits on a person' },
+      { token: 'red', value: '#ff8a7e', light: '#cc3a2c', use: 'Failed, can’t be undone' },
     ],
   },
 ];
@@ -119,7 +122,7 @@ const ICONS = Object.entries(KitIcons);
 function Stage({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`mt-5 flex flex-wrap items-center gap-3 rounded-[20px] bg-stage p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)] sm:p-8 ${className}`}
+      className={`mt-5 flex flex-wrap items-center gap-3 rounded-[20px] bg-stage p-6 shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.03)] sm:p-8 ${className}`}
     >
       {children}
     </div>
@@ -172,20 +175,30 @@ export function DesignSystemPage() {
 
       <h2 className={HEADING}>Colour</h2>
       <p className={`mt-3 ${TEXT}`}>
-        A dark card with white words at three strengths, and three colours that each mean one thing. White at low
-        strength paints everything else. Every token is <Mono>--kit-</Mono> and its name.
+        A card with words at three strengths, and three colours that each mean one thing. Ink at low strength paints
+        everything else. Every token is <Mono>--kit-</Mono> and its name; each row gives the dark value, then the light
+        one.
       </p>
-      <div className="mt-5 grid gap-6 rounded-[20px] bg-stage p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)] sm:p-8">
+      <p className={`mt-4 ${TEXT}`}>
+        Dark is the default. Put <Mono>data-theme=&quot;light&quot;</Mono> on <Mono>&lt;html&gt;</Mono>, or on any
+        wrapper, and every part turns light: white keys stand up from a pale card, the main key goes black, and shadows
+        soften. The parts read three channels instead of plain white and black: <Mono>--kit-ink</Mono> for words and
+        lines, <Mono>--kit-shade</Mono> for shadows and <Mono>--kit-glint</Mono> for the light along a top edge. The key
+        at the top of this page switches the site.
+      </p>
+      <div className="mt-5 grid gap-6 rounded-[20px] bg-stage p-6 shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.03)] sm:p-8">
         {COLOURS.map(({ group, items }) => (
           <div key={group}>
             <div className="text-xs text-faint">{group}</div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {items.map(({ token, value, use, words }) => (
+              {items.map(({ token, value, light, use, words }) => (
                 <div key={token} className="flex items-center gap-3">
                   <span
-                    className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-[12px] text-[15px] font-semibold shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-[12px] text-[15px] font-semibold shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.08)]"
                     style={
-                      words ? { background: 'var(--kit-surface)', color: `var(--kit-${token})` } : { background: value }
+                      words
+                        ? { background: 'var(--kit-surface)', color: `var(--kit-${token})` }
+                        : { background: `var(--kit-${token})` }
                     }
                     aria-hidden
                   >
@@ -193,7 +206,9 @@ export function DesignSystemPage() {
                   </span>
                   <span className="min-w-0">
                     <span className="block text-[13px] font-medium text-ink">{token}</span>
-                    <span className="block truncate font-mono text-[11.5px] text-faint">{value}</span>
+                    <span className="block truncate font-mono text-[11.5px] text-faint">
+                      {value} · {light}
+                    </span>
                     <span className="block text-[12.5px] text-soft">{use}</span>
                   </span>
                 </div>
@@ -222,7 +237,7 @@ export function DesignSystemPage() {
 
       <Piece
         title="Buttons"
-        use="Secondary is the usual key. Primary, the white one, is the main action: one per card at most. Tertiary is words only, for the way out. Danger confirms what can’t be taken back. An icon in a key moves a little under the pointer, the way it points: an arrow along itself, an undo back round."
+        use="Secondary is the usual key. Primary, the solid one, is the main action: one per card at most. Tertiary is words only, for the way out. Danger confirms what can’t be taken back. An icon in a key moves a little under the pointer, the way it points: an arrow along itself, an undo back round."
         name="<Button variant size>"
       >
         <Stage>
@@ -290,7 +305,7 @@ export function DesignSystemPage() {
 
       <Piece
         title="Links"
-        use="Words that go somewhere, or do something in place. The line under them goes full white under the pointer. In grey text the words light up too."
+        use="Words that go somewhere, or do something in place. The line under them goes full strength under the pointer. In grey text the words light up too."
         name="<TextLink> or <LinkButton>"
       >
         <Stage>
@@ -329,7 +344,7 @@ export function DesignSystemPage() {
 
       <Piece
         title="Options"
-        use="One of a few tiles to pick from: a time, a plan, a picture. Picked, it is pressed into the card with a check in its corner, never white: white stays the main key’s. A screen reader hears one choice of several, and the arrow keys move the pick."
+        use="One of a few tiles to pick from: a time, a plan, a picture. Picked, it is pressed into the card with a check in its corner, never solid: that stays the main key’s. A screen reader hears one choice of several, and the arrow keys move the pick."
         name="<OptionGroup> and <Option value>"
       >
         <Stage className="!block">
@@ -638,7 +653,7 @@ export function DesignSystemPage() {
         tile behind show through. Controls stay plain lines from <Mono>lucide-react</Mono>: 16px in a key, 14px in a
         small key or a chip, 12px in a pill.
       </p>
-      <div className="mt-5 grid grid-cols-3 gap-2 rounded-[20px] bg-stage p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)] sm:grid-cols-5 sm:p-8 lg:grid-cols-7">
+      <div className="mt-5 grid grid-cols-3 gap-2 rounded-[20px] bg-stage p-6 shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.03)] sm:grid-cols-5 sm:p-8 lg:grid-cols-7">
         {ICONS.map(([name, Icon]) => (
           <div key={name} className="flex flex-col items-center gap-2 rounded-[12px] px-1 py-3">
             <span className="grid h-10 w-10 place-items-center rounded-[11px] bg-[color:var(--kit-chip)] text-ink">
@@ -651,10 +666,10 @@ export function DesignSystemPage() {
 
       <h2 className={HEADING}>Focus</h2>
       <p className={`mt-3 ${TEXT}`}>
-        Press Tab on this page. Every piece you can press shows the same ring, 2px of half white with 2px of air, and
-        only from the keyboard, never on a click. A tick box, radio or switch draws it round the control, not the words.
-        Rows in a list and tabs on a track draw it inside their edge. A field brightens its own edge instead. Menus,
-        popovers and windows take the focus when they open and give it back to their key when they close.
+        Press Tab on this page. Every piece you can press shows the same ring, 2px of half-strength ink with 2px of air,
+        and only from the keyboard, never on a click. A tick box, radio or switch draws it round the control, not the
+        words. Rows in a list and tabs on a track draw it inside their edge. A field brightens its own edge instead.
+        Menus, popovers and windows take the focus when they open and give it back to their key when they close.
       </p>
 
       <Piece

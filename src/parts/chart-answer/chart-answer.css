@@ -1,9 +1,9 @@
 .ca {
-  --ca-surface: #1b1b1b;
-  --ca-text: #f2f2f2;
-  --ca-soft: rgba(214, 214, 214, 0.62);
-  --ca-faint: rgba(255, 255, 255, 0.5);
-  --ca-hair: rgba(255, 255, 255, 0.06);
+  --ca-surface: var(--kit-surface);
+  --ca-text: var(--kit-text);
+  --ca-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --ca-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --ca-hair: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   /* How tall the plot is, and the room at its left for the numbers of the scale. */
   --ca-plot: 148px;
   --ca-gutter: 30px;
@@ -19,10 +19,7 @@
   padding: 20px;
   border-radius: 20px;
   background: var(--ca-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--ca-text);
   font-size: 14px;
   text-align: left;
@@ -121,7 +118,7 @@
   outline: none;
 }
 .ca-plot:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 6px;
 }
 .ca-lines {
@@ -138,7 +135,7 @@
 }
 .ca-grid[data-base] {
   bottom: 0;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgb(var(--kit-ink) / calc(0.12 * var(--kit-ink-k)));
 }
 .ca-grid i {
   position: absolute;
@@ -172,7 +169,11 @@
   position: absolute;
   inset: -6px 0 0;
   border-radius: 7px 7px 0 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.07));
+  background: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0.07 * var(--kit-glint-k)))
+  );
   opacity: 0;
   transition: opacity 160ms ease;
 }
@@ -189,7 +190,7 @@
   min-height: 2px;
   border-radius: 5px 5px 0 0;
   background: currentColor;
-  color: color-mix(in srgb, #fff 20%, var(--ca-surface));
+  color: color-mix(in srgb, rgb(var(--kit-ink)) 20%, var(--ca-surface));
   transform-origin: center bottom;
   transition: color var(--kit-hover) ease;
   animation: ca-grow 640ms var(--ca-out) calc(140ms + var(--ca-i) * 28ms) backwards;
@@ -200,16 +201,16 @@
 }
 /* What the answer is about is lit. While a bar is picked the others step back, so the picked one leads. */
 .ca-col[data-lit='true'] .ca-bar {
-  color: #e6e6e6;
+  color: color-mix(in srgb, #e6e6e6, rgba(0, 0, 0, 0.84) calc(var(--kit-flip) * 100%));
 }
 .ca-bars[data-picking='true'] .ca-bar {
-  color: color-mix(in srgb, #fff 14%, var(--ca-surface));
+  color: color-mix(in srgb, rgb(var(--kit-ink)) 14%, var(--ca-surface));
 }
 .ca-bars[data-picking='true'] .ca-col[data-lit='true'] .ca-bar {
-  color: color-mix(in srgb, #fff 42%, var(--ca-surface));
+  color: color-mix(in srgb, rgb(var(--kit-ink)) 42%, var(--ca-surface));
 }
 .ca-bars[data-picking='true'] .ca-col[data-active='true'] .ca-bar {
-  color: #fff;
+  color: rgb(var(--kit-ink));
 }
 
 /* The mark: a fine dotted line in the gap between two bars, with its words at the top. */
@@ -218,7 +219,7 @@
   top: -8px;
   bottom: 0;
   width: 0;
-  border-left: 1px dashed rgba(255, 255, 255, 0.28);
+  border-left: 1px dashed rgb(var(--kit-ink) / calc(0.28 * var(--kit-ink-k)));
   pointer-events: none;
   animation: ca-fade 420ms ease 620ms backwards;
 }
@@ -315,11 +316,8 @@
   padding: 4px;
   gap: 4px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.18);
-  box-shadow:
-    inset 0 1px 1px rgba(0, 0, 0, 0.4),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 0 rgba(255, 255, 255, 0.025);
+  background: rgb(var(--kit-shade) / calc(0.18 * var(--kit-shade-k)));
+  box-shadow: var(--kit-shadow-track);
 }
 /* Two equal halves, so the pill is half the track less the padding and the gap, and moves its own width and the gap. */
 .ca-switch::before {
@@ -330,12 +328,12 @@
   left: 4px;
   width: calc(50% - 6px);
   border-radius: 8px;
-  background: linear-gradient(180deg, #343434, #2d2d2d);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.35),
-    0 2px 6px -3px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #343434, #cbcbcb calc(var(--kit-flip) * 100%)),
+    color-mix(in srgb, #2d2d2d, #d2d2d2 calc(var(--kit-flip) * 100%))
+  );
+  box-shadow: var(--kit-shadow-thumb);
   transition: transform 340ms var(--ca-out);
 }
 .ca-switch button {
@@ -367,7 +365,7 @@
 }
 .ca-switch button:focus-visible,
 .ca-how:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -410,11 +408,11 @@
 }
 @media (hover: hover) {
   .ca-switch button[aria-pressed='false']:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--ca-text);
   }
   .ca-how:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--ca-text);
   }
   .ca-how:hover .ca-chev {
@@ -443,7 +441,7 @@
   margin: 12px 0 0;
   padding: 12px 14px 13px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.045);
+  background: rgb(var(--kit-ink) / calc(0.045 * var(--kit-ink-k)));
   font-size: 13px;
   line-height: 20px;
   opacity: 0;

@@ -1,8 +1,8 @@
 .sa {
-  --sa-text: #f2f2f2;
-  --sa-soft: rgba(214, 214, 214, 0.62);
-  --sa-faint: rgba(255, 255, 255, 0.5);
-  --sa-amber: #f5b544;
+  --sa-text: var(--kit-text);
+  --sa-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --sa-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --sa-amber: var(--kit-amber);
   --sa-ease: var(--kit-quint);
 
   position: relative;
@@ -53,8 +53,8 @@
   cursor: pointer;
 }
 .sa-claim[data-open='true'] {
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+  background: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
+  box-shadow: 0 0 0 2px rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
 }
 .sa-claim[data-guess='true'] .sa-words {
   text-decoration: underline dashed color-mix(in srgb, var(--sa-amber) 55%, transparent);
@@ -79,8 +79,8 @@
   padding: 2px 5px 0;
   border: 0;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.11);
-  color: rgba(255, 255, 255, 0.78);
+  background: rgb(var(--kit-ink) / calc(0.11 * var(--kit-ink-k)));
+  color: rgb(var(--kit-ink) / calc(0.78 * var(--kit-ink-k)));
   font: inherit;
   font-size: 11px;
   font-weight: 600;
@@ -98,17 +98,17 @@
   pointer-events: none;
 }
 .sa-chip[aria-expanded='true'] {
-  background: #f2f2f2;
-  color: #121212;
+  background: var(--kit-text);
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .sa-claim[data-ready='true']:hover .sa-chip {
-    background: #f2f2f2;
-    color: #121212;
+    background: var(--kit-text);
+    color: var(--kit-on-main);
   }
 }
 .sa-chip:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .sa-chip[data-guess='true'] {
@@ -118,12 +118,12 @@
 }
 .sa-chip[data-guess='true'][aria-expanded='true'] {
   background: var(--sa-amber);
-  color: #121212;
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .sa-claim[data-ready='true']:hover .sa-chip[data-guess='true'] {
     background: var(--sa-amber);
-    color: #121212;
+    color: var(--kit-on-main);
   }
 }
 
@@ -157,7 +157,7 @@
   }
 }
 .sa-foot-guess:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -168,11 +168,8 @@
   width: min(100%, 320px);
   padding: 12px;
   border-radius: 16px;
-  background: #212121;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 28px 56px -20px rgba(0, 0, 0, 0.85);
+  background: var(--kit-raised);
+  box-shadow: var(--kit-shadow-raised);
   font-size: 13px;
   animation: sa-drop 240ms var(--sa-ease) both;
 }
@@ -191,8 +188,8 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: color-mix(in srgb, var(--sa-tint, #ffffff) 15%, transparent);
-  color: var(--sa-tint, #e3e3e3);
+  background: color-mix(in srgb, var(--sa-tint, rgb(var(--kit-ink))) 15%, transparent);
+  color: var(--sa-tint, color-mix(in srgb, #e3e3e3, rgba(0, 0, 0, 0.84) calc(var(--kit-flip) * 100%)));
 }
 .sa-card-icon svg {
   display: block;
@@ -223,7 +220,7 @@
   margin: 10px 0 0;
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
   color: var(--sa-soft);
   line-height: 20px;
 }
@@ -231,8 +228,8 @@
   margin: 0 -1px;
   padding: 1px 3px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
+  background: rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k)));
+  color: rgb(var(--kit-ink));
 }
 .sa-card-link {
   display: inline-flex;
@@ -248,17 +245,17 @@
   line-height: 18px;
   cursor: pointer;
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.25);
+  text-decoration-color: rgb(var(--kit-ink) / calc(0.25 * var(--kit-ink-k)));
   text-underline-offset: 3px;
   transition: text-decoration-color var(--kit-hover) ease;
 }
 @media (hover: hover) {
   .sa-card-link:hover {
-    text-decoration-color: #fff;
+    text-decoration-color: rgb(var(--kit-ink));
   }
 }
 .sa-card-link:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
   border-radius: 4px;
 }

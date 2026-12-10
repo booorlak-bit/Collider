@@ -31,11 +31,11 @@
   stroke-width: 2.5;
 }
 .uw-track {
-  stroke: rgba(255, 255, 255, 0.1);
+  stroke: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
   transition: opacity 300ms ease;
 }
 .uw-arc {
-  stroke: #fff;
+  stroke: rgb(var(--kit-ink));
   stroke-linecap: round;
   transition:
     stroke-dashoffset 120ms linear,
@@ -67,7 +67,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
   color: var(--kit-soft);
   animation: uw-fade 300ms ease both;
 }
@@ -149,7 +149,7 @@
 .uw-note {
   flex-shrink: 0;
   padding-right: 4px;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -159,16 +159,16 @@
 /* An older action under the live one: no lift, no colour, so the live bar keeps the eye. */
 .uw[data-quiet='true'] {
   background: transparent;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
 }
 .uw[data-quiet='true'] .uw-title {
-  color: rgba(242, 242, 242, 0.74);
+  color: color-mix(in srgb, rgba(242, 242, 242, 0.74), rgba(0, 0, 0, 0.72) calc(var(--kit-flip) * 100%));
 }
 .uw[data-quiet='true'] .uw-disc-kept {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
 }
 .uw[data-quiet='true'] .uw-check {
-  stroke: rgba(255, 255, 255, 0.5);
+  stroke: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
 }
 
 @keyframes uw-rise {

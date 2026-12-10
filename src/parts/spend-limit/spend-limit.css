@@ -1,9 +1,9 @@
 .sl {
-  --sl-surface: #1b1b1b;
-  --sl-text: #f2f2f2;
-  --sl-soft: rgba(214, 214, 214, 0.62);
-  --sl-green: #6ee7a0;
-  --sl-amber: #f5b544;
+  --sl-surface: var(--kit-surface);
+  --sl-text: var(--kit-text);
+  --sl-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --sl-green: var(--kit-green);
+  --sl-amber: var(--kit-amber);
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --sl-out: var(--kit-quint);
   /* Room that opens or closes. */
@@ -17,10 +17,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--sl-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--sl-text);
   font-size: 14px;
   text-align: left;
@@ -46,7 +43,7 @@
   padding: 0 9px;
   border-radius: 8px;
   outline: none;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--sl-text);
   font-size: 12px;
   font-weight: 500;
@@ -101,7 +98,7 @@
   inset: 0;
   overflow: hidden;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
 }
 .sl-fill,
 .sl-next {
@@ -171,7 +168,7 @@
 /* Once the picked limit covers the step, the warning is no longer one. */
 .sl-line[data-tone='quiet'] {
   padding: 9px 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
 }
 .sl-line[data-tone='done'] {
   color: var(--sl-text);
@@ -188,7 +185,7 @@
   height: 18px;
 }
 .sl-working {
-  background-image: linear-gradient(100deg, var(--sl-soft) 36%, #fff 50%, var(--sl-soft) 64%);
+  background-image: linear-gradient(100deg, var(--sl-soft) 36%, rgb(var(--kit-ink)) 50%, var(--sl-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -265,11 +262,8 @@
   padding: 4px;
   gap: 4px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.18);
-  box-shadow:
-    inset 0 1px 1px rgba(0, 0, 0, 0.4),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 0 rgba(255, 255, 255, 0.025);
+  background: rgb(var(--kit-shade) / calc(0.18 * var(--kit-shade-k)));
+  box-shadow: var(--kit-shadow-track);
 }
 .sl-switch::before {
   content: '';
@@ -279,12 +273,12 @@
   left: 4px;
   width: calc((100% - 8px - (var(--sl-count, 3) - 1) * 4px) / var(--sl-count, 3));
   border-radius: 8px;
-  background: linear-gradient(180deg, #343434, #2d2d2d);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.35),
-    0 2px 6px -3px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #343434, #cbcbcb calc(var(--kit-flip) * 100%)),
+    color-mix(in srgb, #2d2d2d, #d2d2d2 calc(var(--kit-flip) * 100%))
+  );
+  box-shadow: var(--kit-shadow-thumb);
   transform: translateX(calc(var(--sl-at, 0) * (100% + 4px)));
   transition: transform 340ms var(--sl-out);
 }
@@ -313,7 +307,7 @@
 }
 @media (hover: hover) {
   .sl-switch button[aria-pressed='false']:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--sl-text);
   }
 }
@@ -321,7 +315,7 @@
   transform: var(--kit-press-chip);
 }
 .sl-switch button:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .sl-actions {
@@ -341,13 +335,13 @@
   padding: 0 12px;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--sl-text);
   font: inherit;
   font-weight: 500;
@@ -360,33 +354,25 @@
     transform 160ms var(--sl-out);
 }
 .sl-key[data-main='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .sl-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
   .sl-key[data-main='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .sl-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .sl-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 

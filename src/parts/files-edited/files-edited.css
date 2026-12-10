@@ -1,16 +1,16 @@
 /* What an agent just wrote: its files, each with what it gained and lost, the lines one press away, and a way back. */
 
 .fe {
-  --fe-surface: #1b1b1b;
-  --fe-text: #f2f2f2;
-  --fe-soft: rgba(214, 214, 214, 0.62);
-  --fe-faint: rgba(255, 255, 255, 0.5);
-  --fe-green: #6ee7a0;
-  --fe-red: #ff8a7e;
+  --fe-surface: var(--kit-surface);
+  --fe-text: var(--kit-text);
+  --fe-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --fe-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --fe-green: var(--kit-green);
+  --fe-red: var(--kit-red);
   /* The diff's ground. Solid, so a line's wash reads the same on every row. */
-  --fe-code: #161616;
+  --fe-code: color-mix(in srgb, #161616, #e9e9e9 calc(var(--kit-flip) * 100%));
   /* A line the change left alone: between what went (faint) and what came (the text colour). */
-  --fe-kept: rgba(242, 242, 242, 0.66);
+  --fe-kept: color-mix(in srgb, rgba(242, 242, 242, 0.66), rgba(13, 13, 13, 0.759) calc(var(--kit-flip) * 100%));
   --fe-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
   --fe-lineh: 20px;
   /* What arrives or settles: fast off the mark, then a long soft landing. */
@@ -25,10 +25,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--fe-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--fe-text);
   font-size: 14px;
   line-height: 20px;
@@ -62,7 +59,7 @@
   /* As wide as its words, so the band spends its whole run on them. */
   width: fit-content;
   max-width: 100%;
-  background-image: linear-gradient(100deg, var(--fe-soft) 36%, #fff 50%, var(--fe-soft) 64%);
+  background-image: linear-gradient(100deg, var(--fe-soft) 36%, rgb(var(--kit-ink)) 50%, var(--fe-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -197,14 +194,14 @@
 }
 /* The row being read stays lit a little. */
 .fe-row[data-open='true'] {
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k)));
 }
 .fe-row:active {
   --kit-press-time: 75ms;
   transform: var(--kit-press-row);
 }
 .fe-row:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 
@@ -296,7 +293,7 @@
 /* Under the pointer a row lights, its mark grows a touch and its chevron leans the way it opens. */
 @media (hover: hover) {
   .fe-row:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   }
   .fe-row:hover .fe-mark,
   .fe-row:hover .fe-chevron {
@@ -347,14 +344,14 @@
   overflow: hidden;
   border-radius: 12px;
   background: var(--fe-code);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
 }
 /* A long file scrolls inside the box. */
 .fe-diff-scroll {
   max-height: 360px;
   padding: 6px 0;
   overflow-y: auto;
-  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  scrollbar-color: rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k))) transparent;
   scrollbar-width: thin;
 }
 /* The foot fades only while there is more below. Inset 1px, so the box keeps its edge. */
@@ -421,7 +418,7 @@
 .fe-line[data-kind='removed'] {
   background: color-mix(in srgb, var(--fe-red) 8%, var(--fe-code));
   box-shadow: inset 2px 0 0 var(--fe-red);
-  color: rgba(242, 242, 242, 0.74);
+  color: color-mix(in srgb, rgba(242, 242, 242, 0.74), rgba(0, 0, 0, 0.72) calc(var(--kit-flip) * 100%));
 }
 .fe-line[data-kind='removed'] .fe-sign {
   color: var(--fe-red);
@@ -443,11 +440,15 @@
   padding: 0 10px 0 7px;
   border: 0;
   border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));
+  background-color: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.03 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 1px 2px rgba(0, 0, 0, 0.3);
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.07 * var(--kit-glint-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k)));
   color: var(--fe-text);
   font: inherit;
   font-size: 12.5px;
@@ -472,7 +473,7 @@
 }
 @media (hover: hover) {
   .fe-more:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   }
   .fe-more[aria-expanded='false']:hover svg {
     transform: translateY(1.5px);
@@ -483,7 +484,7 @@
   transform: var(--kit-press-chip);
 }
 .fe-more:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .fe-lines {
@@ -552,7 +553,7 @@
   gap: 12px;
   margin-top: 12px;
   padding-top: 12px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgb(var(--kit-glint) / calc(0.07 * var(--kit-glint-k)));
 }
 .fe-back-said {
   flex: 1;

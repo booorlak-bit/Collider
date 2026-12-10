@@ -1,12 +1,12 @@
 .mm,
 .mm-text {
-  --mm-text: #f2f2f2;
-  --mm-soft: rgba(214, 214, 214, 0.62);
-  --mm-faint: rgba(255, 255, 255, 0.5);
-  --mm-hair: rgba(255, 255, 255, 0.09);
+  --mm-text: var(--kit-text);
+  --mm-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --mm-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --mm-hair: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
   /* A command, a tool the person hands the agent, is violet: its words stand at 7 to 1 on its own tint. */
-  --mm-command: #a58bff;
-  --mm-command-words: #cbbcff;
+  --mm-command: color-mix(in srgb, #a58bff, #66569e calc(var(--kit-flip) * 100%));
+  --mm-command-words: color-mix(in srgb, #cbbcff, #7e759e calc(var(--kit-flip) * 100%));
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --mm-out: var(--kit-quint);
 
@@ -23,13 +23,17 @@
 .mm-box {
   padding: 14px 12px 10px;
   border-radius: 22px;
-  background-color: #1c1c1c;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0) 60%);
+  background-color: color-mix(in srgb, #1c1c1c, #e3e3e3 calc(var(--kit-flip) * 100%));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.025 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k))) 60%
+  );
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 14px 28px -18px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+    0 14px 28px -18px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   cursor: text;
   transition:
     background-color var(--kit-hover) ease,
@@ -37,10 +41,10 @@
 }
 .mm-box:focus-within {
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 14px 28px -18px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+    0 14px 28px -18px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
 }
 .mm-box:has(.mm-input:focus-visible) {
   outline: 2px solid var(--kit-focus);
@@ -86,7 +90,7 @@
   /* Its words keep the colour the copy draws them in, for anything that reads it; only their fill is see-through. */
   color: var(--mm-text);
   -webkit-text-fill-color: transparent;
-  caret-color: #fff;
+  caret-color: rgb(var(--kit-ink));
   resize: none;
   overflow: hidden;
 }
@@ -97,7 +101,7 @@
   transition: color var(--kit-hover) ease;
 }
 .mm-input::selection {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgb(var(--kit-ink) / calc(0.18 * var(--kit-ink-k)));
 }
 /* A lit chip is its own highlight. */
 .mm[data-lit='true'] .mm-input::selection {
@@ -109,8 +113,8 @@
   margin: 0 -2px;
   padding: 1px 2px;
   border-radius: 6px;
-  background-color: rgba(255, 255, 255, 0.09);
-  color: #fff;
+  background-color: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
+  color: rgb(var(--kit-ink));
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   transition:
@@ -128,18 +132,23 @@
   padding-right: 1px;
 }
 .mm-chip[data-kind='command'] {
-  background-color: rgba(165, 139, 255, 0.18);
+  background-color: color-mix(
+    in srgb,
+    rgba(165, 139, 255, 0.18),
+    rgba(102, 86, 158, 0.18) calc(var(--kit-flip) * 100%)
+  );
   color: var(--mm-command-words);
 }
 /* Backspace beside a chip lights it first; the next Backspace takes it out whole. */
 .mm-chip[data-lit='true'] {
-  background-color: rgba(255, 255, 255, 0.2);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32);
+  background-color: rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k)));
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.32 * var(--kit-ink-k)));
 }
 .mm-chip[data-kind='command'][data-lit='true'] {
-  background-color: rgba(165, 139, 255, 0.3);
-  box-shadow: inset 0 0 0 1px rgba(165, 139, 255, 0.55);
-  color: #ddd3ff;
+  background-color: color-mix(in srgb, rgba(165, 139, 255, 0.3), rgba(102, 86, 158, 0.3) calc(var(--kit-flip) * 100%));
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, rgba(165, 139, 255, 0.55), rgba(102, 86, 158, 0.55) calc(var(--kit-flip) * 100%));
+  color: color-mix(in srgb, #ddd3ff, #89839e calc(var(--kit-flip) * 100%));
 }
 
 /* A sent message's chips: the same tiles, and a command's chip opens what it does. */
@@ -152,7 +161,7 @@
   outline: none;
 }
 .mm-text .mm-chip[data-kind='command']:focus-visible {
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0 2px rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
 }
 
 /* What a command does: a small card over its chip, after the pointer rests there, at once for the keyboard. */
@@ -167,10 +176,8 @@
   max-width: 260px;
   padding: 8px 14px 8px 8px;
   border-radius: 12px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--mm-text);
   font-size: 13px;
   font-weight: 400;
@@ -244,7 +251,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background-color: #2e2e2e;
+  background-color: color-mix(in srgb, #2e2e2e, #d1d1d1 calc(var(--kit-flip) * 100%));
   color: var(--mm-faint);
   font: inherit;
   cursor: pointer;
@@ -261,14 +268,10 @@
   height: 17px;
 }
 .mm-send[data-ready='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 /* Its name, over it, lined up with its right edge so it never hangs out past the box. */
 .mm-send::after {
@@ -279,10 +282,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--mm-text);
   font-family: inherit;
   font-size: 12px;
@@ -313,27 +314,27 @@
   transform: var(--kit-press-icon);
 }
 .mm-send:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
 @media (hover: hover) {
   .mm-box:hover:not(:focus-within) {
-    background-color: #222222;
+    background-color: color-mix(in srgb, #222222, #dddddd calc(var(--kit-flip) * 100%));
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05),
-      0 1px 2px rgba(0, 0, 0, 0.3),
-      0 14px 28px -18px rgba(0, 0, 0, 0.7);
+      0 0 0 1px rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k))),
+      inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+      0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+      0 14px 28px -18px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   }
   .mm-box:hover:not(:focus-within) .mm-input::placeholder {
-    color: rgba(255, 255, 255, 0.56);
+    color: rgb(var(--kit-ink) / calc(0.56 * var(--kit-ink-k)));
   }
   .mm-send[data-ready='false']:hover {
-    background-color: #373737;
+    background-color: color-mix(in srgb, #373737, #c8c8c8 calc(var(--kit-flip) * 100%));
   }
   .mm-send[data-ready='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 
@@ -346,10 +347,8 @@
   box-sizing: border-box;
   padding: 6px;
   border-radius: 14px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--mm-text);
   font-size: 14px;
   cursor: default;
@@ -401,10 +400,10 @@
 }
 /* The pointer and the arrow keys share one highlight. Only the keys draw a ring. */
 .mm-opt[aria-selected='true'] {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
 }
 .mm-opt[data-keys='true'] {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 .mm-mark {
@@ -414,7 +413,7 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--mm-soft);
   transition: color var(--kit-hover) ease;
 }
@@ -424,13 +423,13 @@
 }
 /* A command's own mark, in the popover over its chip. */
 .mm-mark[data-kind='command'] {
-  background: rgba(165, 139, 255, 0.16);
+  background: color-mix(in srgb, rgba(165, 139, 255, 0.16), rgba(102, 86, 158, 0.16) calc(var(--kit-flip) * 100%));
   color: var(--mm-command-words);
 }
 /* A person: their initials on a round disc. */
 .mm-mark[data-round='true'] {
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
   color: var(--mm-text);
   font-size: 10.5px;
   font-weight: 600;
@@ -447,7 +446,7 @@
 }
 /* The letters typed so far, lit in each name. */
 .mm-name b {
-  color: #fff;
+  color: rgb(var(--kit-ink));
   font-weight: 600;
 }
 .mm-hint {
@@ -476,7 +475,7 @@
 }
 .mm-opt[aria-selected='true'] .mm-hint,
 .mm-opt[aria-selected='true'] .mm-aside {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgb(var(--kit-ink) / calc(0.72 * var(--kit-ink-k)));
 }
 
 /* The keys that work here, drawn as signs with no box round them. A touch screen has none of them. */
@@ -545,8 +544,8 @@
   padding: 0 9px;
   border: 0;
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.8);
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
+  color: rgb(var(--kit-ink) / calc(0.8 * var(--kit-ink-k)));
   font: inherit;
   font-size: 12.5px;
   font-weight: 500;
@@ -559,8 +558,8 @@
 }
 @media (hover: hover) {
   .mm-empty-clear:hover {
-    background: rgba(255, 255, 255, 0.13);
-    color: #fff;
+    background: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
+    color: rgb(var(--kit-ink));
   }
 }
 

@@ -1,10 +1,11 @@
 import type { Config } from 'tailwindcss';
 
-// The page is dark, so text-gray-700 is a light grey. 200 and 400 are the reset's border and placeholder colours.
+// Every colour is a site token (globals.css), so the light theme only changes the tokens. text-gray-700 is the
+// grey nearest the words; 200 and 400 are the reset's border and placeholder colours.
 const gray = {
-  200: '#272727',
-  400: '#5c5c5c',
-  700: '#cacaca',
+  200: 'var(--site-gray-200)',
+  400: 'var(--site-gray-400)',
+  700: 'var(--site-gray-700)',
 };
 
 const config: Config = {
@@ -29,14 +30,17 @@ const config: Config = {
       },
       colors: {
         gray,
-        page: '#121212',
-        stage: '#131313',
-        ink: '#ffffff',
-        soft: 'rgba(202,202,202,0.7)',
-        faint: '#7d7d7d',
-        chip: 'rgba(255,255,255,0.07)',
-        'chip-on': 'rgba(255,255,255,0.14)',
-        hair: 'rgba(255,255,255,0.06)',
+        // white/[0.06] and the like mean the words' colour at low strength: white in dark, near black in light.
+        white: 'rgb(var(--kit-ink) / <alpha-value>)',
+        page: 'var(--site-page)',
+        stage: 'var(--site-stage)',
+        well: 'var(--site-well)',
+        ink: 'var(--site-ink)',
+        soft: 'var(--site-soft)',
+        faint: 'var(--site-faint)',
+        chip: 'var(--site-chip)',
+        'chip-on': 'var(--site-chip-on)',
+        hair: 'var(--site-hair)',
       },
     },
   },

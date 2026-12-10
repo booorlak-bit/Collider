@@ -30,21 +30,21 @@
   max-width: 82%;
   padding: 9px 14px;
   border-radius: 18px 18px 6px 18px;
-  background: rgba(255, 255, 255, 0.09);
-  color: #f2f2f2;
+  background: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
+  color: var(--kit-text);
   font-size: 15px;
   line-height: 22px;
   white-space: pre-wrap;
   animation: pbd-rise 420ms var(--kit-quint) backwards;
 }
 .pbd-file {
-  color: rgba(214, 214, 214, 0.62);
+  color: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
   font-size: 13px;
   line-height: 18px;
 }
 .pbd-agent {
   flex-shrink: 0;
-  color: #f2f2f2;
+  color: var(--kit-text);
   font-size: 15px;
   line-height: 24px;
   animation: pbd-rise 420ms var(--kit-quint) backwards;
@@ -52,8 +52,13 @@
 .pbd-working {
   flex-shrink: 0;
   align-self: flex-start;
-  background: linear-gradient(100deg, rgba(214, 214, 214, 0.62) 36%, #fff 50%, rgba(214, 214, 214, 0.62) 64%) 0 0 / 200%
-    100%;
+  background: linear-gradient(
+      100deg,
+      rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k))) 36%,
+      rgb(var(--kit-ink)) 50%,
+      rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k))) 64%
+    )
+    0 0 / 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -93,6 +98,6 @@
   }
   .pbd-working {
     background: none;
-    color: rgba(214, 214, 214, 0.62);
+    color: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
   }
 }

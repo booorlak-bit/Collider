@@ -1,8 +1,8 @@
 .hr {
-  --hr-text: #f2f2f2;
-  --hr-soft: rgba(214, 214, 214, 0.62);
-  --hr-faint: rgba(255, 255, 255, 0.5);
-  --hr-amber: #f5b544;
+  --hr-text: var(--kit-text);
+  --hr-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --hr-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --hr-amber: var(--kit-amber);
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --hr-out: var(--kit-quint);
   /* Room that opens or closes. */
@@ -34,7 +34,7 @@
   margin: 0;
   padding: 9px 14px;
   border-radius: 18px 18px 6px 18px;
-  background: rgba(255, 255, 255, 0.09);
+  background: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
   line-height: 22px;
   overflow-wrap: anywhere;
   /* Focused only to take the keyboard when the key folds away: not a control, so no ring. */
@@ -85,7 +85,7 @@
 }
 @media (hover: hover) {
   .hr-word:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
   }
 }
 /* Open: the word is lit in amber, so the eye ties the card to it. White letters on it stand at 10 to 1. */
@@ -93,7 +93,7 @@
   background-color: color-mix(in srgb, var(--hr-amber) 18%, transparent);
 }
 .hr-word:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 1px;
 }
 
@@ -248,13 +248,13 @@
   padding: 0 14px;
   border: 0;
   border-radius: 11px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--hr-text);
   font: inherit;
   font-size: 14px;
@@ -269,34 +269,26 @@
     transform 160ms var(--hr-out);
 }
 .hr-key[data-main='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .hr-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
     transition-duration: var(--kit-hover);
   }
   .hr-key[data-main='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .hr-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .hr-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -311,10 +303,8 @@
   padding: 8px;
   box-sizing: border-box;
   border-radius: 14px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   font-size: 14px;
   transform-origin: left top;
   animation: hr-show 150ms var(--kit-select) both;
@@ -368,13 +358,13 @@
   padding: 0 10px;
   border: 0;
   border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--hr-text);
   font: inherit;
   font-size: 14px;
@@ -397,7 +387,7 @@
 }
 /* The reading it is settled on, when the card is opened again. */
 .hr-pick[aria-pressed='true'] {
-  background-color: rgba(255, 255, 255, 0.17);
+  background-color: rgb(var(--kit-ink) / calc(0.17 * var(--kit-ink-k)));
 }
 .hr-pick-icon {
   display: grid;
@@ -414,21 +404,17 @@
 }
 @media (hover: hover) {
   .hr-pick:hover {
-    background-color: rgba(255, 255, 255, 0.14);
+    background-color: var(--kit-key-hover);
   }
   .hr-pick-icon:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
     color: var(--hr-text);
   }
 }
 .hr-pick:active,
 .hr-pick-icon:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 
 .hr-edit {
@@ -438,8 +424,8 @@
   height: 34px;
   padding: 0 4px 0 11px;
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.24);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.62);
+  background: rgb(var(--kit-shade) / calc(0.24 * var(--kit-shade-k)));
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.62 * var(--kit-ink-k)));
 }
 .hr-input {
   flex: 1;
@@ -483,7 +469,7 @@
 @media (hover: hover) {
   .hr-mini:hover,
   .hr-play:hover {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
     color: var(--hr-text);
   }
 }
@@ -499,10 +485,8 @@
   z-index: 6;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--hr-text);
   font-family: inherit;
   font-size: 12px;
@@ -551,7 +535,7 @@
 .hr-pick-icon:focus-visible,
 .hr-mini:focus-visible,
 .hr-play:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 

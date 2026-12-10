@@ -1,18 +1,18 @@
 .ev {
-  --ev-surface: #1b1b1b;
-  --ev-text: #f2f2f2;
-  --ev-soft: rgba(214, 214, 214, 0.62);
-  --ev-faint: rgba(255, 255, 255, 0.5);
-  --ev-green: #6ee7a0;
+  --ev-surface: var(--kit-surface);
+  --ev-text: var(--kit-text);
+  --ev-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --ev-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --ev-green: var(--kit-green);
   /* The only two colours in the part: a fail and a question. */
-  --ev-red: #ff8a7e;
-  --ev-amber: #f5b544;
+  --ev-red: var(--kit-red);
+  --ev-amber: var(--kit-amber);
   /* Their pale forms, for the words a highlight lights up. */
-  --ev-red-lit: color-mix(in srgb, var(--ev-red) 25%, #fff);
-  --ev-amber-lit: color-mix(in srgb, var(--ev-amber) 25%, #fff);
+  --ev-red-lit: color-mix(in srgb, var(--ev-red) 25%, rgb(var(--kit-ink)));
+  --ev-amber-lit: color-mix(in srgb, var(--ev-amber) 25%, rgb(var(--kit-ink)));
   /* A floating note: lighter than the page it stands on, with a solid edge. */
-  --ev-float: #262626;
-  --ev-float-edge: #3a3a3a;
+  --ev-float: color-mix(in srgb, #262626, #d9d9d9 calc(var(--kit-flip) * 100%));
+  --ev-float-edge: color-mix(in srgb, #3a3a3a, #c5c5c5 calc(var(--kit-flip) * 100%));
   --ev-serif: Charter, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --ev-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
   /* What arrives or settles: quick off the mark, then a long soft landing. Nothing runs past its place. */
@@ -25,10 +25,7 @@
   max-width: 820px;
   border-radius: 20px;
   background: var(--ev-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--ev-text);
   font-size: 14px;
   text-align: left;
@@ -73,7 +70,7 @@
   height: 22px;
   padding: 0 8px;
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -108,11 +105,11 @@
   animation-delay: calc(var(--ev-i) * var(--kit-stagger) + 100ms);
 }
 .ev-item[data-at='true'] {
-  background-color: rgba(255, 255, 255, 0.065);
+  background-color: rgb(var(--kit-ink) / calc(0.065 * var(--kit-ink-k)));
 }
 @media (hover: hover) {
   .ev-item:not([data-at='true']):hover {
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k)));
   }
 }
 .ev-row {
@@ -134,7 +131,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .ev-row:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 .ev-name {
@@ -153,7 +150,7 @@
   transition: color var(--kit-hover) ease;
 }
 .ev-item[data-at='true'] .ev-ref {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgb(var(--kit-ink) / calc(0.72 * var(--kit-ink-k)));
 }
 
 /* The mark: a ring with the verdict drawn in it. Hollow while it is the agent's, filled once a person has changed it. */
@@ -164,9 +161,9 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.24);
-  color: rgba(255, 255, 255, 0.78);
+  background-color: rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k)));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.24 * var(--kit-ink-k)));
+  color: rgb(var(--kit-ink) / calc(0.78 * var(--kit-ink-k)));
   transition:
     background-color 220ms ease,
     box-shadow 220ms ease,
@@ -198,8 +195,8 @@
   color: var(--ev-soft);
 }
 .ev-ring[data-yours='true'] {
-  background-color: rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0);
+  background-color: rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k)));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k)));
   color: var(--ev-text);
 }
 .ev-ring[data-yours='true'][data-verdict='fail'] {
@@ -233,14 +230,10 @@
   overflow: hidden;
   border: 0;
   border-radius: 12px;
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
   font: inherit;
   font-weight: 500;
   white-space: nowrap;
@@ -252,14 +245,14 @@
 }
 @media (hover: hover) {
   .ev-key:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .ev-key:active {
   transform: var(--kit-press-key);
 }
 .ev-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 /* Sent: one quiet row in the key's place, a small check in a circle beside a title and one line under it. */
@@ -324,8 +317,8 @@
   margin: 8px 8px 8px 0;
   overflow: hidden;
   border-radius: 14px;
-  background: #131313;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, #131313, #ececec calc(var(--kit-flip) * 100%));
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k)));
   animation: ev-in 460ms var(--ev-out) 80ms backwards;
 }
 .ev-doc {
@@ -353,10 +346,10 @@
   margin: 0 auto 16px;
   padding: 22px 28px 16px;
   border-radius: 6px;
-  background: #1e1e1e;
+  background: color-mix(in srgb, #1e1e1e, #e1e1e1 calc(var(--kit-flip) * 100%));
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 14px 28px -18px rgba(0, 0, 0, 0.9);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k))),
+    0 14px 28px -18px rgb(var(--kit-shade) / calc(0.9 * var(--kit-shade-k)));
   font-family: var(--ev-serif);
 }
 .ev-page-head,
@@ -374,7 +367,7 @@
 }
 .ev-doc-title {
   margin: 18px 0 0;
-  color: rgba(245, 245, 245, 0.92);
+  color: color-mix(in srgb, rgba(245, 245, 245, 0.92), rgba(0, 0, 0, 0.84) calc(var(--kit-flip) * 100%));
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.005em;
@@ -382,7 +375,7 @@
 }
 .ev-doc-lede {
   margin: 4px 0 0;
-  color: rgba(220, 220, 220, 0.55);
+  color: color-mix(in srgb, rgba(220, 220, 220, 0.55), rgba(0, 0, 0, 0.55) calc(var(--kit-flip) * 100%));
   font-size: 12px;
   font-style: italic;
   line-height: 18px;
@@ -406,14 +399,14 @@
 }
 .ev-section-head {
   margin: 0 0 4px;
-  color: rgba(240, 240, 240, 0.86);
+  color: color-mix(in srgb, rgba(240, 240, 240, 0.86), rgba(0, 0, 0, 0.79) calc(var(--kit-flip) * 100%));
   font-size: 13px;
   font-weight: 600;
   line-height: 20px;
 }
 .ev-clause {
   margin: 0 0 6px;
-  color: rgba(222, 222, 222, 0.6);
+  color: color-mix(in srgb, rgba(222, 222, 222, 0.6), rgba(0, 0, 0, 0.59) calc(var(--kit-flip) * 100%));
   font-size: 12.5px;
   line-height: 20px;
 }
@@ -434,13 +427,13 @@
   box-decoration-break: clone;
   background-color: transparent;
   background-image: linear-gradient(
-    var(--ev-paint, rgba(255, 255, 255, 0.14)),
-    var(--ev-paint, rgba(255, 255, 255, 0.14))
+    var(--ev-paint, rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k)))),
+    var(--ev-paint, rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k))))
   );
   background-repeat: no-repeat;
   background-size: 0% 100%;
   color: inherit;
-  text-decoration: underline dotted rgba(255, 255, 255, 0.26);
+  text-decoration: underline dotted rgb(var(--kit-ink) / calc(0.26 * var(--kit-ink-k)));
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   cursor: pointer;
@@ -452,13 +445,13 @@
 }
 @media (hover: hover) {
   .ev-hl:not([data-on='true']):hover {
-    background-color: rgba(255, 255, 255, 0.06);
-    color: rgba(240, 240, 240, 0.85);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
+    color: color-mix(in srgb, rgba(240, 240, 240, 0.85), rgba(0, 0, 0, 0.78) calc(var(--kit-flip) * 100%));
   }
 }
 .ev-hl[data-on='true'] {
   background-size: 100% 100%;
-  color: #ffffff;
+  color: rgb(var(--kit-ink));
   text-decoration-color: transparent;
   cursor: default;
   transition:
@@ -525,9 +518,9 @@
   padding: 0 4px;
   border: 0;
   border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.05);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.72);
+  background-color: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
+  color: rgb(var(--kit-ink) / calc(0.72 * var(--kit-ink-k)));
   font: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -549,9 +542,9 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.24);
-  color: rgba(255, 255, 255, 0.78);
+  background-color: rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k)));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.24 * var(--kit-ink-k)));
+  color: rgb(var(--kit-ink) / calc(0.78 * var(--kit-ink-k)));
   transition:
     background-color 220ms ease,
     box-shadow 220ms ease,
@@ -577,33 +570,33 @@
 }
 .ev-choice:focus-visible,
 .ev-step:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 @media (hover: hover) {
   .ev-choice:not([aria-pressed='true']):hover {
-    background-color: rgba(255, 255, 255, 0.11);
+    background-color: rgb(var(--kit-ink) / calc(0.11 * var(--kit-ink-k)));
     color: var(--ev-text);
   }
 }
 .ev-choice[aria-pressed='true'] {
-  background-color: rgba(255, 255, 255, 0.13);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
   color: var(--ev-text);
 }
 .ev-choice[aria-pressed='true'][data-verdict='fail'] {
   background-color: color-mix(in srgb, var(--ev-red) 14%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ev-red) 30%, transparent);
-  color: color-mix(in srgb, var(--ev-red) 60%, #fff);
+  color: color-mix(in srgb, var(--ev-red) 60%, rgb(var(--kit-ink)));
 }
 .ev-choice[aria-pressed='true'][data-verdict='ask'] {
   background-color: color-mix(in srgb, var(--ev-amber) 13%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ev-amber) 30%, transparent);
-  color: color-mix(in srgb, var(--ev-amber) 75%, #fff);
+  color: color-mix(in srgb, var(--ev-amber) 75%, rgb(var(--kit-ink)));
 }
 .ev-choice[aria-pressed='true'] > .ev-choice-mark {
-  background-color: rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0);
+  background-color: rgb(var(--kit-ink) / calc(0.18 * var(--kit-ink-k)));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k)));
   color: var(--ev-text);
 }
 .ev-choice[aria-pressed='true'][data-verdict='fail'] > .ev-choice-mark {
@@ -644,7 +637,7 @@
   background: var(--ev-float);
   box-shadow:
     0 0 0 1px var(--ev-float-edge),
-    0 18px 36px -14px rgba(0, 0, 0, 0.9);
+    0 18px 36px -14px rgb(var(--kit-shade) / calc(0.9 * var(--kit-shade-k)));
   animation: ev-pop-in 380ms var(--ev-out) 120ms backwards;
 }
 /* With nothing to stand under, the note stands over the pages, above the bar. */
@@ -671,7 +664,7 @@
   background: var(--ev-float);
   box-shadow:
     0 0 0 1px var(--ev-float-edge),
-    0 12px 26px -12px rgba(0, 0, 0, 0.9);
+    0 12px 26px -12px rgb(var(--kit-shade) / calc(0.9 * var(--kit-shade-k)));
   transform: translateX(-50%);
 }
 /* Once one name here has shown, the next shows at once, until the pointer has been away for 300ms. */
@@ -734,10 +727,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--ev-text);
   font-family: inherit;
   font-size: 12px;
@@ -766,7 +757,7 @@
 }
 @media (hover: hover) {
   .ev-step:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--ev-text);
   }
 }
@@ -824,8 +815,8 @@
     margin: 0 0 10px;
     padding: 10px 12px;
     border-radius: 10px;
-    background: #141414;
-    color: rgba(222, 222, 222, 0.6);
+    background: color-mix(in srgb, #141414, #ebebeb calc(var(--kit-flip) * 100%));
+    color: color-mix(in srgb, rgba(222, 222, 222, 0.6), rgba(0, 0, 0, 0.59) calc(var(--kit-flip) * 100%));
     font-family: var(--ev-serif);
     font-size: 13px;
     line-height: 20px;

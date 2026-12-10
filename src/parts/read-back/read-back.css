@@ -1,11 +1,11 @@
 .rb {
-  --rb-surface: #1b1b1b;
-  --rb-text: #f2f2f2;
-  --rb-soft: rgba(214, 214, 214, 0.62);
-  --rb-faint: rgba(255, 255, 255, 0.5);
-  --rb-hair: rgba(255, 255, 255, 0.07);
-  --rb-green: #6ee7a0;
-  --rb-red: #ff8a7e;
+  --rb-surface: var(--kit-surface);
+  --rb-text: var(--kit-text);
+  --rb-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --rb-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --rb-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --rb-green: var(--kit-green);
+  --rb-red: var(--kit-red);
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --rb-out: var(--kit-quint);
   /* Room that opens or closes. */
@@ -20,10 +20,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--rb-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--rb-text);
   font-size: 14px;
   text-align: left;
@@ -49,7 +46,7 @@
   margin: 14px 0 0;
   padding: 2px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
 }
 .rb-fact {
   position: relative;
@@ -193,10 +190,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--rb-text);
   font-family: inherit;
   font-size: 12px;
@@ -212,7 +207,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .rb-icon:hover {
-    background-color: rgba(255, 255, 255, 0.07);
+    background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
     color: var(--rb-text);
   }
   .rb-icon:hover::after {
@@ -224,7 +219,7 @@
   }
 }
 .rb-icon:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 .rb-icon:focus-visible::after {
@@ -317,13 +312,13 @@
   overflow: hidden;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--rb-text);
   font: inherit;
   font-weight: 500;
@@ -341,34 +336,26 @@
 /* Lit white once a voice yes is heard: the send is one tap away, and still a tap. */
 .rb-key[data-main='true'] {
   --rb-tint: 300ms;
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .rb-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   }
   .rb-key[data-main='true']:hover {
     --rb-tint: var(--kit-hover);
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .rb-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .rb-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -428,7 +415,7 @@
   color: var(--rb-soft);
 }
 .rb-swap[data-on='true'] .rb-working {
-  background-image: linear-gradient(100deg, var(--rb-soft) 36%, #fff 50%, var(--rb-soft) 64%);
+  background-image: linear-gradient(100deg, var(--rb-soft) 36%, rgb(var(--kit-ink)) 50%, var(--rb-soft) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;

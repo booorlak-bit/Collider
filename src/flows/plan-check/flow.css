@@ -5,7 +5,7 @@
   flex-direction: column;
   height: 100dvh;
   min-height: 560px;
-  background: #0c0c0c;
+  background: var(--kit-float);
 }
 
 .pc-strip {
@@ -38,7 +38,7 @@
   width: 1px;
   height: 16px;
   margin: 0 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
 }
 .pc-film-steps {
   min-width: 0;
@@ -63,13 +63,13 @@
 /* The app ------------------------------------------------------------------------------------------------------ */
 
 .pc-window {
-  --pc-text: #f2f2f2;
-  --pc-soft: rgba(214, 214, 214, 0.62);
-  --pc-faint: rgba(255, 255, 255, 0.36);
-  --pc-hair: rgba(255, 255, 255, 0.06);
-  --pc-ground: #141414;
-  --pc-red: #ff8a7e;
-  --pc-amber: #f5b544;
+  --pc-text: var(--kit-text);
+  --pc-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --pc-faint: rgb(var(--kit-ink) / calc(0.36 * var(--kit-ink-k)));
+  --pc-hair: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
+  --pc-ground: color-mix(in srgb, #141414, #ebebeb calc(var(--kit-flip) * 100%));
+  --pc-red: var(--kit-red);
+  --pc-amber: var(--kit-amber);
   --pc-mono: var(--font-mono), ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
 
   container-type: inline-size;
@@ -81,7 +81,7 @@
   overflow: hidden;
   border-radius: 16px;
   background: var(--pc-ground);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 1px rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--pc-text);
   font-size: 14px;
   text-align: left;
@@ -120,19 +120,23 @@
   width: 24px;
   height: 24px;
   border-radius: 7px;
-  background-color: rgba(255, 255, 255, 0.09);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0));
+  background-color: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.06 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 1px 2px rgba(0, 0, 0, 0.3);
-  color: #fff;
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.08 * var(--kit-glint-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k)));
+  color: rgb(var(--kit-ink));
 }
 .pc-mark svg {
   width: 14px;
   height: 14px;
 }
 .pc-crumb {
-  color: rgba(255, 255, 255, 0.18);
+  color: rgb(var(--kit-ink) / calc(0.18 * var(--kit-ink-k)));
 }
 .pc-project {
   overflow: hidden;
@@ -150,7 +154,7 @@
   margin-left: auto;
   padding: 0 9px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--pc-soft);
   font-size: 12px;
   font-weight: 500;
@@ -213,20 +217,20 @@
   margin: 12px 16px 6px;
   padding: 0 5px 0 11px;
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.24);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: rgb(var(--kit-shade) / calc(0.24 * var(--kit-shade-k)));
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   transition:
     box-shadow var(--kit-hover) ease,
     background-color var(--kit-hover) ease;
 }
 @media (hover: hover) {
   .pc-search:hover {
-    background-color: rgba(0, 0, 0, 0.16);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    background-color: rgb(var(--kit-shade) / calc(0.16 * var(--kit-shade-k)));
+    box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.12 * var(--kit-ink-k)));
   }
 }
 .pc-search:focus-within {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.24 * var(--kit-ink-k)));
 }
 .pc-search-glyph {
   flex-shrink: 0;
@@ -271,7 +275,7 @@
 }
 @media (hover: hover) {
   .pc-clear:hover {
-    background: rgba(255, 255, 255, 0.07);
+    background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
     color: var(--pc-text);
   }
 }
@@ -279,7 +283,7 @@
   transform: var(--kit-press-icon);
 }
 .pc-clear:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 1px;
 }
 
@@ -300,7 +304,7 @@
 /* Checklist review, laid flat: in a sidebar it is the list itself, not a card on top of one. */
 .pc-list .cr {
   /* An open row: the sidebar with the row's 4.5% of white on it, as one solid colour. */
-  --cr-open: #1f1f1f;
+  --cr-open: color-mix(in srgb, #1f1f1f, #e0e0e0 calc(var(--kit-flip) * 100%));
   max-width: none;
   padding: 0;
   border-radius: 0;
@@ -315,7 +319,11 @@
   height: auto;
   margin: 6px -16px 0;
   padding: 18px 16px 16px;
-  background: linear-gradient(180deg, rgba(20, 20, 20, 0), var(--pc-ground) 18px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, rgba(20, 20, 20, 0), rgba(235, 235, 235, 0) calc(var(--kit-flip) * 100%)),
+    var(--pc-ground) 18px
+  );
   transition:
     opacity 360ms var(--kit-quint),
     transform 420ms var(--kit-quint);
@@ -344,7 +352,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
   color: var(--pc-soft);
   animation: pc-rise 360ms var(--kit-quint) both;
 }
@@ -372,7 +380,7 @@
   font-size: 13px;
   line-height: 18px;
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.25);
+  text-decoration-color: rgb(var(--kit-ink) / calc(0.25 * var(--kit-ink-k)));
   text-underline-offset: 3px;
   cursor: pointer;
   transition:
@@ -388,7 +396,7 @@
 }
 .pc-empty-link:focus-visible {
   border-radius: 4px;
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -397,7 +405,7 @@
   margin: 0;
   padding: 6px 14px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k)));
   animation: pc-rise 360ms var(--kit-quint) both;
 }
 .pc-fact {
@@ -452,17 +460,17 @@
 }
 @media (hover: hover) {
   .pc-sheet-row:hover {
-    background-color: rgba(255, 255, 255, 0.045);
+    background-color: rgb(var(--kit-ink) / calc(0.045 * var(--kit-ink-k)));
   }
 }
 .pc-sheet-row[aria-current='true'] {
-  background-color: rgba(255, 255, 255, 0.07);
+  background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
 }
 .pc-sheet-row:active {
   transform: var(--kit-press-row);
 }
 .pc-sheet-row:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 .pc-thumb {
@@ -471,7 +479,7 @@
   height: 56px;
   overflow: hidden;
   border-radius: 6px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 1px rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
 }
 .pc-thumb svg {
   display: block;
@@ -512,7 +520,7 @@
   position: relative;
   min-width: 0;
   overflow: hidden;
-  background: #0d0d0d;
+  background: color-mix(in srgb, #0d0d0d, #f2f2f2 calc(var(--kit-flip) * 100%));
 }
 .pc-room {
   position: absolute;
@@ -534,8 +542,8 @@
   height: 800px;
   border-radius: 4px;
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    0 40px 80px -40px rgba(0, 0, 0, 0.95);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k))),
+    0 40px 80px -40px rgb(var(--kit-shade) / calc(0.95 * var(--kit-shade-k)));
   transform-origin: 0 0;
   transition:
     transform 720ms var(--kit-drawer),
@@ -553,11 +561,11 @@
 
 /* The drawing's own lines and words. */
 .pc-paper {
-  fill: #1b1b1b;
+  fill: var(--kit-surface);
 }
 .pc-frame {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.16);
+  stroke: rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k)));
   stroke-width: 1;
 }
 .pc-art {
@@ -573,142 +581,142 @@
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 .pc-title {
-  fill: rgba(255, 255, 255, 0.92);
+  fill: rgb(var(--kit-ink) / calc(0.92 * var(--kit-ink-k)));
   font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 .pc-lede {
-  fill: rgba(255, 255, 255, 0.5);
+  fill: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   font-size: 14px;
 }
 .pc-block {
-  fill: rgba(255, 255, 255, 0.82);
+  fill: rgb(var(--kit-ink) / calc(0.82 * var(--kit-ink-k)));
   font-size: 12px;
   font-weight: 600;
 }
 .pc-number {
-  fill: rgba(255, 255, 255, 0.92);
+  fill: rgb(var(--kit-ink) / calc(0.92 * var(--kit-ink-k)));
   font-size: 36px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 .pc-label {
-  fill: rgba(255, 255, 255, 0.46);
+  fill: rgb(var(--kit-ink) / calc(0.46 * var(--kit-ink-k)));
   font-size: 8.5px;
   letter-spacing: 0.05em;
 }
 .pc-label.pc-faint {
-  fill: rgba(255, 255, 255, 0.28);
+  fill: rgb(var(--kit-ink) / calc(0.28 * var(--kit-ink-k)));
 }
 .pc-name {
-  fill: rgba(255, 255, 255, 0.78);
+  fill: rgb(var(--kit-ink) / calc(0.78 * var(--kit-ink-k)));
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
 }
 .pc-street {
-  fill: rgba(255, 255, 255, 0.36);
+  fill: rgb(var(--kit-ink) / calc(0.36 * var(--kit-ink-k)));
   font-size: 11px;
   letter-spacing: 0.32em;
 }
 
 .pc-own {
-  fill: rgba(255, 255, 255, 0.075);
-  stroke: rgba(255, 255, 255, 0.85);
+  fill: rgb(var(--kit-ink) / calc(0.075 * var(--kit-ink-k)));
+  stroke: rgb(var(--kit-ink) / calc(0.85 * var(--kit-ink-k)));
   stroke-width: 2;
   stroke-linejoin: round;
 }
 .pc-near {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.28);
+  stroke: rgb(var(--kit-ink) / calc(0.28 * var(--kit-ink-k)));
   stroke-width: 1;
 }
 .pc-fill-near {
-  fill: rgba(255, 255, 255, 0.03);
-  stroke: rgba(255, 255, 255, 0.34);
+  fill: rgb(var(--kit-ink) / calc(0.03 * var(--kit-ink-k)));
+  stroke: rgb(var(--kit-ink) / calc(0.34 * var(--kit-ink-k)));
 }
 .pc-pl {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.55);
+  stroke: rgb(var(--kit-ink) / calc(0.55 * var(--kit-ink-k)));
   stroke-width: 1.1;
   stroke-dasharray: 16 4 3 4;
 }
 .pc-dash {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.32);
+  stroke: rgb(var(--kit-ink) / calc(0.32 * var(--kit-ink-k)));
   stroke-width: 1;
   stroke-dasharray: 5 4;
 }
 .pc-dim path {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.42);
+  stroke: rgb(var(--kit-ink) / calc(0.42 * var(--kit-ink-k)));
   stroke-width: 0.8;
 }
 .pc-dim text {
-  fill: rgba(255, 255, 255, 0.62);
+  fill: rgb(var(--kit-ink) / calc(0.62 * var(--kit-ink-k)));
   font-size: 8.5px;
   letter-spacing: 0.03em;
 }
 .pc-thin {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.4);
+  stroke: rgb(var(--kit-ink) / calc(0.4 * var(--kit-ink-k)));
   stroke-width: 0.8;
 }
 .pc-solid {
-  fill: rgba(255, 255, 255, 0.62);
+  fill: rgb(var(--kit-ink) / calc(0.62 * var(--kit-ink-k)));
   stroke: none;
 }
 .pc-tree path {
-  fill: rgba(255, 255, 255, 0.04);
-  stroke: rgba(255, 255, 255, 0.46);
+  fill: rgb(var(--kit-ink) / calc(0.04 * var(--kit-ink-k)));
+  stroke: rgb(var(--kit-ink) / calc(0.46 * var(--kit-ink-k)));
   stroke-width: 0.9;
 }
 .pc-tree circle {
-  fill: rgba(255, 255, 255, 0.5);
+  fill: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
 }
 .pc-tree[data-gone] path {
   fill: none;
   stroke-dasharray: 3 2.5;
 }
 .pc-tree .pc-cross {
-  stroke: rgba(255, 255, 255, 0.72);
+  stroke: rgb(var(--kit-ink) / calc(0.72 * var(--kit-ink-k)));
   stroke-width: 1.2;
   stroke-dasharray: none;
 }
 .pc-wall-in {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.62);
+  stroke: rgb(var(--kit-ink) / calc(0.62 * var(--kit-ink-k)));
   stroke-width: 1.3;
 }
 .pc-gap {
-  stroke: #232323;
+  stroke: color-mix(in srgb, #232323, rgba(0, 0, 0, 0.05) calc(var(--kit-flip) * 100%));
   stroke-width: 3.4;
 }
 .pc-glass {
-  stroke: rgba(255, 255, 255, 0.2);
+  stroke: rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k)));
   stroke-width: 4;
 }
 .pc-opening {
-  fill: rgba(255, 255, 255, 0.05);
-  stroke: rgba(255, 255, 255, 0.5);
+  fill: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
+  stroke: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   stroke-width: 0.9;
 }
 .pc-ground {
-  stroke: rgba(255, 255, 255, 0.85);
+  stroke: rgb(var(--kit-ink) / calc(0.85 * var(--kit-ink-k)));
   stroke-width: 2.2;
 }
 .pc-limit {
-  stroke: rgba(255, 255, 255, 0.5);
+  stroke: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   stroke-width: 1;
   stroke-dasharray: 10 5;
 }
 .pc-bar-dark {
-  fill: rgba(255, 255, 255, 0.6);
+  fill: rgb(var(--kit-ink) / calc(0.6 * var(--kit-ink-k)));
 }
 .pc-bar-light {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.6);
+  stroke: rgb(var(--kit-ink) / calc(0.6 * var(--kit-ink-k)));
   stroke-width: 0.8;
 }
 
@@ -722,7 +730,7 @@
   pointer-events: none;
 }
 .pc-spot {
-  --pc-tone: rgba(255, 255, 255, 0.78);
+  --pc-tone: rgb(var(--kit-ink) / calc(0.78 * var(--kit-ink-k)));
   --pc-dim: 0.5;
   position: absolute;
   border-radius: calc(10px / var(--pc-s));
@@ -757,12 +765,12 @@
   --pc-tone: var(--pc-amber);
 }
 .pc-spot[data-tone='na'] {
-  --pc-tone: rgba(214, 214, 214, 0.5);
+  --pc-tone: rgb(var(--kit-mist) / calc(0.5 * var(--kit-ink-k)));
 }
 
 /* A pin for a flagged rule, at the corner of its place. Same mark as in the list, so the two read as one. */
 .pc-pin {
-  --pc-tone: rgba(255, 255, 255, 0.82);
+  --pc-tone: rgb(var(--kit-ink) / calc(0.82 * var(--kit-ink-k)));
   position: absolute;
   display: grid;
   place-items: center;
@@ -772,11 +780,11 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #121212;
+  background: var(--kit-page);
   box-shadow:
     inset 0 0 0 1.5px color-mix(in srgb, var(--pc-tone) 55%, transparent),
-    0 0 0 3px rgba(18, 18, 18, 0.55),
-    0 6px 14px -4px rgba(0, 0, 0, 0.7);
+    0 0 0 3px color-mix(in srgb, rgba(18, 18, 18, 0.55), rgba(237, 237, 237, 0.632) calc(var(--kit-flip) * 100%)),
+    0 6px 14px -4px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
   color: var(--pc-tone);
   cursor: pointer;
   transform: scale(calc(1 / var(--pc-s)));
@@ -811,7 +819,7 @@
 .pc-pin[data-verdict='na'] {
   --pc-tone: var(--pc-soft);
   /* The grey mark is see-through, so a fill of it would sink into the page: it fills with a solid light grey. */
-  --pc-pin-fill: #cfcfcf;
+  --pc-pin-fill: color-mix(in srgb, #cfcfcf, #303030 calc(var(--kit-flip) * 100%));
 }
 /* Under the pointer, or with the keyboard on it, the pin fills with its colour and the mark turns dark on it. */
 @media (hover: hover) {
@@ -819,20 +827,20 @@
     background-color: var(--pc-pin-fill, var(--pc-tone));
     box-shadow:
       inset 0 0 0 1.5px var(--pc-pin-fill, var(--pc-tone)),
-      0 0 0 3px rgba(18, 18, 18, 0.55),
-      0 6px 14px -4px rgba(0, 0, 0, 0.7);
-    color: #121212;
+      0 0 0 3px color-mix(in srgb, rgba(18, 18, 18, 0.55), rgba(237, 237, 237, 0.632) calc(var(--kit-flip) * 100%)),
+      0 6px 14px -4px rgb(var(--kit-shade) / calc(0.7 * var(--kit-shade-k)));
+    color: var(--kit-on-main);
   }
 }
 .pc-pin:focus-visible {
   background-color: var(--pc-pin-fill, var(--pc-tone));
-  color: #121212;
+  color: var(--kit-on-main);
 }
 .pc-pin:active {
   scale: 0.92;
 }
 .pc-pin:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 /* The rule's name over the pin, as the bar's keys name themselves. */
@@ -845,10 +853,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--pc-text);
   font-family: inherit;
   font-size: 12px;
@@ -915,14 +921,14 @@
   animation: pc-fade 360ms ease 320ms both;
 }
 .pc-measure-label {
-  --pc-tone: rgba(255, 255, 255, 0.82);
+  --pc-tone: rgb(var(--kit-ink) / calc(0.82 * var(--kit-ink-k)));
   position: absolute;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
+  background: var(--kit-float);
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--pc-tone) 45%, transparent),
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+    0 10px 22px -8px rgb(var(--kit-shade) / calc(0.9 * var(--kit-shade-k)));
   color: var(--pc-tone);
   font-size: 12px;
   font-weight: 500;
@@ -949,10 +955,10 @@
   height: 36px;
   padding: 0 3px;
   border-radius: 12px;
-  background: #1c1c1c;
+  background: color-mix(in srgb, #1c1c1c, #e3e3e3 calc(var(--kit-flip) * 100%));
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 12px 26px -12px rgba(0, 0, 0, 0.9);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k))),
+    0 12px 26px -12px rgb(var(--kit-shade) / calc(0.9 * var(--kit-shade-k)));
   transform: translateX(-50%);
   transition: --kit-tip-wait 0s 300ms;
 }
@@ -986,7 +992,7 @@
   width: 1px;
   height: 16px;
   margin: 0 3px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
 }
 .pc-step {
   position: relative;
@@ -1014,7 +1020,7 @@
 }
 @media (hover: hover) {
   .pc-step:hover {
-    background: rgba(255, 255, 255, 0.07);
+    background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
     color: var(--pc-text);
   }
 }
@@ -1022,7 +1028,7 @@
   transform: var(--kit-press-icon);
 }
 .pc-step:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 1px;
 }
 

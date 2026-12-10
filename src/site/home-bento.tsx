@@ -61,29 +61,29 @@ export function Material({ id }: { id: string }) {
   return (
     <defs>
       <linearGradient id={`${id}-face`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#272727" />
-        <stop offset="0.5" stopColor="#1c1c1c" />
-        <stop offset="1" stopColor="#141414" />
+        <stop offset="0" style={{ stopColor: 'var(--art-face-1)' }} />
+        <stop offset="0.5" style={{ stopColor: 'var(--art-face-2)' }} />
+        <stop offset="1" style={{ stopColor: 'var(--art-face-3)' }} />
       </linearGradient>
       <linearGradient id={`${id}-edge`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#fff" stopOpacity="0.16" />
-        <stop offset="0.45" stopColor="#fff" stopOpacity="0.07" />
-        <stop offset="1" stopColor="#fff" stopOpacity="0.02" />
+        <stop offset="0" style={{ stopColor: 'var(--art-edge-1)' }} />
+        <stop offset="0.45" style={{ stopColor: 'var(--art-edge-2)' }} />
+        <stop offset="1" style={{ stopColor: 'var(--art-edge-3)' }} />
       </linearGradient>
       <linearGradient id={`${id}-sunk`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#0f0f0f" />
-        <stop offset="1" stopColor="#1a1a1a" />
+        <stop offset="0" style={{ stopColor: 'var(--art-sunk-1)' }} />
+        <stop offset="1" style={{ stopColor: 'var(--art-sunk-2)' }} />
       </linearGradient>
       <linearGradient id={`${id}-lip`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#000" stopOpacity="0.6" />
-        <stop offset="0.55" stopColor="#fff" stopOpacity="0.03" />
-        <stop offset="1" stopColor="#fff" stopOpacity="0.08" />
+        <stop offset="0" style={{ stopColor: 'var(--art-lip-1)' }} />
+        <stop offset="0.55" style={{ stopColor: 'var(--art-lip-2)' }} />
+        <stop offset="1" style={{ stopColor: 'var(--art-lip-3)' }} />
       </linearGradient>
       <filter id={`${id}-lift`} x="-40%" y="-40%" width="180%" height="200%" colorInterpolationFilters="sRGB">
-        <feDropShadow dx="0" dy="14" stdDeviation="16" floodColor="#000" floodOpacity="0.55" />
+        <feDropShadow dx="0" dy="14" stdDeviation="16" style={{ floodColor: 'var(--art-lift)' }} />
       </filter>
       <filter id={`${id}-cap`} x="-40%" y="-40%" width="180%" height="220%" colorInterpolationFilters="sRGB">
-        <feDropShadow dx="0" dy="5" stdDeviation="6" floodColor="#000" floodOpacity="0.6" />
+        <feDropShadow dx="0" dy="5" stdDeviation="6" style={{ floodColor: 'var(--art-cap)' }} />
       </filter>
     </defs>
   );
@@ -133,7 +133,7 @@ function FairKeys() {
               cx={x}
               cy={TRACK_Y + row * 14}
               r={side ? 1.4 : 2}
-              fill="#fff"
+              fill="currentColor"
               fillOpacity={lit ? (side ? 0.22 : 0.62) : side ? 0.05 : 0.1}
               style={delay(passAt(x, was, head, side ? 1 : 0))}
             />
@@ -147,7 +147,7 @@ function FairKeys() {
         y1={TRACK_Y + 30}
         x2={GATE}
         y2={KEY_Y - 12}
-        stroke={waits ? AMBER : '#fff'}
+        stroke={waits ? AMBER : 'currentColor'}
         strokeOpacity={waits ? 0.7 : 0.12}
         strokeWidth={1.5}
         strokeDasharray="2 6"
@@ -163,7 +163,7 @@ function FairKeys() {
             cx={0}
             cy={TRACK_Y}
             r={7}
-            fill={waits ? AMBER : '#fff'}
+            fill={waits ? AMBER : 'currentColor'}
             fillOpacity={waits ? 1 : 0.94}
           />
         </g>
@@ -191,7 +191,7 @@ function FairKeys() {
                 height={KEY_TALL - 1}
                 rx={17.5}
                 fill="none"
-                stroke={down ? '#fff' : `url(#${id}-edge)`}
+                stroke={down ? 'currentColor' : `url(#${id}-edge)`}
                 strokeOpacity={down ? 0.3 : 1}
               />
               <text
@@ -214,7 +214,7 @@ function FairKeys() {
                   y1={RULER_Y}
                   x2={key.x + step}
                   y2={RULER_Y + (end ? 22 : 12)}
-                  stroke="#fff"
+                  stroke="currentColor"
                   strokeWidth={2}
                   strokeLinecap="round"
                   strokeOpacity={end ? 0.84 : 0.24}
@@ -228,7 +228,7 @@ function FairKeys() {
                   cx={key.x + step}
                   cy={RULER_Y + 40 + row * 14}
                   r={round(1.8 - row * 0.2)}
-                  fill="#fff"
+                  fill="currentColor"
                   fillOpacity={round(0.3 * (1 - row / 6) ** 1.6)}
                 />
               )),
@@ -279,7 +279,7 @@ function CodeOrPrompt() {
           y1={90}
           x2={x}
           y2={index % 10 === 0 ? 112 : 102}
-          stroke="#fff"
+          stroke="currentColor"
           strokeWidth={2}
           strokeLinecap="round"
           strokeOpacity={x <= cap ? 0.84 : 0.12}
@@ -290,9 +290,18 @@ function CodeOrPrompt() {
         <rect x={-34} y={42} width={68} height={34} rx={10} fill={`url(#${id}-face)`} filter={`url(#${id}-cap)`} />
         <rect x={-33.5} y={42.5} width={67} height={33} rx={9.5} fill="none" stroke={`url(#${id}-edge)`} />
         {[-14, -9, 9, 14].map((x) => (
-          <line key={x} x1={x} y1={50} x2={x} y2={68} stroke="#fff" strokeOpacity={0.08} />
+          <line key={x} x1={x} y1={50} x2={x} y2={68} stroke="currentColor" strokeOpacity={0.08} />
         ))}
-        <line x1={0} y1={50} x2={0} y2={68} stroke="#fff" strokeOpacity={0.94} strokeWidth={3} strokeLinecap="round" />
+        <line
+          x1={0}
+          y1={50}
+          x2={0}
+          y2={68}
+          stroke="currentColor"
+          strokeOpacity={0.94}
+          strokeWidth={3}
+          strokeLinecap="round"
+        />
       </g>
     </svg>
   );
@@ -331,7 +340,7 @@ function StateTimeline() {
             cx={x}
             cy={round(108 - step * GRID)}
             r={2}
-            fill="#fff"
+            fill="currentColor"
             fillOpacity={round(x <= head + 0.01 ? 0.62 - step * 0.045 : 0.1)}
             style={delay(passAt(x, was, head, 1))}
           />
@@ -345,7 +354,7 @@ function StateTimeline() {
           y1={124}
           x2={x}
           y2={STATES.some((state) => state.column === index) ? 144 : 134}
-          stroke="#fff"
+          stroke="currentColor"
           strokeWidth={2}
           strokeLinecap="round"
           strokeOpacity={x <= head + 0.01 ? 0.84 : 0.12}
@@ -365,10 +374,19 @@ function StateTimeline() {
         </text>
       ))}
       <g className="hb-slide" style={{ transform: `translateX(${head}px)` }}>
-        <line x1={0} y1={30} x2={0} y2={138} stroke="#fff" strokeOpacity={0.5} strokeWidth={1.5} />
+        <line x1={0} y1={30} x2={0} y2={138} stroke="currentColor" strokeOpacity={0.5} strokeWidth={1.5} />
         <rect x={-13} y={6} width={26} height={26} rx={8} fill={`url(#${id}-face)`} filter={`url(#${id}-cap)`} />
         <rect x={-12.5} y={6.5} width={25} height={25} rx={7.5} fill="none" stroke={`url(#${id}-edge)`} />
-        <line x1={0} y1={13} x2={0} y2={25} stroke="#fff" strokeOpacity={0.94} strokeWidth={3} strokeLinecap="round" />
+        <line
+          x1={0}
+          y1={13}
+          x2={0}
+          y2={25}
+          stroke="currentColor"
+          strokeOpacity={0.94}
+          strokeWidth={3}
+          strokeLinecap="round"
+        />
       </g>
     </svg>
   );
@@ -393,7 +411,7 @@ function Card({
 }) {
   return (
     <article
-      className={`flex flex-col overflow-hidden rounded-[28px] bg-stage shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)] ${big ? 'lg:row-span-2' : ''}`}
+      className={`flex flex-col overflow-hidden rounded-[28px] bg-stage shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.04)] ${big ? 'lg:row-span-2' : ''}`}
     >
       <div className="px-7 pt-8 sm:px-9 sm:pt-10">
         <h3 className="text-[22px] font-medium leading-[1.2] tracking-[-0.02em] text-ink sm:text-[24px]">{title}</h3>

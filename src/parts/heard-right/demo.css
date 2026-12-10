@@ -9,7 +9,7 @@
 /* The agent's own lines, which the app draws: one between the bubble and the key, one under the key once it acted. */
 .hrd-say {
   margin: 0;
-  color: #f2f2f2;
+  color: var(--kit-text);
   font-size: 15px;
   line-height: 24px;
   text-align: left;

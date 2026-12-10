@@ -1,11 +1,11 @@
 .pl {
-  --pl-surface: #1b1b1b;
-  --pl-text: #f2f2f2;
-  --pl-soft: rgba(214, 214, 214, 0.62);
-  --pl-faint: rgba(255, 255, 255, 0.5);
-  --pl-hair: rgba(255, 255, 255, 0.07);
-  --pl-amber: #f5b544;
-  --pl-green: #6ee7a0;
+  --pl-surface: var(--kit-surface);
+  --pl-text: var(--kit-text);
+  --pl-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --pl-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --pl-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --pl-amber: var(--kit-amber);
+  --pl-green: var(--kit-green);
   /* What arrives or settles: quick off the mark, then a long soft landing. Nothing runs past its place. */
   --pl-out: var(--kit-quint);
   /* Height: the curve of a drawer. */
@@ -19,10 +19,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--pl-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--pl-text);
   font-size: 14px;
   text-align: left;
@@ -49,7 +46,7 @@
   height: 24px;
   padding: 0 9px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   color: var(--pl-text);
   font-size: 12px;
   font-weight: 500;
@@ -123,7 +120,7 @@
 }
 /* The step in progress: a soft band of light crosses its words, then rests. */
 .pl-step[data-state='running'] .pl-step-text {
-  background: linear-gradient(100deg, var(--pl-soft) 36%, #fff 50%, var(--pl-soft) 64%) 0 0 / 200% 100%;
+  background: linear-gradient(100deg, var(--pl-soft) 36%, rgb(var(--kit-ink)) 50%, var(--pl-soft) 64%) 0 0 / 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -153,7 +150,7 @@
   width: 12px;
   height: 12px;
   margin: -6px 0 0 -6px;
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border: 1.5px solid rgb(var(--kit-ink) / calc(0.2 * var(--kit-ink-k)));
   border-radius: 50%;
 }
 .pl-mark-spin {
@@ -161,7 +158,7 @@
   width: 12px;
   height: 12px;
   margin: -6px 0 0 -6px;
-  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgb(var(--kit-ink) / calc(0.18 * var(--kit-ink-k)));
   border-top-color: var(--pl-text);
   border-radius: 50%;
 }
@@ -276,7 +273,11 @@
   border: 0;
   border-radius: 12px;
   background-color: var(--kit-key);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
   box-shadow: var(--kit-shadow-key);
   color: inherit;
   font: inherit;
@@ -311,7 +312,7 @@
 /* The last way out: an outline only, in grey, so it waits behind the agent's own choices. */
 .pl-choice-quiet {
   background: none;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
 }
 .pl-choice-quiet .pl-choice-label {
   color: var(--pl-soft);
@@ -333,7 +334,7 @@
 .pl-tag {
   flex-shrink: 0;
   /* A touch brighter than the soft grey: it sits where the key's top light is. */
-  color: rgba(226, 226, 226, 0.68);
+  color: color-mix(in srgb, rgba(226, 226, 226, 0.68), rgba(29, 29, 29, 0.782) calc(var(--kit-flip) * 100%));
   font-size: 12px;
   line-height: 20px;
   white-space: nowrap;
@@ -387,7 +388,7 @@
   padding: 7px 7px 7px 14px;
   border-radius: 12px;
   background: var(--kit-sunk);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k)));
 }
 .pl-input {
   flex: 1;
@@ -399,7 +400,7 @@
   outline: 0;
   background: none;
   color: inherit;
-  caret-color: #fff;
+  caret-color: rgb(var(--kit-ink));
   font: inherit;
 }
 .pl-input::placeholder {
@@ -416,7 +417,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
   color: var(--pl-faint);
   font: inherit;
   cursor: pointer;
@@ -441,10 +442,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--pl-text);
   font-family: inherit;
   font-size: 12px;
@@ -472,12 +471,12 @@
   transform: translate(-50%, 0);
 }
 .pl-send[data-ready='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
   box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 1px 2px rgba(0, 0, 0, 0.3);
-  color: #121212;
+    inset 0 1px 0 var(--kit-main-edge),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k)));
+  color: var(--kit-on-main);
 }
 .pl-send:active {
   transform: var(--kit-press-icon);
@@ -533,21 +532,21 @@
     background-color: var(--kit-tint);
   }
   .pl-back:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--pl-text);
   }
   .pl-skip:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--pl-text);
   }
   .pl-send[data-ready='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .pl-back:focus-visible,
 .pl-skip:focus-visible,
 .pl-send:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 .pl-choice:focus-visible {

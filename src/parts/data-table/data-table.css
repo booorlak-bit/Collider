@@ -1,16 +1,16 @@
 .dt {
-  --dt-surface: #1b1b1b;
-  --dt-text: #f2f2f2;
-  --dt-soft: rgba(214, 214, 214, 0.62);
+  --dt-surface: var(--kit-surface);
+  --dt-text: var(--kit-text);
+  --dt-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
   /* Small words: header labels, counts, group names. Faint is for icons, which need only 3:1. */
-  --dt-label: rgba(255, 255, 255, 0.5);
-  --dt-faint: rgba(255, 255, 255, 0.5);
-  --dt-hair: rgba(255, 255, 255, 0.06);
-  --dt-hair-cross: rgba(255, 255, 255, 0.035);
-  --dt-amber: #f5b544;
-  --dt-green: #6ee7a0;
-  --dt-red: #ff8a7e;
-  --dt-red-light: color-mix(in srgb, var(--dt-red) 74%, #fff);
+  --dt-label: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --dt-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --dt-hair: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
+  --dt-hair-cross: rgb(var(--kit-ink) / calc(0.035 * var(--kit-ink-k)));
+  --dt-amber: var(--kit-amber);
+  --dt-green: var(--kit-green);
+  --dt-red: var(--kit-red);
+  --dt-red-light: color-mix(in srgb, var(--dt-red) 74%, rgb(var(--kit-ink)));
   --dt-out: var(--kit-quint);
   --dt-drawer: var(--kit-drawer);
   --dt-leave: var(--kit-exit);
@@ -49,11 +49,8 @@
   padding: 4px;
   overflow-x: auto;
   border-radius: 14px;
-  background: rgba(0, 0, 0, 0.18);
-  box-shadow:
-    inset 0 1px 1px rgba(0, 0, 0, 0.4),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 0 rgba(255, 255, 255, 0.025);
+  background: rgb(var(--kit-shade) / calc(0.18 * var(--kit-shade-k)));
+  box-shadow: var(--kit-shadow-track);
   scrollbar-width: none;
 }
 .dt-tabs::-webkit-scrollbar {
@@ -61,12 +58,12 @@
 }
 .dt-tabs-pill,
 .dt-tabs:not([data-ready='true']) .dt-tab[aria-selected='true'] {
-  background: linear-gradient(180deg, #343434, #2d2d2d);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.35),
-    0 2px 6px -3px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #343434, #cbcbcb calc(var(--kit-flip) * 100%)),
+    color-mix(in srgb, #2d2d2d, #d2d2d2 calc(var(--kit-flip) * 100%))
+  );
+  box-shadow: var(--kit-shadow-thumb);
 }
 .dt-tabs-pill {
   position: absolute;
@@ -110,7 +107,7 @@
 }
 @media (hover: hover) {
   .dt-tab[aria-selected='false']:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--dt-text);
   }
 }
@@ -123,7 +120,7 @@
   font-variant-numeric: tabular-nums;
 }
 .dt-tab[aria-selected='true'] .dt-tab-count {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgb(var(--kit-ink) / calc(0.72 * var(--kit-ink-k)));
 }
 .dt[data-phone='true'] .dt-tabs {
   flex: 1;
@@ -147,13 +144,13 @@
   padding: 0 12px;
   border: 0;
   border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--dt-text);
   font: inherit;
   font-size: 13px;
@@ -174,7 +171,7 @@
 }
 @media (hover: hover) {
   .dt-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
 }
 .dt-key:active {
@@ -182,48 +179,48 @@
 }
 .dt-key[data-look='quiet'] {
   padding: 0 10px;
-  background-color: rgba(255, 255, 255, 0);
+  background-color: rgb(var(--kit-ink) / calc(0 * var(--kit-ink-k)));
   background-image: none;
   box-shadow: none;
   color: var(--dt-soft);
 }
 @media (hover: hover) {
   .dt-key[data-look='quiet']:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
     color: var(--dt-text);
   }
 }
 .dt-key[data-look='quiet'][aria-expanded='true'] {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
   color: var(--dt-text);
 }
 .dt-key[data-look='quiet']:active {
   transform: var(--kit-press-chip);
 }
 .dt-key[data-look='lit'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 @media (hover: hover) {
   .dt-key[data-look='lit']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 .dt-key[data-look='red'] {
   background-color: var(--dt-red);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.28 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.06),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #2a0b07;
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.45 * var(--kit-glint-k))),
+    inset 0 -1px 0 rgb(var(--kit-shade) / calc(0.06 * var(--kit-shade-k))),
+    0 1px 2px rgb(var(--kit-shade) / calc(0.3 * var(--kit-shade-k))),
+    0 4px 10px -6px rgb(var(--kit-shade) / calc(0.5 * var(--kit-shade-k)));
+  color: color-mix(in srgb, #2a0b07, #1a0704 calc(var(--kit-flip) * 100%));
 }
 @media (hover: hover) {
   .dt-key[data-look='red']:hover {
@@ -239,7 +236,7 @@
 .dt-copy-key:focus-visible,
 .dt-close:focus-visible,
 .dt-tick:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -253,10 +250,7 @@
   overflow: hidden;
   border-radius: 16px;
   background: var(--dt-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
 }
 .dt-scroll {
   position: relative;
@@ -265,7 +259,7 @@
   overscroll-behavior: contain;
   /* A row reached by Tab never hides under the sticky header, nor under the bar while it is up. */
   scroll-padding-top: 40px;
-  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  scrollbar-color: rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k))) transparent;
   scrollbar-width: thin;
 }
 .dt-grid {
@@ -334,7 +328,7 @@
 }
 @media (hover: hover) {
   .dt-sort:hover {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
     color: var(--dt-text);
   }
 }
@@ -387,20 +381,20 @@
   border-bottom-color: transparent;
 }
 .dt-td[data-sorted] {
-  --dt-bg: color-mix(in srgb, var(--dt-cell), #fff 1.2%);
+  --dt-bg: color-mix(in srgb, var(--dt-cell), rgb(var(--kit-ink)) 1.2%);
 }
 .dt-row[data-picked] {
-  --dt-cell: color-mix(in srgb, var(--dt-surface), #fff 4.5%);
+  --dt-cell: color-mix(in srgb, var(--dt-surface), rgb(var(--kit-ink)) 4.5%);
 }
 @media (hover: hover) {
   .dt-body > .dt-row:hover {
-    --dt-cell: color-mix(in srgb, var(--dt-surface), #fff 2%);
+    --dt-cell: color-mix(in srgb, var(--dt-surface), rgb(var(--kit-ink)) 2%);
   }
   .dt-body > .dt-row[data-picked]:hover {
-    --dt-cell: color-mix(in srgb, var(--dt-surface), #fff 5.5%);
+    --dt-cell: color-mix(in srgb, var(--dt-surface), rgb(var(--kit-ink)) 5.5%);
   }
   .dt-td:not(.dt-td-tick, .dt-td-grip, .dt-td-menu, .dt-td-empty):hover {
-    --dt-bg: color-mix(in srgb, var(--dt-cell), #fff 3%);
+    --dt-bg: color-mix(in srgb, var(--dt-cell), rgb(var(--kit-ink)) 3%);
   }
 }
 .dt-td[data-end] {
@@ -480,7 +474,7 @@
 }
 .dt-title:focus-visible::before {
   border-radius: 6px;
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -3px;
 }
 .dt-title-words {
@@ -539,8 +533,8 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: color-mix(in srgb, var(--dt-tint, #fff) 13%, transparent);
-  color: color-mix(in srgb, var(--dt-tint, #fff) 60%, #fff);
+  background: color-mix(in srgb, var(--dt-tint, rgb(var(--kit-ink))) 13%, transparent);
+  color: color-mix(in srgb, var(--dt-tint, rgb(var(--kit-ink))) 60%, rgb(var(--kit-ink)));
   font-size: 13px;
   font-weight: 600;
 }
@@ -565,7 +559,7 @@
   --dt-tone: var(--dt-red);
 }
 .dt-status[data-live] {
-  background-image: linear-gradient(100deg, var(--dt-tone) 36%, #fff 50%, var(--dt-tone) 64%);
+  background-image: linear-gradient(100deg, var(--dt-tone) 36%, rgb(var(--kit-ink)) 50%, var(--dt-tone) 64%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -585,7 +579,7 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.3 * var(--kit-ink-k)));
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
@@ -601,7 +595,7 @@
 }
 @media (hover: hover) {
   .dt-tick:hover {
-    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 0 0 1.5px rgb(var(--kit-ink) / calc(0.55 * var(--kit-ink-k)));
   }
 }
 .dt-tick:active {
@@ -609,7 +603,7 @@
 }
 .dt-tick[data-state='on'],
 .dt-tick[data-state='mixed'] {
-  background: #ececec;
+  background: var(--kit-main);
   box-shadow: none;
 }
 .dt-tick[aria-disabled='true'] {
@@ -623,7 +617,7 @@
 }
 .dt-tick path {
   fill: none;
-  stroke: #121212;
+  stroke: var(--kit-on-main);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -681,12 +675,12 @@
   .dt-grip:hover,
   .dt-copy-key:hover,
   .dt-close:hover {
-    background-color: rgba(255, 255, 255, 0.07);
+    background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
     color: var(--dt-text);
   }
 }
 .dt-dots[aria-expanded='true'] {
-  background-color: rgba(255, 255, 255, 0.09);
+  background-color: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
   color: var(--dt-text);
 }
 .dt-dots:active,
@@ -706,21 +700,21 @@
   height: 16px;
 }
 .dt-grip[data-dragging] {
-  background-color: rgba(255, 255, 255, 0.09);
+  background-color: rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k)));
   color: var(--dt-text);
   cursor: grabbing;
 }
 
 /* Lifted by its grip: the row comes up off the table, a touch bigger, with a shadow under it. */
 .dt-row[data-lifted='true'] {
-  --dt-cell: #262626;
+  --dt-cell: color-mix(in srgb, #262626, #d9d9d9 calc(var(--kit-flip) * 100%));
   position: relative;
   z-index: 3;
   overflow: hidden;
   border-radius: 10px;
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 18px 36px -12px rgba(0, 0, 0, 0.75);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k))),
+    0 18px 36px -12px rgb(var(--kit-shade) / calc(0.75 * var(--kit-shade-k)));
   scale: 1.012;
   transition: scale 320ms var(--dt-spring);
 }
@@ -781,9 +775,9 @@
   border-radius: 6px;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.06) 25%,
-    rgba(255, 255, 255, 0.12) 50%,
-    rgba(255, 255, 255, 0.06) 75%
+    rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k))) 25%,
+    rgb(var(--kit-ink) / calc(0.12 * var(--kit-ink-k))) 50%,
+    rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k))) 75%
   );
   background-size: 200% 100%;
   animation: dt-bone 2.4s ease-in-out infinite;
@@ -880,11 +874,11 @@
   padding: 0 8px 0 16px;
   box-sizing: border-box;
   border-radius: 16px;
-  background: #252525;
+  background: color-mix(in srgb, #252525, #dadada calc(var(--kit-flip) * 100%));
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 16px 36px -14px rgba(0, 0, 0, 0.85);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.06 * var(--kit-glint-k))),
+    0 16px 36px -14px rgb(var(--kit-shade) / calc(0.85 * var(--kit-shade-k)));
   translate: -50% 0;
   white-space: nowrap;
 }
@@ -953,11 +947,8 @@
   min-width: 188px;
   padding: 4px;
   border-radius: 12px;
-  background: #212121;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 28px 56px -20px rgba(0, 0, 0, 0.85);
+  background: var(--kit-raised);
+  box-shadow: var(--kit-shadow-raised);
   animation: dt-menu-show 150ms var(--kit-select) both;
 }
 .dt-menu[data-open='false'] {
@@ -985,13 +976,13 @@
   outline: none;
 }
 .dt-menu-item:focus-visible {
-  background: rgba(255, 255, 255, 0.07);
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -2px;
 }
 @media (hover: hover) {
   .dt-menu-item:hover {
-    background: rgba(255, 255, 255, 0.07);
+    background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   }
 }
 .dt-menu-item[aria-disabled='true'] {
@@ -1057,7 +1048,7 @@
 .dt-dim {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 10, 0.6);
+  background: color-mix(in srgb, rgba(10, 10, 10, 0.6), rgba(245, 245, 245, 0.69) calc(var(--kit-flip) * 100%));
   animation: dt-fade-in 240ms ease both;
 }
 .dt-sheet[data-state='closed'] .dt-dim {
@@ -1071,11 +1062,11 @@
   width: min(320px, calc(100% - 64px));
   overflow: auto;
   border-radius: 14px;
-  background: #222;
+  background: color-mix(in srgb, #222, #dddddd calc(var(--kit-flip) * 100%));
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 24px 48px -16px rgba(0, 0, 0, 0.8);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
+    0 24px 48px -16px rgb(var(--kit-shade) / calc(0.8 * var(--kit-shade-k)));
   overscroll-behavior: contain;
   animation: dt-panel-in 320ms var(--dt-drawer) both;
 }
@@ -1198,8 +1189,8 @@
   border-radius: 16px;
   background: var(--dt-surface);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k))),
+    inset 0 1px 0 rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k)));
 }
 .dt-li {
   position: relative;
@@ -1241,11 +1232,11 @@
 }
 @media (hover: hover) {
   .dt-li-row:has(.dt-li-title:hover) {
-    background-color: rgba(255, 255, 255, 0.03);
+    background-color: rgb(var(--kit-ink) / calc(0.03 * var(--kit-ink-k)));
   }
 }
 .dt-li-row:has(.dt-li-title:active) {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
 }
 .dt-li-main {
   display: grid;
@@ -1284,7 +1275,7 @@
 }
 .dt-li-title:focus-visible::before {
   border-radius: 12px;
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: -3px;
 }
 .dt-li-line {
@@ -1359,10 +1350,10 @@
 .dt-li[data-lifted='true'] {
   z-index: 3;
   border-radius: 14px;
-  background: #262626;
+  background: color-mix(in srgb, #262626, #d9d9d9 calc(var(--kit-flip) * 100%));
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 18px 36px -12px rgba(0, 0, 0, 0.75);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k))),
+    0 18px 36px -12px rgb(var(--kit-shade) / calc(0.75 * var(--kit-shade-k)));
   scale: 1.02;
   transition: scale 320ms var(--dt-spring);
 }
@@ -1383,10 +1374,10 @@
   height: 40px;
   padding: 0 14px;
   border-radius: 12px;
-  background: #2a2a2a;
+  background: color-mix(in srgb, #2a2a2a, #d5d5d5 calc(var(--kit-flip) * 100%));
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 16px 36px -14px rgba(0, 0, 0, 0.85);
+    0 0 0 1px rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k))),
+    0 16px 36px -14px rgb(var(--kit-shade) / calc(0.85 * var(--kit-shade-k)));
   color: var(--dt-text);
   font-size: 13.5px;
   font-weight: 500;

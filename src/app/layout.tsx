@@ -7,6 +7,7 @@ import './globals.css';
 
 import { Shell } from '@/site/shell';
 import { SITE_BLURB, SITE_NAME, SITE_URL } from '@/site/site';
+import { THEME_BOOT } from '@/site/theme';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
@@ -25,6 +26,9 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable} ${brand.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
       <body className="font-sans">
         <Shell>{children}</Shell>
         <Analytics />

@@ -2,12 +2,12 @@
    Needs kit.css loaded once in the app for the --kit-* variables. */
 
 .mn {
-  --mn-text: #f2f2f2;
-  --mn-soft: rgba(214, 214, 214, 0.62);
-  --mn-faint: rgba(255, 255, 255, 0.5);
-  --mn-amber: #f5b544;
+  --mn-text: var(--kit-text);
+  --mn-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --mn-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --mn-amber: var(--kit-amber);
   /* The label on the open notice's 7% tint: 8.4 to 1, as words on a small fill need. */
-  --mn-lit: rgba(255, 255, 255, 0.7);
+  --mn-lit: rgb(var(--kit-ink) / calc(0.7 * var(--kit-ink-k)));
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --mn-out: var(--kit-quint);
   /* Room that opens or closes. */
@@ -98,14 +98,14 @@
     transform 160ms var(--mn-out);
 }
 .mn-notice[aria-expanded='true'] {
-  background-color: rgba(255, 255, 255, 0.07);
+  background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
 }
 .mn-notice:active {
   transform: var(--kit-press-chip);
 }
 .mn-notice:focus-visible,
 .mn-undo:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -177,13 +177,13 @@
   padding: 0 11px 0 9px;
   border: 0;
   border-radius: 9px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--mn-text);
   font: inherit;
   font-size: 13px;
@@ -204,11 +204,7 @@
 }
 .mn-undo:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 
 /* The time left to undo: a 2px line under the row that drains from the right, by transform only. */
@@ -220,7 +216,7 @@
   height: 2px;
   overflow: hidden;
   border-radius: 1px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   animation: mn-fade 320ms var(--mn-out) backwards;
 }
 .mn-left-fill {
@@ -247,10 +243,8 @@
   padding: 6px;
   box-sizing: border-box;
   border-radius: 14px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   transform-origin: left top;
   animation: mn-show 150ms var(--kit-select) both;
 }
@@ -278,14 +272,14 @@
   transition: border-color 200ms ease;
 }
 .mn-box[data-editing='true'] {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
   cursor: text;
 }
 .mn-box[data-editing='true']::before {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
 }
 .mn-box[data-editing='true']:focus-within::before {
-  border-color: rgba(255, 255, 255, 0.62);
+  border-color: rgb(var(--kit-ink) / calc(0.62 * var(--kit-ink-k)));
 }
 .mn-text,
 .mn-field {
@@ -344,13 +338,13 @@
   padding: 0 11px;
   border: 0;
   border-radius: 9px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--mn-text);
   font: inherit;
   font-size: 13px;
@@ -366,25 +360,17 @@
     transform 160ms var(--mn-out);
 }
 .mn-key[data-main='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 .mn-key:active {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .mn-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -408,7 +394,7 @@
 
 @media (hover: hover) {
   .mn-notice:hover {
-    background-color: rgba(255, 255, 255, 0.07);
+    background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
   }
   .mn-notice:hover .mn-label,
   .mn-notice:hover .mn-mark,
@@ -423,10 +409,10 @@
   }
   .mn-undo:hover,
   .mn-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: var(--kit-key-hover);
   }
   .mn-key[data-main='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
 }
 /* A finger has no hover: more room to be hit. */
@@ -494,7 +480,7 @@
   transition: none !important;
 }
 .mn[data-still='true'] .mn-box[data-editing='true']::before {
-  border-color: rgba(255, 255, 255, 0.62);
+  border-color: rgb(var(--kit-ink) / calc(0.62 * var(--kit-ink-k)));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -149,7 +149,7 @@ export function PartPage({
           role="tabpanel"
           aria-labelledby={tabId(panel, tab)}
           // On a phone the part stands on the page itself: a frame round it would only take width from it.
-          className={`relative mt-4 flex flex-col ${part.variants ? 'pt-14' : 'pt-6'} sm:rounded-[20px] sm:bg-stage sm:px-6 sm:pb-6 sm:pt-16 sm:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)]`}
+          className={`relative mt-4 flex flex-col ${part.variants ? 'pt-14' : 'pt-6'} sm:rounded-[20px] sm:bg-stage sm:px-6 sm:pb-6 sm:pt-16 sm:shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.03)]`}
           style={{ minHeight: part.stage ?? 580 }}
         >
           {part.variants && (
@@ -229,7 +229,7 @@ export function PartPage({
           id={panel}
           role="tabpanel"
           aria-labelledby={tabId(panel, tab)}
-          className="relative mt-4 rounded-[20px] bg-stage shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)] has-[pre:focus-visible]:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03),0_0_0_2px_rgba(255,255,255,0.5)]"
+          className="relative mt-4 rounded-[20px] bg-stage shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.03)] has-[pre:focus-visible]:shadow-[inset_0_0_0_1px_rgb(var(--kit-ink)/0.03),0_0_0_2px_rgb(var(--kit-ink)/0.5)]"
         >
           <div className="absolute right-4 top-4">
             <CopyButton text={code} label="Copy" />

@@ -1,11 +1,11 @@
 .al {
-  --al-surface: #1b1b1b;
-  --al-text: #f2f2f2;
-  --al-soft: rgba(214, 214, 214, 0.62);
+  --al-surface: var(--kit-surface);
+  --al-text: var(--kit-text);
+  --al-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
   /* Red is kept for one thing: this needs a person now. Once someone has it, the red light goes. */
-  --al-red: #ff8a7e;
-  --al-amber: #f5b544;
-  --al-green: #6ee7a0;
+  --al-red: var(--kit-red);
+  --al-amber: var(--kit-amber);
+  --al-green: var(--kit-green);
   /* The card has two columns: one for the marks, 36px wide, and one for the words. */
   --al-marks: 36px;
   --al-gap: 12px;
@@ -25,10 +25,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--al-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--al-text);
   font-size: 14px;
   text-align: left;
@@ -88,11 +85,11 @@
 }
 /* A dark "!" on the red: 8 to 1. */
 .al-bang {
-  stroke: #141414;
+  stroke: color-mix(in srgb, #141414, rgba(0, 0, 0, 0.04) calc(var(--kit-flip) * 100%));
   stroke-width: 2.3;
 }
 .al-bang circle {
-  fill: #141414;
+  fill: color-mix(in srgb, #141414, rgba(0, 0, 0, 0.04) calc(var(--kit-flip) * 100%));
   stroke: none;
 }
 .al-tick {
@@ -287,7 +284,7 @@
   transform: rotate(-90deg);
 }
 .al-track {
-  stroke: rgba(255, 255, 255, 0.12);
+  stroke: rgb(var(--kit-ink) / calc(0.12 * var(--kit-ink-k)));
 }
 .al-arc {
   stroke: var(--al-text);
@@ -383,27 +380,23 @@
 }
 /* A lit white key: the answer the card asks for, and the way out that can be taken back. */
 .al-key-lit {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 .al-key:active {
   transform: var(--kit-press-key);
 }
 /* The key that is held: a dark raised key with red words, so it never reads as the easy one. */
 .al-hold {
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--al-red);
   touch-action: manipulation;
   user-select: none;
@@ -435,15 +428,15 @@
   position: relative;
 }
 .al-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 @media (hover: hover) {
   .al-key-lit:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
   .al-hold:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   }
 }
 

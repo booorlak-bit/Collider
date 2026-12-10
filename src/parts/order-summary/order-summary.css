@@ -2,14 +2,14 @@
    the exact total. */
 
 .os {
-  --os-surface: #1b1b1b;
-  --os-text: #f2f2f2;
-  --os-soft: rgba(214, 214, 214, 0.62);
-  --os-faint: rgba(255, 255, 255, 0.5);
-  --os-hair: rgba(255, 255, 255, 0.07);
-  --os-green: #6ee7a0;
-  --os-amber: #f5b544;
-  --os-red: #ff8a7e;
+  --os-surface: var(--kit-surface);
+  --os-text: var(--kit-text);
+  --os-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --os-faint: rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
+  --os-hair: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  --os-green: var(--kit-green);
+  --os-amber: var(--kit-amber);
+  --os-red: var(--kit-red);
   /* What arrives or settles: fast off the mark, then a long soft landing. */
   --os-out: var(--kit-quint);
   /* Room that opens or closes. */
@@ -26,10 +26,7 @@
   box-sizing: border-box;
   border-radius: 20px;
   background: var(--os-surface);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--kit-shadow-card);
   color: var(--os-text);
   font-size: 14px;
   line-height: 20px;
@@ -179,8 +176,8 @@
   padding: 0 2px;
   box-sizing: border-box;
   border-radius: 10px;
-  background-color: rgba(0, 0, 0, 0.24);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  background-color: rgb(var(--kit-shade) / calc(0.24 * var(--kit-shade-k)));
+  box-shadow: inset 0 0 0 1px rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
   transition: opacity 160ms ease;
 }
 .os-step-key {
@@ -211,7 +208,7 @@
 }
 /* At the end of the range: dimmed on purpose, and its name says why. */
 .os-step-key[aria-disabled='true'] {
-  color: rgba(255, 255, 255, 0.26);
+  color: rgb(var(--kit-ink) / calc(0.26 * var(--kit-ink-k)));
   cursor: default;
 }
 .os-step-key[aria-disabled='true']:active {
@@ -228,7 +225,7 @@
   cursor: default;
 }
 .os-qty:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 1px;
 }
 
@@ -303,7 +300,7 @@
   transform: var(--kit-press-icon);
 }
 .os-icon:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 
@@ -333,10 +330,8 @@
   z-index: 5;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #0c0c0c;
-  box-shadow:
-    0 0 0 1px #3a3a3a,
-    0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  background: var(--kit-float);
+  box-shadow: var(--kit-shadow-float);
   color: var(--os-text);
   font-family: inherit;
   font-size: 12px;
@@ -367,7 +362,7 @@
 @media (hover: hover) and (pointer: fine) {
   .os-step-key[aria-disabled='false']:hover,
   .os-icon:hover {
-    background-color: rgba(255, 255, 255, 0.07);
+    background-color: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
     color: var(--os-text);
   }
   .os-tip:hover::after {
@@ -551,13 +546,13 @@
   padding: 0 12px;
   border: 0;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 3px 8px -4px rgba(0, 0, 0, 0.4);
+  background-color: var(--kit-key);
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--kit-glint) / calc(0.04 * var(--kit-glint-k))),
+    rgb(var(--kit-glint) / calc(0 * var(--kit-glint-k)))
+  );
+  box-shadow: var(--kit-shadow-key);
   color: var(--os-text);
   font: inherit;
   font-weight: 500;
@@ -593,14 +588,10 @@
 }
 /* The one main action: a white key. While the card is charged it says so, and stays white: it is not switched off. */
 .os-key[data-main='true'] {
-  background-color: #ececec;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 4px 10px -6px rgba(0, 0, 0, 0.5);
-  color: #121212;
+  background-color: var(--kit-main);
+  background-image: var(--kit-sheen-main);
+  box-shadow: var(--kit-shadow-main);
+  color: var(--kit-on-main);
 }
 .os-key[aria-busy='true'] {
   cursor: default;
@@ -610,25 +601,21 @@
 }
 .os-key:active:not([aria-busy='true']) {
   transform: var(--kit-press-key);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--kit-shadow-key-down);
 }
 .os-key:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid rgb(var(--kit-ink) / calc(0.5 * var(--kit-ink-k)));
   outline-offset: 2px;
 }
 @media (hover: hover) {
   .os-key:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgb(var(--kit-ink) / calc(0.13 * var(--kit-ink-k)));
   }
   .os-key[data-main='true']:hover {
-    background-color: #d2d2d2;
+    background-color: var(--kit-main-hover);
   }
   .os-key[data-main='true'][aria-busy='true']:hover {
-    background-color: #ececec;
+    background-color: var(--kit-main);
   }
 }
 
