@@ -11,8 +11,11 @@ export const THEME_EVENT = 'collider-theme';
 
 export type Theme = 'dark' | 'light';
 
-/** Set on <html> before the first paint, so a light visitor never sees a dark flash. Dark is the default. */
-export const THEME_BOOT = `try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('${THEME_KEY}');if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}`;
+/**
+ * Set on <html> before the first paint, so a light visitor never sees a dark flash. Dark is the default. A ?theme= in
+ * the address is kept, so the next page opens in it too.
+ */
+export const THEME_BOOT = `try{var q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')localStorage.setItem('${THEME_KEY}',q);var t=q||localStorage.getItem('${THEME_KEY}');if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}`;
 
 export function currentTheme(): Theme {
   return typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
