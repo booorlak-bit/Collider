@@ -38,7 +38,7 @@ export function RefundNotice() {
 
 const EXPECTS = [
   'React 19. The parts rely on what it added, and break on React 18.',
-  'A dark page. The parts are drawn for a dark background.',
+  'A dark page, or data-theme="light" on <html> for the light theme.',
   'The usual CSS reset: border-box sizing, no default margins, and buttons that take the page’s font. Tailwind’s preflight gives it, and so does any modern reset.',
   'Your font. A part uses the font of the page it is on.',
 ];
