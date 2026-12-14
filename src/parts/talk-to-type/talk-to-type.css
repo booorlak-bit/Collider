@@ -603,19 +603,19 @@
   height: 14px;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, #6f9bff, #45609e calc(var(--kit-flip) * 100%)) 0%,
-    color-mix(in srgb, #a58bff, #66569e calc(var(--kit-flip) * 100%)) 8.33%,
-    color-mix(in srgb, #ff8fc8, #9e597c calc(var(--kit-flip) * 100%)) 16.67%,
-    color-mix(in srgb, #ffb47a, #9e704c calc(var(--kit-flip) * 100%)) 25%,
-    color-mix(in srgb, #ff8fc8, #9e597c calc(var(--kit-flip) * 100%)) 33.33%,
-    color-mix(in srgb, #a58bff, #66569e calc(var(--kit-flip) * 100%)) 41.67%,
-    color-mix(in srgb, #6f9bff, #45609e calc(var(--kit-flip) * 100%)) 50%,
-    color-mix(in srgb, #a58bff, #66569e calc(var(--kit-flip) * 100%)) 58.33%,
-    color-mix(in srgb, #ff8fc8, #9e597c calc(var(--kit-flip) * 100%)) 66.67%,
-    color-mix(in srgb, #ffb47a, #9e704c calc(var(--kit-flip) * 100%)) 75%,
-    color-mix(in srgb, #ff8fc8, #9e597c calc(var(--kit-flip) * 100%)) 83.33%,
-    color-mix(in srgb, #a58bff, #66569e calc(var(--kit-flip) * 100%)) 91.67%,
-    color-mix(in srgb, #6f9bff, #45609e calc(var(--kit-flip) * 100%)) 100%
+    color-mix(in srgb, #6f9bff, #4d86ff calc(var(--kit-flip) * 100%)) 0%,
+    color-mix(in srgb, #a58bff, #9470ff calc(var(--kit-flip) * 100%)) 8.33%,
+    color-mix(in srgb, #ff8fc8, #f45fae calc(var(--kit-flip) * 100%)) 16.67%,
+    color-mix(in srgb, #ffb47a, #ff9447 calc(var(--kit-flip) * 100%)) 25%,
+    color-mix(in srgb, #ff8fc8, #f45fae calc(var(--kit-flip) * 100%)) 33.33%,
+    color-mix(in srgb, #a58bff, #9470ff calc(var(--kit-flip) * 100%)) 41.67%,
+    color-mix(in srgb, #6f9bff, #4d86ff calc(var(--kit-flip) * 100%)) 50%,
+    color-mix(in srgb, #a58bff, #9470ff calc(var(--kit-flip) * 100%)) 58.33%,
+    color-mix(in srgb, #ff8fc8, #f45fae calc(var(--kit-flip) * 100%)) 66.67%,
+    color-mix(in srgb, #ffb47a, #ff9447 calc(var(--kit-flip) * 100%)) 75%,
+    color-mix(in srgb, #ff8fc8, #f45fae calc(var(--kit-flip) * 100%)) 83.33%,
+    color-mix(in srgb, #a58bff, #9470ff calc(var(--kit-flip) * 100%)) 91.67%,
+    color-mix(in srgb, #6f9bff, #4d86ff calc(var(--kit-flip) * 100%)) 100%
   );
   mix-blend-mode: darken;
   animation: tt-drift 64s linear infinite paused;
