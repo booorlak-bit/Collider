@@ -9,10 +9,10 @@
   /* What leaves is short and starts at once. */
   --tt-leave: var(--kit-exit);
   /* The round keys' own greys. */
-  --tt-key: color-mix(in srgb, #2e2e2e, #d1d1d1 calc(var(--kit-flip) * 100%));
-  --tt-key-hover: color-mix(in srgb, #373737, #c8c8c8 calc(var(--kit-flip) * 100%));
-  --tt-key-lit: color-mix(in srgb, #3a3a3a, #c5c5c5 calc(var(--kit-flip) * 100%));
-  --tt-key-lit-hover: color-mix(in srgb, #444444, #bbbbbb calc(var(--kit-flip) * 100%));
+  --tt-key: color-mix(in srgb, #2e2e2e, #eeeeee calc(var(--kit-flip) * 100%));
+  --tt-key-hover: color-mix(in srgb, #373737, #e6e6e6 calc(var(--kit-flip) * 100%));
+  --tt-key-lit: color-mix(in srgb, #3a3a3a, #e0e0e0 calc(var(--kit-flip) * 100%));
+  --tt-key-lit-hover: color-mix(in srgb, #444444, #d6d6d6 calc(var(--kit-flip) * 100%));
 
   width: 100%;
   max-width: 456px;
@@ -28,7 +28,7 @@
   position: relative;
   padding: 14px 12px 10px;
   border-radius: 22px;
-  background-color: color-mix(in srgb, #1c1c1c, #e3e3e3 calc(var(--kit-flip) * 100%));
+  background-color: color-mix(in srgb, #1c1c1c, #ffffff calc(var(--kit-flip) * 100%));
   background-image: linear-gradient(
     180deg,
     rgb(var(--kit-glint) / calc(0.025 * var(--kit-glint-k))),
@@ -111,7 +111,7 @@
 }
 /* A word picked to fix: white on the kit's picked grey, 7.2 to 1. */
 .tt-input::selection {
-  background: color-mix(in srgb, #575757, #a8a8a8 calc(var(--kit-flip) * 100%));
+  background: color-mix(in srgb, #575757, #d2d2d2 calc(var(--kit-flip) * 100%));
   color: rgb(var(--kit-ink));
 }
 
@@ -419,7 +419,7 @@
   height: 34px;
   overflow: hidden;
   border-radius: 12px;
-  background: color-mix(in srgb, #262626, #d9d9d9 calc(var(--kit-flip) * 100%));
+  background: color-mix(in srgb, #262626, #ffffff calc(var(--kit-flip) * 100%));
   box-shadow:
     0 0 0 1px rgb(var(--kit-ink) / calc(0.09 * var(--kit-ink-k))),
     0 8px 16px -8px rgb(var(--kit-shade) / calc(0.8 * var(--kit-shade-k)));
@@ -513,7 +513,7 @@
 @media (hover: hover) {
   /* Under the pointer the box lifts a shade and its edge brightens, halfway to the edge it has with the keyboard in it. */
   .tt-box:hover:not(:focus-within) {
-    background-color: color-mix(in srgb, #222222, #dddddd calc(var(--kit-flip) * 100%));
+    background-color: color-mix(in srgb, #222222, #fcfcfc calc(var(--kit-flip) * 100%));
     box-shadow:
       0 0 0 1px rgb(var(--kit-ink) / calc(0.14 * var(--kit-ink-k))),
       inset 0 1px 0 rgb(var(--kit-glint) / calc(0.05 * var(--kit-glint-k))),
@@ -619,6 +619,10 @@
   );
   mix-blend-mode: darken;
   animation: tt-drift 64s linear infinite paused;
+}
+/* In light the bars are black on a white box, so the colour is laid on the other way round: it lightens them. */
+[data-theme='light'] .tt-edge-hue {
+  mix-blend-mode: lighten;
 }
 .tt-edge[data-on='true'] .tt-edge-hue {
   animation-play-state: running;
