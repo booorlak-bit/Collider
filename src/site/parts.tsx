@@ -142,6 +142,9 @@ const TeachRuleDemo = dynamic(
 const SpendLimitDemo = dynamic(
   loader('spend-limit', () => import('@/parts/spend-limit/demo').then((mod) => mod.SpendLimitDemo)),
 );
+const UsageLimitsDemo = dynamic(
+  loader('usage-limits', () => import('@/parts/usage-limits/demo').then((mod) => mod.UsageLimitsDemo)),
+);
 const MaskedDataDemo = dynamic(
   loader('masked-before-sending', () => import('@/parts/masked-data/demo').then((mod) => mod.MaskedDataDemo)),
 );
@@ -948,6 +951,19 @@ export const PARTS: Record<string, Part> = {
     ],
     autos: ['allow', 'raise', 'stop'],
     tile: { view: 'asking', auto: 'raise' },
+  },
+  'usage-limits': {
+    name: 'Usage limits',
+    Demo: UsageLimitsDemo,
+    centered: true,
+    states: [
+      { id: 'calm', label: 'On pace' },
+      { id: 'ahead', label: 'Ahead of pace' },
+      { id: 'reached', label: 'Limit reached' },
+      { id: 'credits', label: 'On credits' },
+    ],
+    autos: ['credits'],
+    tile: { view: 'calm', auto: 'credits' },
   },
   'teach-a-rule': {
     name: 'Teach it a rule',

@@ -644,6 +644,21 @@ export const PART_COPY: Record<string, PartCopy> = {
       'Takes money as numbers and writes it through one function, so your app sets the currency and the format.',
     ],
   },
+  'usage-limits': {
+    blurb:
+      'How much of a plan’s weekly limit is used, against how much of the week has gone. One mark on the meter is now, so use that runs ahead of the week shows before any number does.',
+    useWhen:
+      'People pay for a plan with limits on use: messages, agent runs, a heavier model. They need to know before the limit runs out, not when the next request is refused.',
+    does: [
+      'Shows the weekly limit as one meter with a mark for now, “day 5 of 7”. That mark is the pace line: a fill past it runs out before the reset.',
+      'Works out the tone from the numbers: on pace, ahead of pace in amber, limit reached.',
+      'Says in one line what the pace means: “about 48% by the reset”, or “runs out in about 2 days, before it resets”.',
+      'Branches the use under the meter by where it went: agents, chats.',
+      'Gives a model with a cap of its own its own meter, against the same now. Reached, it says that other models still work.',
+      'Extra credits are a switch. On, the monthly cap opens under it with what credits have spent of it.',
+      'Takes money as numbers and writes it through one function, so your app sets the currency and the format.',
+    ],
+  },
   'teach-a-rule': {
     blurb:
       'You corrected the agent once. The card shows the change, the rule it takes from it and how far that rule would reach, so one fix becomes a rule only when you say so.',

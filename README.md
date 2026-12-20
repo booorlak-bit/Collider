@@ -14,7 +14,7 @@ Free parts for AI agent products. Small, finished pieces for the moments an agen
   <img src=".github/readme/board-shelves.webp" width="100%" alt="Eight shelves of parts, each a tile with its own drawing: Chat, Voice, Working, Answers, Results, Checks, Workflows and Control, under the heading Browse by moment">
 </a>
 
-74 parts on nine shelves, free and MIT licensed:
+75 parts on nine shelves, free and MIT licensed:
 
 - **Chat**: prompt box, agent picker, suggestion chips, clarifying question, streamed answer, answer actions, edit and resend, failed answer, commands and mentions, reply to a line, memory notice, side panel.
 - **Voice**: talk to type, heard it right, voice session, read back before acting, listen in and take over, after the call.

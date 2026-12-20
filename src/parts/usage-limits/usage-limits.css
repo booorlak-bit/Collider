@@ -1,0 +1,324 @@
+.ul {
+  --ul-surface: var(--kit-surface);
+  --ul-text: var(--kit-text);
+  --ul-soft: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  --ul-amber: var(--kit-amber);
+  /* What arrives or settles: fast off the mark, then a long soft landing. */
+  --ul-out: var(--kit-quint);
+  /* Room that opens or closes. */
+  --ul-drawer: var(--kit-drawer);
+
+  width: 100%;
+  max-width: 440px;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 20px;
+  background: var(--ul-surface);
+  box-shadow: var(--kit-shadow-card);
+  color: var(--ul-text);
+  font-size: 14px;
+  text-align: left;
+  container-type: inline-size;
+  animation: ul-in 460ms var(--ul-out) backwards;
+}
+
+.ul-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ul-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 24px;
+}
+.ul-detail,
+.ul-sub {
+  color: var(--ul-soft);
+  font-size: 13px;
+  line-height: 18px;
+}
+.ul-detail {
+  margin-top: 2px;
+}
+.ul-pill {
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 8px;
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  color: var(--ul-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+/* Amber: the limit runs out first, or has, and the person is the one to decide what happens next. */
+.ul-pill:is([data-tone='ahead'], [data-tone='out']) {
+  background: color-mix(in srgb, var(--ul-amber) 13%, transparent);
+  color: var(--ul-amber);
+}
+
+/* A limit: its name, when it resets, how much is used, and the meter ---------------------------------------- */
+
+.ul-block {
+  margin-top: 20px;
+}
+.ul-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ul-name {
+  font-weight: 500;
+  line-height: 20px;
+}
+.ul-pct {
+  flex-shrink: 0;
+  color: var(--ul-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 300ms ease;
+}
+.ul-pct[data-out='true'] {
+  color: var(--ul-amber);
+}
+
+/* The meter measures itself, so now is placed by a share of its width. */
+.ul-gauge {
+  position: relative;
+  height: 8px;
+  margin-top: 12px;
+  container-type: inline-size;
+}
+/* The weekly meter carries now's words over it. */
+.ul-gauge:has(.ul-now-label) {
+  margin-top: 34px;
+}
+.ul-gauge[data-thin='true'] {
+  height: 4px;
+  margin-top: 8px;
+}
+.ul-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
+}
+.ul-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--ul-text);
+  transform: scaleX(var(--ul-fill, 0));
+  transform-origin: left center;
+  transition:
+    transform 520ms var(--ul-out),
+    background-color 300ms ease;
+}
+.ul-gauge:is([data-tone='ahead'], [data-tone='out']) .ul-fill {
+  background: var(--ul-amber);
+}
+/* Now: a mark taller than the bar with a ring of the card round it, so it reads on the fill and on the track. */
+.ul-now {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: -1px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--ul-text);
+  box-shadow: 0 0 0 2px var(--ul-surface);
+  transform: translateX(calc(var(--ul-now, 0) * 100cqw));
+  transition: transform 520ms var(--ul-out);
+}
+/* Its words stand over it, and stop at the meter's ends rather than spill past them. */
+.ul-now-label {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  color: var(--ul-soft);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(clamp(0px, calc(var(--ul-now, 0) * 100cqw - 50%), calc(100cqw - 100%)));
+  transition: transform 520ms var(--ul-out);
+}
+
+/* What the use went to: branches off the meter, one line each. */
+.ul-tree {
+  margin: 10px 0 0;
+  padding: 0 0 0 4px;
+  list-style: none;
+}
+.ul-leaf {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.ul-branch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 14px;
+  border-bottom: 1.5px solid rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k)));
+  border-left: 1.5px solid rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k)));
+  border-bottom-left-radius: 6px;
+}
+/* Every branch but the last carries the stem on down to the next one. */
+.ul-leaf:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-left: 1.5px solid rgb(var(--kit-ink) / calc(0.16 * var(--kit-ink-k)));
+}
+.ul-leaf-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--ul-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ul-leaf-pct {
+  color: var(--ul-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The line: where the week stands ---------------------------------------------------------------------------- */
+
+.ul-line {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgb(var(--kit-ink) / calc(0.05 * var(--kit-ink-k)));
+  color: var(--ul-soft);
+  font-size: 13px;
+  line-height: 18px;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+.ul-line:is([data-tone='ahead'], [data-tone='out']) {
+  background: color-mix(in srgb, var(--ul-amber) 9%, transparent);
+  color: var(--ul-amber);
+}
+.ul-line[data-tone='credits'] {
+  color: var(--ul-text);
+}
+
+/* The model with a cap of its own sits apart from the week, under a hairline. */
+.ul-capped {
+  padding-top: 18px;
+  border-top: 1px solid rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
+}
+
+/* Credits ---------------------------------------------------------------------------------------------------- */
+
+.ul-credits {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
+}
+.ul-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--ul-drawer);
+}
+.ul-fold[data-open='true'] {
+  grid-template-rows: 1fr;
+  transition-duration: 440ms;
+}
+.ul-fold-in {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+.ul-fold[data-open='true'] > .ul-fold-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 320ms var(--ul-out) 70ms,
+    transform 440ms var(--ul-out) 70ms;
+}
+.ul-month {
+  align-items: center;
+  padding-top: 14px;
+}
+
+.ul-swap {
+  display: inline-block;
+  animation: ul-tick 320ms var(--ul-out) both;
+}
+.ul-line > .ul-swap {
+  display: block;
+}
+
+.ul-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes ul-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes ul-tick {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+/* A picture: no motion. */
+.ul[data-still='true'],
+.ul[data-still='true'] *,
+.ul[data-still='true'] *::before,
+.ul[data-still='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ul,
+  .ul *,
+  .ul *::before,
+  .ul *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}

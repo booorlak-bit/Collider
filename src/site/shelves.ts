@@ -159,6 +159,7 @@ export const SHELVES: Shelf[] = [
       { name: 'Autonomy rail', slug: 'autonomy-rail' },
       { name: 'Tool permissions', slug: 'tool-permissions' },
       { name: 'Spend limit', slug: 'spend-limit' },
+      { name: 'Usage limits', slug: 'usage-limits' },
       { name: 'Confidence threshold', slug: 'confidence-threshold' },
       { name: 'Connect a source', slug: 'connect-a-source' },
       { name: 'Take the wheel', slug: 'take-the-wheel' },

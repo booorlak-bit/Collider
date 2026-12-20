@@ -292,6 +292,10 @@
     "name": "Undo window",
     "blurb": "The agent acts on its own, tells you, and gives you ten seconds to take it back."
   },
+  "usage-limits": {
+    "name": "Usage limits",
+    "blurb": "How much of a plan’s weekly limit is used, against how much of the week has gone. One mark on the meter is now, so use that runs ahead of the week shows before any number does."
+  },
   "voice-session": {
     "name": "Voice session",
     "blurb": "A live voice call with an agent. One figure shows who is talking, one word says whether it listens, thinks or speaks, and Mute and End never leave their place."

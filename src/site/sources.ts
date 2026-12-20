@@ -168,6 +168,36 @@ Motion:
 
 Never ask after the money is spent: the stop comes before the step that would go over.`,
   },
+  'usage-limits': {
+    folder: 'usage-limits',
+    files: [
+      { label: 'React', file: 'usage-limits.tsx' },
+      { label: 'CSS', file: 'usage-limits.css' },
+    ],
+    prompt: `Build a "usage limits" card for an AI product with plans ("Collider AI", "Pro plan").
+
+People pay for a plan with limits on use: a weekly limit, a heavier model with a cap of its own, paid credits past the limit. The usual way shows a percentage and a refusal once it hits 100%. Show the use against how much of the week has gone, so running ahead of pace shows days before the limit does.
+
+- One dark card, 440px wide at most, radius 20, padding 20. Head: the product in white, 15px semibold ("Collider AI"), the plan under it in grey, 13px ("Pro plan"), and a 24px grey pill in the corner: "On pace", amber "Ahead of pace", amber "Limit reached", or "On credits".
+- 20px under the head the weekly limit: "Weekly limit" in white, 14px medium, "Resets Wednesday 2:00 AM" under it in grey, and at the right "34% used" in white, 13px medium, tabular digits.
+- Under it a meter, 8px tall, radius 4, the track white at 8%, the use a white fill from the left. Now is a white mark 2px wide that stands 4px taller than the bar at both ends, with a thin gap of card colour round it, at the share of the week that has gone (day 5 of 7 is 5/7 across). Over the mark, in grey, 12px: "Now · day 5 of 7". The words stop at the meter's ends instead of spilling past them.
+- The mark is the pace line: an even spread of the limit over the week. A fill past it will run out before the reset, so the fill turns amber and the pill says "Ahead of pace". Work this out from the numbers, never by hand.
+- Under the meter, branches: where the use went, one 28px line each ("Agents 27%", "Chats 7%") in grey, hung off a thin stem with rounded elbows.
+- Then one line, 13px, in a strip 36px tall (white at 5%, radius 12) that says what the pace means. On pace: "On pace: about 48% of the limit by the reset." Ahead: an amber strip (amber at 9%, amber words): "Ahead of pace. At this rate the limit runs out in about 2 days, before it resets." Reached: the same amber strip, "You have used the whole weekly limit. It resets Wednesday 2:00 AM." On credits: white words, "Limit reached. Extra credits keep you going until Wednesday 2:00 AM."
+- Under a hairline, a model with a cap of its own: "Deep mode", "Up to 50% of your weekly limit" in grey, its own "% used" of that cap, and its own meter with the same now. Reached, the grey line says "Reached. Other models still work." and the figure is amber.
+- Under another hairline a switch at the row's right end: "Extra credits", and in grey "When a limit is reached, keep going and pay per use." On, a row opens under it: "Monthly cap" in grey and "$6.40 of $40" at the right, over a 4px meter.
+- Money comes in as numbers and is written through one function the app can replace, so the app sets currency and format. Every other sentence can be replaced too.
+- A screen reader hears the line once on each change of tone, never on a calm one, and the switch as a switch.
+
+Motion:
+- The card rises 6px and fades in (460ms, cubic-bezier(0.23, 1, 0.32, 1)).
+- Fills and the now mark move by transform in 520ms on the same curve; the fill's colour fades in 300ms.
+- New words in the pill, the percentages and the line rise 5px and fade in (320ms).
+- The monthly cap opens on a drawer curve (cubic-bezier(0.32, 0.72, 0, 1), 440ms) and closes in 320ms after its content has faded.
+- With prefers-reduced-motion everything changes at once.
+
+Never wait for the refusal to say the limit is near: show the pace while there is still time to change it.`,
+  },
   'teach-a-rule': {
     folder: 'teach-rule',
     files: [
