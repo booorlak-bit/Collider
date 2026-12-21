@@ -6,10 +6,8 @@ import {
   ArrowLeftRight,
   ArrowRight,
   BellRing,
-  CalendarDays,
   Bot,
   CheckCheck,
-  CreditCard,
   ChevronLeft,
   Crosshair,
   FlaskConical,
@@ -46,14 +44,12 @@ import { SidePanel } from './side-panel';
 const OnboardingFlow = dynamic(() => import('@/flows/onboarding/flow').then((mod) => mod.OnboardingFlow));
 const PlanCheckFlow = dynamic(() => import('@/flows/plan-check/flow').then((mod) => mod.PlanCheckFlow));
 const HireFlow = dynamic(() => import('@/flows/hire/flow').then((mod) => mod.HireFlow));
-const UsageFlow = dynamic(() => import('@/flows/usage/flow').then((mod) => mod.UsageFlow));
 
 /** Each flow draws its own page. It gets the two ends of the strip over it: the way back, and what opens the notes. */
 const STAGES: Record<string, (ends: { lead: ReactNode; aside: ReactNode }) => ReactNode> = {
   'onboarding-that-fills-itself': (ends) => <OnboardingFlow {...ends} />,
   'plan-check-beside-the-drawing': (ends) => <PlanCheckFlow {...ends} />,
   'hire-an-agent': (ends) => <HireFlow {...ends} />,
-  'usage-before-the-limit': (ends) => <UsageFlow {...ends} />,
 };
 
 /** Why each flow is built the way it is: the notes its "About this flow" panel opens on. */
@@ -172,42 +168,6 @@ const NOTES: Record<string, ReactNode> = {
             { icon: ListChecks, slug: 'plan-that-ticks-off' },
           ]}
         />
-      </Block>
-    </>
-  ),
-  'usage-before-the-limit': (
-    <>
-      <Block title="The number it is built to move">
-        <Goal from="Ahead of pace" to="Plan or credits changed" />
-        <Watch
-          items={[
-            { icon: Timer, text: 'Weeks that end at the limit' },
-            { icon: CreditCard, text: 'Credits turned off in the first month' },
-          ]}
-        />
-      </Block>
-      <Block title="Three experiments">
-        <Tests
-          items={[
-            { icon: Gauge, name: 'Warning', a: 'At the pace line', b: 'at 80% used' },
-            { icon: CreditCard, name: 'Credits', a: 'Cap picked first', b: 'no cap' },
-            { icon: BellRing, name: 'Notice', a: 'On the page', b: 'by email' },
-          ]}
-        />
-      </Block>
-      <Block title="Why now is on the meter">
-        <Points
-          lead="34% used says nothing on its own. 34% on day two says a lot."
-          items={[
-            { icon: Gauge, text: 'One mark for now is also the pace line.' },
-            { icon: CalendarDays, text: 'Days over an even share are the only ones tinted.' },
-            { icon: BellRing, text: 'The notice names the day it runs out, not a percentage.' },
-            { icon: CreditCard, text: 'Credits never go on without a cap.' },
-          ]}
-        />
-      </Block>
-      <Block title="Built from">
-        <PartLinks items={[{ icon: Gauge, slug: 'usage-limits' }]} />
       </Block>
     </>
   ),

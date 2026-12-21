@@ -5,7 +5,6 @@ import { useState, type ReactNode } from 'react';
 import { HireFlow } from '@/flows/hire/flow';
 import { OnboardingFlow } from '@/flows/onboarding/flow';
 import { PlanCheckFlow } from '@/flows/plan-check/flow';
-import { UsageFlow } from '@/flows/usage/flow';
 import { FLOWS, flowHref } from './flows';
 import { SiteLink } from './shell';
 
@@ -17,7 +16,6 @@ const TILES: Record<string, (playing: boolean) => ReactNode> = {
   'onboarding-that-fills-itself': (playing) => <OnboardingFlow tile playing={playing} />,
   'plan-check-beside-the-drawing': (playing) => <PlanCheckFlow tile playing={playing} />,
   'hire-an-agent': (playing) => <HireFlow tile playing={playing} />,
-  'usage-before-the-limit': (playing) => <UsageFlow tile playing={playing} />,
 };
 
 /** A flow's app in its narrow layout, still or playing, for a box the size of a part's card. */

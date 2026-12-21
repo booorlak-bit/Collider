@@ -27,13 +27,6 @@ export const FLOWS: Flow[] = [
     nav: 'Hire an agent',
     blurb: 'A new agent is briefed by voice, given its limits and tried on five real requests before it starts.',
   },
-  {
-    slug: 'usage-before-the-limit',
-    name: 'Usage before the limit',
-    nav: 'Usage',
-    blurb:
-      'A plan’s usage page where running ahead of the week shows days before the limit does, and extra credits go on with a cap picked first.',
-  },
 ];
 
 export const flowHref = (slug: string) => `/flows/${slug}/`;
