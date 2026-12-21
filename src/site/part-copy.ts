@@ -659,6 +659,21 @@ export const PART_COPY: Record<string, PartCopy> = {
       'Takes money as numbers and writes it through one function, so your app sets the currency and the format.',
     ],
   },
+  'settings-modal': {
+    blurb:
+      'A settings window over the app: sections in a menu on the left, the open one on the right, a close key in the corner. Shown here on Usage, with the plan’s limits laid flat inside it.',
+    useWhen:
+      'People open settings from inside the work and want to go straight back to it: plan, usage, connectors, preferences. A separate page would take them away from the chat or the run they were in.',
+    does: [
+      'Opens over the app on a dim, so the work stays in view behind it.',
+      'Lists the sections on the left and lights the open one. The heading and the content change in place.',
+      'Takes any content per section: here Usage, the Usage limits part laid flat, with no card inside the card.',
+      'Closes on Escape, on a press on the dim and on the close key, and gives the focus back to what opened it.',
+      'Keeps Tab inside the window while it is open.',
+      'On a narrow screen it is a sheet from the foot, and the menu runs along its top.',
+      'Can fill one box instead of the whole screen, for a preview or a pane.',
+    ],
+  },
   'teach-a-rule': {
     blurb:
       'You corrected the agent once. The card shows the change, the rule it takes from it and how far that rule would reach, so one fix becomes a rule only when you say so.',

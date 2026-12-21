@@ -1,0 +1,199 @@
+/* The stage: a made-up chat app for the window to open over. */
+.sxd {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  text-align: left;
+  container-type: inline-size;
+}
+.sxd-app {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  height: 100%;
+  background: color-mix(in srgb, #151515, #eaeaea calc(var(--kit-flip) * 100%));
+  color: var(--kit-text);
+  font-size: 13.5px;
+}
+.sxd-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 10px;
+  border-right: 1px solid rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
+  background: color-mix(in srgb, #111111, #eeeeee calc(var(--kit-flip) * 100%));
+}
+.sxd-brand {
+  padding: 0 10px 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.sxd-new,
+.sxd-chat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  font: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sxd-new {
+  color: var(--kit-text);
+  font-weight: 500;
+}
+.sxd-new svg {
+  width: 16px;
+  height: 16px;
+}
+.sxd-recent {
+  padding: 14px 10px 4px;
+  color: rgb(var(--kit-ink) / calc(0.45 * var(--kit-ink-k)));
+  font-size: 12px;
+}
+.sxd-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 8px 4px 0 8px;
+}
+.sxd-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(var(--kit-ink) / calc(0.1 * var(--kit-ink-k)));
+  font-size: 11px;
+  font-weight: 600;
+}
+.sxd-me-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sxd-settings {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  cursor: pointer;
+}
+.sxd-settings svg {
+  width: 17px;
+  height: 17px;
+}
+@media (hover: hover) {
+  .sxd-settings:hover {
+    background: rgb(var(--kit-ink) / calc(0.06 * var(--kit-ink-k)));
+    color: var(--kit-text);
+  }
+}
+.sxd-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 40px 20px;
+}
+.sxd-ask {
+  align-self: flex-end;
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgb(var(--kit-ink) / calc(0.07 * var(--kit-ink-k)));
+  line-height: 20px;
+}
+.sxd-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 80%;
+}
+.sxd-answer span {
+  height: 10px;
+  border-radius: 5px;
+  background: rgb(var(--kit-ink) / calc(0.08 * var(--kit-ink-k)));
+}
+.sxd-answer span:nth-child(2) {
+  width: 86%;
+}
+.sxd-answer span:nth-child(3) {
+  width: 64%;
+}
+.sxd-composer {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--kit-surface);
+  box-shadow: var(--kit-shadow-card);
+  color: rgb(var(--kit-ink) / calc(0.45 * var(--kit-ink-k)));
+}
+
+/* The sections other than Usage: plain rows. */
+.sxd-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.sxd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sxd-row-name {
+  font-weight: 500;
+  line-height: 20px;
+}
+.sxd-row-sub {
+  color: rgb(var(--kit-mist) / calc(0.62 * var(--kit-ink-k)));
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.sxd-settings-top {
+  display: none;
+}
+
+@container (max-width: 620px) {
+  .sxd-settings-top {
+    display: grid;
+    align-self: flex-end;
+    margin: -12px -8px -8px 0;
+  }
+  .sxd-app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sxd-side {
+    display: none;
+  }
+  .sxd-main {
+    padding: 24px 20px 16px;
+  }
+}
+
+/* On a gallery card the stage is drawn wide and scaled down, so the card shows the window as a desktop does. */
+.site-fit .sxd {
+  flex-shrink: 0;
+  width: 880px;
+  max-width: none;
+}

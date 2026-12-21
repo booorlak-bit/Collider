@@ -22,6 +22,16 @@
   animation: ul-in 460ms var(--ul-out) backwards;
 }
 
+/* Flat: the same rows on whatever surface holds them, with no card, frame or way in of their own. */
+.ul[data-flat='true'] {
+  max-width: none;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  animation: none;
+}
+
 .ul-head {
   display: flex;
   align-items: center;

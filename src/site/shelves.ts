@@ -160,6 +160,7 @@ export const SHELVES: Shelf[] = [
       { name: 'Tool permissions', slug: 'tool-permissions' },
       { name: 'Spend limit', slug: 'spend-limit' },
       { name: 'Usage limits', slug: 'usage-limits' },
+      { name: 'Settings modal', slug: 'settings-modal' },
       { name: 'Confidence threshold', slug: 'confidence-threshold' },
       { name: 'Connect a source', slug: 'connect-a-source' },
       { name: 'Take the wheel', slug: 'take-the-wheel' },

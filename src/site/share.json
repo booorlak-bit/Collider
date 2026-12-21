@@ -232,6 +232,10 @@
     "name": "Scheduled task",
     "blurb": "The agent set up a task that runs on a clock and shows it before it is scheduled: when it runs next and what it can touch. Once scheduled the card folds small, those facts one press away behind a chevron, and a switch in its corner pauses it in one press."
   },
+  "settings-modal": {
+    "name": "Settings modal",
+    "blurb": "A settings window over the app: sections in a menu on the left, the open one on the right, a close key in the corner. Shown here on Usage, with the plan’s limits laid flat inside it."
+  },
   "show-the-math": {
     "name": "Show the math",
     "blurb": "A figure the agent worked out, with the working under it and what it ruled out folded away. Count a line back in and the figure rolls."

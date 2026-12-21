@@ -198,6 +198,31 @@ Motion:
 
 Never wait for the refusal to say the limit is near: show the pace while there is still time to change it.`,
   },
+  'settings-modal': {
+    folder: 'settings-modal',
+    files: [
+      { label: 'React', file: 'settings-modal.tsx' },
+      { label: 'CSS', file: 'settings-modal.css' },
+    ],
+    prompt: `Build a "settings modal" for an AI product ("Collider AI").
+
+People open settings from inside the work: a chat, a running agent. A separate settings page takes them away from it. Open a window over the app instead, with the sections in a menu and the open one beside it.
+
+- A dim over the app, black at 55%. In its middle a dark window, 760 by 560 at most, radius 20, with the card's shadow and a deeper one under it.
+- Left, a 200px menu on its own slightly darker tint with a hairline on its right: "Settings" in white, 15px semibold, then the sections as 34px rows, each a 16px icon and a 13.5px label in grey ("General", "Account", "Billing", "Usage", "Connectors"). The open one is lit: white at 7% under it and white words.
+- Right, the open section: its name as the heading, 18px semibold, a grey line under it, and a 32px close key with a thin cross in the top right corner. Under them the section's own content, scrolling on its own.
+- The Usage section holds the plan's limits laid flat, with no card inside the card: a weekly meter with a mark for now, what the use went to, a model with its own cap and an extra credits switch.
+- Escape, a press on the dim and the close key all close it. On open the focus goes to the open section in the menu; on close it goes back to the key that opened it. Tab goes round inside the window and never out onto the page under the dim. The page under it does not scroll while it is open.
+- It can fill one positioned box instead of the screen, for a preview or a pane.
+- On a narrow screen it is a sheet from the foot, 24px short of the top, and the menu runs along its top as a row that scrolls sideways.
+
+Motion:
+- The dim fades in over 200ms. The window rises 8px from 98% and fades in (320ms, cubic-bezier(0.23, 1, 0.32, 1)); on a narrow screen it slides up from the foot. It leaves in 180ms.
+- A new section's heading and content rise 4px and fade in (280ms).
+- Hover tints only on devices that hover. With prefers-reduced-motion everything changes at once.
+
+Never open settings as a page of its own when people come to them from the middle of their work.`,
+  },
   'teach-a-rule': {
     folder: 'teach-rule',
     files: [

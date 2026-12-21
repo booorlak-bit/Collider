@@ -34,6 +34,8 @@ export interface UsageLimitsProps {
   /** Paid use past a limit. `spent` and `cap` are money for the month. Leave it out when the plan has none. */
   credits?: { on: boolean; spent: number; cap: number };
   onCredits?: (on: boolean) => void;
+  /** Laid flat, with no card of its own: for a settings page or a modal that is the card already. */
+  flat?: boolean;
   /** Draws one moment with no motion, for a picture or a docs page. */
   still?: boolean;
   words?: Partial<typeof WORDS>;
@@ -90,6 +92,7 @@ export function UsageLimits({
   capped,
   credits,
   onCredits,
+  flat = false,
   still = false,
   words: ownWords,
 }: UsageLimitsProps) {
@@ -114,7 +117,7 @@ export function UsageLimits({
   const capTone = capped ? (capOut ? 'out' : toneOf(capUsed, at, days, false)) : 'calm';
 
   return (
-    <div className="ul" data-tone={tone} data-still={still}>
+    <div className="ul" data-tone={tone} data-flat={flat} data-still={still}>
       <div className="ul-head">
         <div>
           <div className="ul-title">{title}</div>
