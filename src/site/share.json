@@ -292,6 +292,9 @@
     "name": "Undo window",
     "blurb": "The agent acts on its own, tells you, and gives you ten seconds to take it back."
   },
+  "usage-before-the-limit": {
+    "name": "Usage before the limit"
+  },
   "usage-limits": {
     "name": "Usage limits",
     "blurb": "How much of a plan’s weekly limit is used, against how much of the week has gone. One mark on the meter is now, so use that runs ahead of the week shows before any number does."

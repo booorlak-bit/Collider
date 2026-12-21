@@ -74,6 +74,7 @@ const FLOW_SHOTS = {
   'onboarding-that-fills-itself': { step: 'answer', window: '.of-window' },
   'plan-check-beside-the-drawing': { step: 'review', window: '.pc-window' },
   'hire-an-agent': { step: 'limits', window: '.hi-window' },
+  'usage-before-the-limit': { step: 'ahead', window: '.us-window' },
 };
 const FLOW_VIEW = { width: 1280, height: 800 };
 

@@ -964,6 +964,8 @@ export const PARTS: Record<string, Part> = {
     ],
     autos: ['credits'],
     tile: { view: 'calm', auto: 'credits' },
+
+    flow: 'usage-before-the-limit',
   },
   'teach-a-rule': {
     name: 'Teach it a rule',
