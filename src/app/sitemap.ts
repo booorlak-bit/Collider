@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/introduction/',
     '/installation/',
     '/design-system/',
+    '/built-with/',
     ...SLUGS.map((slug) => `/${slug}/`),
     ...FLOWS.map((flow) => flowHref(flow.slug)),
   ];

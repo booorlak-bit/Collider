@@ -216,6 +216,9 @@ function Sidebar({ path }: { path: string }) {
       <GuideLink href="/design-system/" path={path}>
         Design system
       </GuideLink>
+      <GuideLink href="/built-with/" path={path}>
+        Built with Collider
+      </GuideLink>
 
       <div aria-hidden className="h-6" />
       {/* Whole stories built from the parts. */}
@@ -337,6 +340,7 @@ export function Shell({ children }: { children: ReactNode }) {
     path === '/introduction' ||
     path === '/installation' ||
     path === '/design-system' ||
+    path === '/built-with' ||
     PART_SLUGS.has(path.slice(1));
   const scrolled = useScrolled();
   // Off until first asked for, then kept, so a second open is instant.

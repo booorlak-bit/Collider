@@ -16,7 +16,7 @@ import path from 'node:path';
 import { DEVICE_SCALE, readStill } from './readability.mjs';
 
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const PAGES = ['/', '/parts/', '/about/', '/introduction/', '/installation/'];
+const PAGES = ['/', '/parts/', '/about/', '/introduction/', '/installation/', '/built-with/'];
 // Long enough for a state's first motion to start and for anything it throws to surface.
 const SETTLE_MS = 900;
 const STATE_MS = 700;

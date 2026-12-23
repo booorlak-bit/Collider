@@ -15,7 +15,15 @@ import {
 } from 'react';
 import dynamic from 'next/dynamic';
 
-import { DocIcon, PackageIcon, PersonCardIcon, PlayIcon, SearchNoneIcon, WrenchIcon } from '@/parts/kit/icons';
+import {
+  CardsIcon,
+  DocIcon,
+  PackageIcon,
+  PersonCardIcon,
+  PlayIcon,
+  SearchNoneIcon,
+  WrenchIcon,
+} from '@/parts/kit/icons';
 import { buttonLook, ClearMirror, Dialog, useClearMirror } from '@/parts/kit/ui';
 
 import { CopyButton } from './copy-button';
@@ -117,6 +125,13 @@ const PAGE_ENTRIES: Entry[] = [
     'The colours and pieces every part is built from: keys, links, chips, options, pills and switches.',
     'kit tokens colors buttons icons dialog toast fields menus',
     WrenchIcon,
+  ),
+  page(
+    'built-with',
+    'Built with Collider',
+    'Products made from the kit and parts. The first is Faces, a maker of character avatars.',
+    'showcase examples projects faces avatars characters maker',
+    CardsIcon,
   ),
   page('about', 'About', 'Who designs and builds Collider.', 'author designer', PersonCardIcon),
 ];
