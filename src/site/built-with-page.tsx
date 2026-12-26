@@ -49,9 +49,9 @@ export function BuiltWithPage() {
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
-          <KeyLink href={FACES_URL} look={{ variant: 'primary', size: 'large' }}>
+          {/* Same tab, and Faces shows a key back to this page. */}
+          <KeyLink href={`${FACES_URL}/?from=collider`} sameTab look={{ variant: 'primary', size: 'large' }}>
             Open Faces
-            <span className="sr-only"> (opens in a new tab)</span>
           </KeyLink>
           <KeyLink href="/design-system/" look={{ size: 'large' }}>
             See the kit

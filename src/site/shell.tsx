@@ -39,12 +39,20 @@ const PART_SLUGS = new Set(SHELVES.flatMap((shelf) => shelf.items.map((item) => 
 /** A link drawn as a kit key, for pages rendered on the server, which cannot call buttonLook themselves. */
 export function KeyLink({
   look,
+  sameTab,
   className,
   ...props
-}: Omit<ComponentProps<typeof Link>, 'prefetch'> & { look?: ButtonLook }) {
+}: Omit<ComponentProps<typeof Link>, 'prefetch'> & { look?: ButtonLook; sameTab?: boolean }) {
   const key = buttonLook(look, className);
   if (typeof props.href === 'string' && /^https?:/.test(props.href)) {
     const { href, children } = props;
+    if (sameTab) {
+      return (
+        <a href={href} {...key}>
+          {children}
+        </a>
+      );
+    }
     return (
       <a href={href} target="_blank" rel="noreferrer" {...key}>
         {children}
