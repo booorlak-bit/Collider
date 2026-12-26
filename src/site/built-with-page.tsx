@@ -24,7 +24,7 @@ export function BuiltWithPage() {
             src="/built-with/faces.svg"
             width={1600}
             height={720}
-            alt="Five characters from Faces on square tiles: a bunny in a wizard’s hat, a bear in headphones, a robot, a fox in a detective’s cap and a frog in a flower crown."
+            alt="Five characters from Faces on square tiles: a red kitty in a party hat, a yellow cub with a leaf, a mint bunny in a crown, a metal star with a halo and a lilac urchin in glasses and a beret."
             loading="eager"
             decoding="async"
             className="block h-auto w-full"
@@ -35,12 +35,13 @@ export function BuiltWithPage() {
       <div className="max-w-[640px]">
         <h2 className={HEADING}>Faces</h2>
         <p className={`mt-3 ${TEXT}`}>
-          A maker of little characters for avatars. You pick a form, a colour, a finish and a style, then turn the
-          character in 3D or see it drawn flat. A short code keeps it, such as <Mono>bunny.04bb9f.plush.wizard.m</Mono>,
-          for a link or a database column. A user id or a name works too: the same one always gets the same character.
+          A maker of little characters for avatars. You pick a form, a colour, a finish, the eyes and a hat, then turn
+          the character in 3D or see it drawn flat. A short code keeps it, such as{' '}
+          <Mono>cub.ffd45c.velvet.dots.leaf</Mono>, for a link or a database column. A user id or a name works too: the
+          same one always gets the same character.
         </p>
         <p className={`mt-4 ${TEXT}`}>
-          The maker runs on the kit in its dark theme. Segmented keys pick 3D or Flat and each choice, switches set the
+          The maker runs on the kit in its dark theme. Segmented keys pick 3D or Flat and each part, switches set the
           flat look, a window offers the downloads, and copy keys take the code and the link.
         </p>
         <p className={`mt-4 ${TEXT}`}>
