@@ -92,6 +92,12 @@ It also draws every state still and measures every word against the pixels under
 
 The install files in `public/r` are written by `npm run registry` from the list of parts, before every build and every start of the dev server. A new part needs nothing written by hand.
 
+## Volt, a try-out
+
+`/volt/` is a second look over the same tokens: keys on a thick lip, one lime accent, and dots for everything alive.
+It is a whole app to press, and `/volt/pieces/` takes it apart. The code is in `src/volt`, the token values in
+`src/volt/theme.css`. It is dark only and not in the registry yet.
+
 ## Licence
 
 MIT. Use it in anything, paid work included.

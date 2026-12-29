@@ -340,7 +340,9 @@ export function Shell({ children }: { children: ReactNode }) {
   // Only real addresses pick another frame: a missing page gets the library's, as its prerendered 404 has it.
   const about = path === '/about';
   // A flow is a small app of its own and takes the whole page, with its own way back.
-  const flow = FLOWS.some((item) => bare(flowHref(item.slug)) === path);
+  // So is Volt, the kit in another skin.
+  const flow =
+    path === '/volt' || path.startsWith('/volt/') || FLOWS.some((item) => bare(flowHref(item.slug)) === path);
   const library = path !== '/' && !about;
   const shelf =
     path === '/parts' ||

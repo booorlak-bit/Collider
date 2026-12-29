@@ -1,0 +1,120 @@
+/*
+  Volt: a third set of values for the Collider kit, beside dark and light. The same parts, the same calm motion and the
+  same three strengths of words, with two changes: keys and cards stand up off the page on a thick lower lip, and one
+  charged lime marks the main action and whatever is alive right now. Depth still comes from light and shade, never
+  from a glow. Put data-theme="volt" on any element; everything inside it takes these values.
+*/
+[data-theme='volt'] {
+  color-scheme: dark;
+  /* Text on the card: text 16 to 1, soft 6.2 to 1, faint 5.4 to 1. */
+  --kit-page: #09090a;
+  --kit-surface: #18181a;
+  --kit-float: #070708;
+  --kit-text: #f6f6f4;
+  --kit-soft: rgba(222, 222, 218, 0.64);
+  --kit-faint: rgba(255, 255, 255, 0.52);
+  --kit-hair: rgba(255, 255, 255, 0.075);
+  --kit-green: #6ee7a0;
+  --kit-amber: #ffb84d;
+  --kit-red: #ff8276;
+  --kit-red-words: color-mix(in srgb, var(--kit-red) 60%, #fff);
+  --kit-focus: rgba(212, 251, 63, 0.75);
+  --kit-edge: rgba(255, 255, 255, 0.38);
+
+  --kit-key: #2a2a2d;
+  --kit-key-hover: #343438;
+  --kit-chip: rgba(255, 255, 255, 0.08);
+  --kit-tint: rgba(255, 255, 255, 0.06);
+  --kit-sunk: rgba(0, 0, 0, 0.42);
+  /* The one main action: a lime key with near-black words (15 to 1). */
+  --kit-main: #cdf52f;
+  --kit-main-hover: #dafd4c;
+  --kit-on-main: #13170a;
+  --kit-main-edge: rgba(255, 255, 255, 0.7);
+  --kit-sheen-main: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0) 46%,
+    rgba(255, 255, 60, 0.24) 100%
+  );
+  --kit-on-red: #2a0b07;
+  --kit-sheen-red: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+  --kit-red-edge: rgba(255, 255, 255, 0.5);
+
+  /* Volt's own: the lime, its lip, and the dots everything alive is drawn with. */
+  --vt-lime: #d4fb3f;
+  --vt-lip-main: #75900f;
+  --vt-lip-key: #131315;
+  --vt-dot-off: rgba(255, 255, 255, 0.1);
+
+  /* Depth: light along the top edge, a solid lip under the bottom one, then the shade it throws. */
+  --kit-shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.045), 0 5px 0 #111113,
+    0 6px 0 rgba(0, 0, 0, 0.6), 0 30px 50px -30px rgba(0, 0, 0, 0.9);
+  --kit-shadow-key:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.045), 0 2.5px 0 var(--vt-lip-key),
+    0 3.5px 0 rgba(0, 0, 0, 0.55), 0 9px 14px -7px rgba(0, 0, 0, 0.75);
+  --kit-shadow-key-down:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.045), 0 0.5px 0 var(--vt-lip-key),
+    0 1.5px 0 rgba(0, 0, 0, 0.5);
+  --kit-shadow-main:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72), inset 0 -1px 0 rgba(88, 112, 0, 0.3), 0 3px 0 var(--vt-lip-main),
+    0 4px 0 rgba(0, 0, 0, 0.55), 0 12px 18px -8px rgba(0, 0, 0, 0.8);
+  --kit-shadow-main-down:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(88, 112, 0, 0.3), 0 1px 0 var(--vt-lip-main),
+    0 2px 0 rgba(0, 0, 0, 0.5);
+  --kit-shadow-chip:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.045), 0 2px 0 var(--vt-lip-key),
+    0 3px 0 rgba(0, 0, 0, 0.4);
+  --kit-shadow-sunk: inset 0 2px 4px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --kit-shadow-track:
+    inset 0 2px 3px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.045), 0 1px 0 rgba(255, 255, 255, 0.05);
+  --kit-shadow-thumb:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.045), 0 2px 0 var(--vt-lip-key),
+    0 5px 8px -4px rgba(0, 0, 0, 0.7);
+  --kit-shadow-float: 0 0 0 1px #3a3a3a, 0 10px 22px -8px rgba(0, 0, 0, 0.9);
+  --kit-raised: #202023;
+  --kit-shadow-raised:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 4px 0 #101011, 0 34px 60px -18px rgba(0, 0, 0, 0.95);
+
+  /* A key goes down into its lip instead of shrinking. */
+  --kit-press-key: translateY(2px);
+
+  --kit-flip: 0;
+  --kit-ink: 255 255 255;
+  --kit-ink-k: 1;
+  --kit-mist: 222 222 218;
+  --kit-shade: 0 0 0;
+  --kit-shade-k: 1.25;
+  --kit-glint: 255 255 255;
+  --kit-glint-k: 1.8;
+
+  --site-page: #09090a;
+  --site-stage: #0f0f11;
+  --site-well: #121214;
+  --site-ink: #ffffff;
+  --site-soft: rgba(222, 222, 218, 0.7);
+  --site-faint: #858583;
+  --site-chip: rgba(255, 255, 255, 0.075);
+  --site-chip-on: rgba(255, 255, 255, 0.14);
+  --site-hair: rgba(255, 255, 255, 0.07);
+  --site-gray-200: #272727;
+  --site-gray-400: #5c5c5c;
+  --site-gray-700: #cacaca;
+  --site-key: #252527;
+  --site-key-hover: #313134;
+  --site-key-on: #333336;
+  --site-knob-top: #38383b;
+  --site-knob-bottom: #2d2d30;
+  --site-bar: rgba(11, 11, 12, 0.86);
+}
+
+/* A switch that is on is alive, so it takes the lime. A tick is only a choice, so it stays white beside the lime key. */
+[data-theme='volt'] .kit-control-input:checked + .kit-switch {
+  --kit-green: #d4fb3f;
+}
+[data-theme='volt'] .kit-check {
+  --kit-main: #f1f1ec;
+  --kit-main-hover: #ffffff;
+}
