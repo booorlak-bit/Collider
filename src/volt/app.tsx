@@ -1,6 +1,6 @@
 'use client';
 
-import { AudioLines, Cpu, Menu as MenuGlyph, PanelLeft, Plug, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, AudioLines, Cpu, Menu as MenuGlyph, PanelLeft, Plug, Plus, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useReducer, useRef, useState, type RefObject } from 'react';
 
@@ -191,6 +191,10 @@ export function VoltApp() {
             </ul>
           )}
         </div>
+        <Link href="/" className="vt-place vt-back" prefetch={false} title={slim ? 'Back to Collider' : undefined}>
+          <ArrowLeft aria-hidden />
+          <span>Back to Collider</span>
+        </Link>
         <div ref={accountBox} className="vt-me">
           <button
             type="button"

@@ -12,7 +12,7 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { PlayIcon } from '@/parts/kit/icons';
+import { BoltIcon, PlayIcon } from '@/parts/kit/icons';
 import { buttonLook, type ButtonLook } from '@/parts/kit/ui';
 import { FLOWS, flowHref } from './flows';
 import { SearchIcon } from './glyphs';
@@ -238,6 +238,16 @@ function Sidebar({ path }: { path: string }) {
           </ItemLink>
         ))}
       </div>
+      {/* The same kit in another skin. */}
+      <div className="pb-3">
+        <GroupLabel icon={BoltIcon}>Volt</GroupLabel>
+        <ItemLink href="/volt/" path={path}>
+          The app
+        </ItemLink>
+        <ItemLink href="/volt/pieces/" path={path}>
+          Its pieces
+        </ItemLink>
+      </div>
       {SHELVES.map((shelf) => (
         <div key={shelf.name} className="pb-3">
           <ShelfLink shelf={shelf} path={path} />
@@ -262,9 +272,19 @@ function SkipLink() {
 }
 
 /** `current` is "page" on the key's own page, and "true" on the other pages of the section it leads to. */
-function NavKey({ href, current, children }: { href: string; current?: 'page' | 'true'; children: ReactNode }) {
+function NavKey({
+  href,
+  current,
+  className,
+  children,
+}: {
+  href: string;
+  current?: 'page' | 'true';
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <SiteLink href={href} aria-current={current} {...buttonLook()}>
+    <SiteLink href={href} aria-current={current} {...buttonLook({}, className)}>
       {children}
     </SiteLink>
   );
@@ -451,7 +471,8 @@ export function Shell({ children }: { children: ReactNode }) {
             <NavKey href="/parts/" current={path === '/parts' ? 'page' : shelf ? 'true' : undefined}>
               See parts
             </NavKey>
-            <NavKey href="/about/" current={about ? 'page' : undefined}>
+            <NavKey href="/volt/">Volt</NavKey>
+            <NavKey href="/about/" current={about ? 'page' : undefined} className="site-bar-about">
               About
             </NavKey>
             <ThemeKey />

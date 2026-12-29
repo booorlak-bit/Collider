@@ -205,6 +205,12 @@
   width: 104px;
   height: 76px;
 }
+/* The way out, quieter than the places. */
+.vt-back {
+  flex-shrink: 0;
+  margin-top: 8px;
+  color: var(--kit-soft);
+}
 .vt-me {
   position: relative;
   margin-top: 8px;

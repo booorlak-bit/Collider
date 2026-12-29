@@ -403,7 +403,13 @@ body {
   }
 }
 /* Under 360px the name does not fit beside the three keys: the mark stands alone and the name stays for screen readers. */
-@media (max-width: 359px) {
+/* A phone has no room for every key. About is also at the foot of every page, so it is the one that goes. */
+@media (max-width: 479px) {
+  .site-bar .site-bar-about {
+    display: none;
+  }
+}
+@media (max-width: 379px) {
   .site-bar-word {
     position: absolute;
     width: 1px;

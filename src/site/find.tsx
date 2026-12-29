@@ -16,6 +16,7 @@ import {
 import dynamic from 'next/dynamic';
 
 import {
+  BoltIcon,
   CardsIcon,
   DocIcon,
   PackageIcon,
@@ -132,6 +133,20 @@ const PAGE_ENTRIES: Entry[] = [
     'Products made from the kit and parts. The first is Faces, a maker of character avatars.',
     'showcase examples projects faces avatars characters maker',
     CardsIcon,
+  ),
+  page(
+    'volt',
+    'Volt',
+    'Collider in a charged skin: thick keys, one lime, and dots for everything alive. A whole app to press.',
+    'theme skin dark lime dots pixel chat studio voice connectors machines credits app',
+    BoltIcon,
+  ),
+  page(
+    'volt/pieces',
+    'Pieces of Volt',
+    'The keys, dots and colours of Volt, and Collider’s own parts wearing it.',
+    'volt theme tokens dots picture balance wave loader slider colours',
+    BoltIcon,
   ),
   page('about', 'About', 'Who designs and builds Collider.', 'author designer', PersonCardIcon),
 ];
